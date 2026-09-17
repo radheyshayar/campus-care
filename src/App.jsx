@@ -122,7 +122,7 @@ const AppProvider = ({ children }) => {
 useEffect(() => {
   const loadStudents = async () => {
   try {
-    const response = await fetch("http://localhost:5000/api/students");
+    const response = await fetch("https://campus-care-nyfl.onrender.com/api/students");
     const result = await response.json();
 
     if (result.success) {
@@ -134,7 +134,7 @@ useEffect(() => {
 };
   const loadComplaints = async () => {
     try {
-      const response = await fetch("http://localhost:5000/api/complaints");
+      const response = await fetch("https://campus-care-nyfl.onrender.com/api/complaints");
       const result = await response.json();
 
       if (result.success) {
@@ -228,7 +228,7 @@ useEffect(() => {
 
     // Complaints (Student)
     createComplaint: async (data) => {
-  const response = await fetch("http://localhost:5000/api/complaints", {
+  const response = await fetch("https://campus-care-nyfl.onrender.com/api/complaints", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
@@ -253,7 +253,7 @@ useEffect(() => {
 },
     updateComplaint: async (id, data) => {
   const response = await fetch(
-    `http://localhost:5000/api/complaints/${id}`,
+    `https://campus-care-nyfl.onrender.com/api/complaints/${id}`,
     {
       method: "PUT",
       headers: {
@@ -277,7 +277,7 @@ useEffect(() => {
 },
    deleteComplaint: async (id) => {
   const response = await fetch(
-    `http://localhost:5000/api/complaints/${id}`,
+    `https://campus-care-nyfl.onrender.com/api/complaints/${id}`,
     {
       method: "DELETE",
     }
@@ -297,7 +297,7 @@ useEffect(() => {
     // Admin Operations
     adminUpdateComplaint: async (id, data) => {
   const response = await fetch(
-    `http://localhost:5000/api/complaints/${id}`,
+    `https://campus-care-nyfl.onrender.com/api/complaints/${id}`,
     {
       method: "PUT",
       headers: {
