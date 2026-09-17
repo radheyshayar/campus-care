@@ -372,12 +372,13 @@ const Button = ({ children, onClick, type = 'button', variant = 'primary', class
   );
 };
 
-const Input = ({ label, type = 'text', value, onChange, placeholder, required = false, icon: Icon }) => (
+const Input = ({ label, name, type = 'text', value, onChange, placeholder, required = false, icon: Icon }) => (
   <div className="mb-4">
     {label && <label className="block text-sm font-medium text-gray-700 mb-1">{label} {required && <span className="text-red-500">*</span>}</label>}
     <div className="relative">
       {Icon && <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none"><Icon className="h-5 w-5 text-gray-400" /></div>}
       <input
+        name={name}
         type={type}
         required={required}
         value={value}
@@ -389,10 +390,11 @@ const Input = ({ label, type = 'text', value, onChange, placeholder, required = 
   </div>
 );
 
-const Select = ({ label, value, onChange, options, required = false }) => (
+const Select = ({ label, name, value, onChange, options, required = false }) => (
   <div className="mb-4">
     {label && <label className="block text-sm font-medium text-gray-700 mb-1">{label} {required && <span className="text-red-500">*</span>}</label>}
     <select
+      name={name}
       required={required}
       value={value}
       onChange={onChange}
