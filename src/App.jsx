@@ -1,5 +1,6 @@
 import axios from "axios";
 import React, { useState, useEffect, createContext, useContext, useMemo } from 'react';
+import "./App.css";
 import { 
   Menu, X, Home, LayoutDashboard, FileText, User, Settings, 
   LogOut, PlusCircle, Search, Filter, AlertCircle, CheckCircle, 
@@ -519,7 +520,7 @@ const StudentLogin = ({ setRoute }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="student-login-page min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <Building className="mx-auto h-12 w-12 text-indigo-600" />
         <h2 className="mt-6 text-3xl font-extrabold text-gray-900">Student Portal</h2>
@@ -570,7 +571,7 @@ const AdminLogin = ({ setRoute }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-900 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
+    <div className="admin-login-page min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         <ShieldAlert className="mx-auto h-12 w-12 text-indigo-500" />
         <h2 className="mt-6 text-3xl font-extrabold text-white">Admin Portal</h2>

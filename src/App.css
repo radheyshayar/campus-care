@@ -1,184 +1,1152 @@
-.counter {
-  font-size: 16px;
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: var(--accent);
-  background: var(--accent-bg);
-  border: 2px solid transparent;
-  transition: border-color 0.3s;
-  margin-bottom: 24px;
+/* =========================================================
+   CAMPUSCARE - PROFESSIONAL UI
+   Visual-only styling. Existing functionality is preserved.
+   ========================================================= */
 
-  &:hover {
-    border-color: var(--accent-border);
+:root {
+  --cc-primary: #4f46e5;
+  --cc-primary-dark: #3730a3;
+  --cc-primary-soft: #eef2ff;
+  --cc-blue: #2563eb;
+  --cc-green: #16a34a;
+  --cc-yellow: #d97706;
+  --cc-red: #dc2626;
+
+  --cc-bg: #f6f8fc;
+  --cc-card: #ffffff;
+  --cc-text: #111827;
+  --cc-muted: #64748b;
+  --cc-border: #e2e8f0;
+
+  --cc-radius: 16px;
+  --cc-shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+  --cc-shadow-hover: 0 18px 40px rgba(15, 23, 42, 0.12);
+}
+
+/* =========================================================
+   GLOBAL
+   ========================================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--cc-bg);
+  color: var(--cc-text);
+  font-family:
+    Inter,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body,
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+/* =========================================================
+   COMMON LAYOUT HELPERS
+   ========================================================= */
+
+.min-h-screen {
+  min-height: 100vh;
+}
+
+.max-w-7xl {
+  width: min(1180px, calc(100% - 40px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.max-w-4xl {
+  width: min(920px, calc(100% - 40px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.max-w-3xl {
+  width: min(760px, calc(100% - 40px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.max-w-2xl {
+  width: min(680px, calc(100% - 40px));
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =========================================================
+   HEADER / NAVBAR
+   ========================================================= */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--cc-border);
+  box-shadow: 0 2px 15px rgba(15, 23, 42, 0.04);
+}
+
+header > div {
+  min-height: 70px;
+}
+
+header .text-xl {
+  font-size: 21px;
+  font-weight: 800;
+}
+
+header .bg-indigo-600 {
+  background: linear-gradient(
+    135deg,
+    var(--cc-primary),
+    #6366f1
+  ) !important;
+  border-radius: 12px;
+  box-shadow: 0 7px 18px rgba(79, 70, 229, 0.24);
+}
+
+/* =========================================================
+   LANDING PAGE
+   ========================================================= */
+
+main {
+  position: relative;
+}
+
+main .py-20 {
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+main .text-center {
+  text-align: center;
+}
+
+main h1 {
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+main h1 .text-indigo-600 {
+  color: var(--cc-primary) !important;
+}
+
+main p {
+  line-height: 1.7;
+}
+
+/* Hero decorative background */
+.min-h-screen.bg-gray-50 {
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(99, 102, 241, 0.12),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 85% 20%,
+      rgba(37, 99, 235, 0.10),
+      transparent 28%
+    ),
+    linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%);
+}
+
+/* hero title */
+main h1.text-5xl {
+  font-size: clamp(42px, 6vw, 70px);
+  max-width: 900px;
+  margin: 0 auto 22px;
+  font-weight: 850;
+  color: #0f172a;
+}
+
+main h1 .text-3xl {
+  margin-top: 16px;
+  font-size: clamp(22px, 3vw, 34px);
+  font-weight: 700;
+  color: var(--cc-primary) !important;
+}
+
+main .text-xl {
+  color: #64748b;
+  font-size: 18px;
+  max-width: 760px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+button {
+  border: 0;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+/* Primary button */
+button.bg-indigo-600,
+button.bg-indigo-500 {
+  background: linear-gradient(
+    135deg,
+    var(--cc-primary),
+    #6366f1
+  ) !important;
+  color: #fff !important;
+  border: 1px solid transparent !important;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.22);
+}
+
+button.bg-indigo-600:hover,
+button.bg-indigo-500:hover {
+  background: linear-gradient(
+    135deg,
+    var(--cc-primary-dark),
+    var(--cc-primary)
+  ) !important;
+  box-shadow: 0 12px 25px rgba(79, 70, 229, 0.28);
+}
+
+/* Outline button */
+button.border,
+button.border-gray-300 {
+  background: #fff !important;
+  color: #334155 !important;
+  border: 1px solid #d7deea !important;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+button.border:hover,
+button.border-gray-300:hover {
+  color: var(--cc-primary) !important;
+  border-color: #a5b4fc !important;
+  background: var(--cc-primary-soft) !important;
+}
+
+/* =========================================================
+   CARD
+   ========================================================= */
+
+.bg-white {
+  background: var(--cc-card);
+}
+
+.rounded-xl {
+  border-radius: var(--cc-radius);
+}
+
+.shadow-sm {
+  box-shadow: var(--cc-shadow);
+}
+
+.border-gray-100 {
+  border-color: var(--cc-border);
+}
+
+.rounded-xl.shadow-sm {
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+.rounded-xl.shadow-sm:hover {
+  box-shadow: var(--cc-shadow-hover);
+}
+
+/* Landing feature cards */
+main .grid .rounded-xl {
+  min-height: 240px;
+}
+
+main .grid .rounded-full {
+  box-shadow: 0 10px 22px rgba(79, 70, 229, 0.1);
+}
+
+/* =========================================================
+   DASHBOARD BACKGROUND
+   ========================================================= */
+
+[class*="bg-gray-50"] {
+  background-color: var(--cc-bg);
+}
+
+/* =========================================================
+   SIDEBAR / DASHBOARD LAYOUT
+   ========================================================= */
+
+aside {
+  background: #0f172a !important;
+  color: #cbd5e1;
+  border-right: 1px solid #1e293b;
+  box-shadow: 8px 0 30px rgba(15, 23, 42, 0.12);
+}
+
+aside a,
+aside button {
+  color: #cbd5e1;
+}
+
+aside a:hover,
+aside button:hover {
+  background: rgba(99, 102, 241, 0.14);
+  color: #ffffff;
+}
+
+aside .bg-indigo-600,
+aside .bg-indigo-500 {
+  background: linear-gradient(
+    135deg,
+    #6366f1,
+    #4f46e5
+  ) !important;
+}
+
+/* active navigation */
+aside .bg-indigo-50,
+aside .bg-indigo-100 {
+  background: rgba(99, 102, 241, 0.16) !important;
+}
+
+aside .text-indigo-600 {
+  color: #a5b4fc !important;
+}
+
+/* =========================================================
+   DASHBOARD HEADER
+   ========================================================= */
+
+main h1.text-2xl,
+main h1.text-3xl {
+  color: #0f172a;
+  letter-spacing: -0.02em;
+}
+
+main h1.text-2xl {
+  font-size: 28px;
+  font-weight: 800;
+}
+
+/* =========================================================
+   STATISTICS CARDS
+   ========================================================= */
+
+.grid-cols-2 .rounded-xl,
+.lg\:grid-cols-6 .rounded-xl {
+  border: 1px solid var(--cc-border);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+}
+
+.grid-cols-2 .rounded-xl:hover,
+.lg\:grid-cols-6 .rounded-xl:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 15px 30px rgba(15, 23, 42, 0.09);
+}
+
+/* numbers */
+.text-2xl.font-bold {
+  font-weight: 800;
+}
+
+/* =========================================================
+   STATUS COLORS
+   ========================================================= */
+
+.bg-yellow-100 {
+  background: #fff7d6 !important;
+}
+
+.text-yellow-800,
+.text-yellow-700,
+.text-yellow-600 {
+  color: #a16207 !important;
+}
+
+.bg-blue-100 {
+  background: #dbeafe !important;
+}
+
+.text-blue-800,
+.text-blue-700,
+.text-blue-600 {
+  color: #1d4ed8 !important;
+}
+
+.bg-green-100 {
+  background: #dcfce7 !important;
+}
+
+.text-green-800,
+.text-green-700,
+.text-green-600 {
+  color: #15803d !important;
+}
+
+.bg-red-100 {
+  background: #fee2e2 !important;
+}
+
+.text-red-800,
+.text-red-700,
+.text-red-600 {
+  color: #b91c1c !important;
+}
+
+/* =========================================================
+   FORMS
+   ========================================================= */
+
+form {
+  width: 100%;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #dbe2ea !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+  border-radius: 12px !important;
+  padding: 12px 14px !important;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+textarea {
+  resize: vertical;
+  min-height: 120px;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  border-color: #c7d2fe !important;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #818cf8 !important;
+  box-shadow:
+    0 0 0 4px rgba(99, 102, 241, 0.12),
+    0 8px 20px rgba(15, 23, 42, 0.05);
+}
+
+label {
+  color: #334155;
+  font-weight: 600;
+  margin-bottom: 7px;
+}
+
+/* Login/Register cards */
+form .rounded-xl.shadow-sm,
+.max-w-2xl .rounded-xl.shadow-sm {
+  background: rgba(255, 255, 255, 0.96);
+}
+
+/* =========================================================
+   TABLES
+   ========================================================= */
+
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: #ffffff;
+}
+
+thead {
+  background: #f8fafc !important;
+}
+
+th {
+  color: #64748b !important;
+  font-weight: 700 !important;
+  font-size: 12px !important;
+  letter-spacing: 0.04em;
+}
+
+td {
+  color: #334155;
+  border-bottom: 1px solid #eef2f7;
+}
+
+tbody tr {
+  transition: background 0.18s ease;
+}
+
+tbody tr:hover {
+  background: #f8faff !important;
+}
+
+table button {
+  background: transparent;
+  box-shadow: none !important;
+}
+
+/* =========================================================
+   SEARCH / FILTER BAR
+   ========================================================= */
+
+input[type="search"] {
+  background: #ffffff !important;
+}
+
+.flex input[type="search"] {
+  min-height: 44px;
+}
+
+/* =========================================================
+   BADGES
+   ========================================================= */
+
+.rounded-full.text-xs,
+.rounded.text-xs {
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-width: 1px;
+}
+
+/* =========================================================
+   ALERT / TOAST
+   ========================================================= */
+
+.fixed.bottom-4.right-4 {
+  background: #0f172a !important;
+  border: 1px solid #334155;
+  border-radius: 14px !important;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.22);
+  max-width: 420px;
+}
+
+/* =========================================================
+   LINKS
+   ========================================================= */
+
+a {
+  transition: color 0.2s ease;
+}
+
+a.text-indigo-600:hover,
+button.text-indigo-600:hover {
+  color: #3730a3 !important;
+}
+
+/* =========================================================
+   ICONS
+   ========================================================= */
+
+svg {
+  flex-shrink: 0;
+}
+
+/* =========================================================
+   SPACING / SECTION POLISH
+   ========================================================= */
+
+.space-y-6 > * + * {
+  margin-top: 24px;
+}
+
+.space-y-4 > * + * {
+  margin-top: 16px;
+}
+
+.space-y-3 > * + * {
+  margin-top: 12px;
+}
+
+/* =========================================================
+   EMPTY STATES
+   ========================================================= */
+
+.text-center .text-gray-500 {
+  color: #64748b !important;
+}
+
+/* =========================================================
+   MODALS
+   ========================================================= */
+
+.fixed.inset-0 {
+  backdrop-filter: blur(5px);
+}
+
+.fixed.inset-0 > div {
+  border-radius: 18px;
+}
+
+/* =========================================================
+   SCROLLBAR
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eef2f7;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7d2fe;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a5b4fc;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .max-w-7xl,
+  .max-w-4xl,
+  .max-w-3xl,
+  .max-w-2xl {
+    width: min(100% - 28px, 920px);
   }
-  &:focus-visible {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
+
+  main .py-20 {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  main h1.text-5xl {
+    font-size: clamp(38px, 7vw, 56px);
   }
 }
+
+@media (max-width: 768px) {
+  header > div {
+    min-height: 62px;
+  }
+
+  main .py-20 {
+    padding-top: 42px;
+    padding-bottom: 42px;
+  }
+
+  main h1.text-5xl {
+    font-size: 38px;
+  }
+
+  main .text-xl {
+    font-size: 16px;
+  }
+
+  .max-w-7xl,
+  .max-w-4xl,
+  .max-w-3xl,
+  .max-w-2xl {
+    width: calc(100% - 22px);
+  }
+
+  table {
+    min-width: 720px;
+  }
+
+  .overflow-x-auto {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  aside {
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 560px) {
+  main h1.text-5xl {
+    font-size: 31px;
+  }
+
+  main h1 .text-3xl {
+    font-size: 21px;
+  }
+
+  button {
+    min-height: 42px;
+  }
+
+  input,
+  select,
+  textarea {
+    font-size: 14px !important;
+  }
+
+  .fixed.bottom-4.right-4 {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+}
+/* ===== TOP LOGIN BUTTONS ===== */
+
+header {
+  width: 100%;
+}
+
+header button {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  padding: 10px 18px !important;
+  border-radius: 10px !important;
+  margin: 4px !important;
+  border: 1px solid #4f46e5 !important;
+  background: #ffffff !important;
+  color: #3730a3 !important;
+  transition: all 0.25s ease !important;
+  cursor: pointer;
+}
+
+header button:hover {
+  background: #eef2ff !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.18) !important;
+}
+
+/* Admin Login Highlight */
+header button:last-child {
+  background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
+  color: white !important;
+  box-shadow: 0 8px 22px rgba(79, 70, 229, 0.28) !important;
+}
+
+header button:last-child:hover {
+  background: linear-gradient(135deg, #4338ca, #4f46e5) !important;
+  box-shadow: 0 12px 28px rgba(79, 70, 229, 0.35) !important;
+}
+
+/* ===== WIDER HOME CONTENT ===== */
 
 .hero {
-  position: relative;
-
-  .base,
-  .framework,
-  .vite {
-    inset-inline: 0;
-    margin: 0 auto;
-  }
-
-  .base {
-    width: 170px;
-    position: relative;
-    z-index: 0;
-  }
-
-  .framework,
-  .vite {
-    position: absolute;
-  }
-
-  .framework {
-    z-index: 1;
-    top: 34px;
-    height: 28px;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(44deg) rotateY(39deg)
-      scale(1.4);
-  }
-
-  .vite {
-    z-index: 0;
-    top: 107px;
-    height: 26px;
-    width: auto;
-    transform: perspective(2000px) rotateZ(300deg) rotateX(40deg) rotateY(39deg)
-      scale(0.8);
-  }
+  width: 100% !important;
+  max-width: 1400px !important;
+  margin: 0 auto !important;
+  padding-left: 40px !important;
+  padding-right: 40px !important;
 }
 
-#center {
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  place-content: center;
-  place-items: center;
-  flex-grow: 1;
-
-  @media (max-width: 1024px) {
-    padding: 32px 20px 24px;
-    gap: 18px;
-  }
+/* Feature cards more spacious */
+.feature-grid,
+.features,
+.cards-grid {
+  width: 100% !important;
 }
 
-#next-steps {
-  display: flex;
-  border-top: 1px solid var(--border);
-  text-align: left;
-
-  & > div {
-    flex: 1 1 0;
-    padding: 32px;
-    @media (max-width: 1024px) {
-      padding: 24px 20px;
-    }
-  }
-
-  .icon {
-    margin-bottom: 16px;
-    width: 22px;
-    height: 22px;
-  }
-
-  @media (max-width: 1024px) {
-    flex-direction: column;
-    text-align: center;
-  }
+.feature-card,
+.card {
+  min-height: 180px;
 }
 
-#docs {
-  border-right: 1px solid var(--border);
+/* Mobile */
+@media (max-width: 768px) {
+  header button {
+    font-size: 13px !important;
+    padding: 8px 12px !important;
+  }
 
-  @media (max-width: 1024px) {
-    border-right: none;
-    border-bottom: 1px solid var(--border);
+  .hero {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
   }
 }
+/* ===== HERO ACTION BUTTONS ===== */
 
-#next-steps ul {
-  list-style: none;
-  padding: 0;
-  display: flex;
-  gap: 8px;
-  margin: 32px 0 0;
-
-  .logo {
-    height: 18px;
-  }
-
-  a {
-    color: var(--text-h);
-    font-size: 16px;
-    border-radius: 6px;
-    background: var(--social-bg);
-    display: flex;
-    padding: 6px 12px;
-    align-items: center;
-    gap: 8px;
-    text-decoration: none;
-    transition: box-shadow 0.3s;
-
-    &:hover {
-      box-shadow: var(--shadow);
-    }
-    .button-icon {
-      height: 18px;
-      width: 18px;
-    }
-  }
-
-  @media (max-width: 1024px) {
-    margin-top: 20px;
-    flex-wrap: wrap;
-    justify-content: center;
-
-    li {
-      flex: 1 1 calc(50% - 8px);
-    }
-
-    a {
-      width: 100%;
-      justify-content: center;
-      box-sizing: border-box;
-    }
-  }
+.hero button {
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  padding: 12px 22px !important;
+  min-width: 130px !important;
+  min-height: 44px !important;
+  border-radius: 10px !important;
+  margin: 6px !important;
+  cursor: pointer;
+  transition: all 0.25s ease !important;
 }
 
-#spacer {
-  height: 88px;
-  border-top: 1px solid var(--border);
-  @media (max-width: 1024px) {
-    height: 48px;
-  }
+/* Register Now */
+.hero button:first-child {
+  background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
+  color: white !important;
+  border: none !important;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.25) !important;
 }
 
-.ticks {
-  position: relative;
-  width: 100%;
+.hero button:first-child:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px rgba(79, 70, 229, 0.35) !important;
+}
 
-  &::before,
-  &::after {
-    content: '';
-    position: absolute;
-    top: -4.5px;
-    border: 5px solid transparent;
+/* Login */
+.hero button:last-child {
+  background: white !important;
+  color: #3730a3 !important;
+  border: 1px solid #c7d2fe !important;
+}
+
+.hero button:last-child:hover {
+  background: #eef2ff !important;
+  transform: translateY(-2px);
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .hero button {
+    min-width: 115px !important;
+    padding: 10px 16px !important;
+  }
+}
+/* ===== STUDENT LOGIN PAGE FIX ===== */
+
+.student-login-page {
+  min-height: 100vh !important;
+  background: #f5f7ff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: 48px 20px !important;
+}
+
+.student-login-page > div {
+  width: 100% !important;
+}
+
+.student-login-page h2 {
+  color: #111827 !important;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  margin-top: 20px !important;
+}
+
+.student-login-page svg {
+  color: #4f46e5;
+}
+
+.student-login-page form {
+  display: block !important;
+}
+
+.student-login-page label {
+  display: block !important;
+  text-align: left !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #374151 !important;
+  margin-bottom: 8px !important;
+}
+
+.student-login-page .relative {
+  position: relative !important;
+  width: 100% !important;
+}
+
+.student-login-page input {
+  display: block !important;
+  width: 100% !important;
+  height: 48px !important;
+  box-sizing: border-box !important;
+  padding: 12px 14px 12px 42px !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  color: #111827 !important;
+  font-size: 15px !important;
+  outline: none !important;
+}
+
+.student-login-page input:focus {
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
+}
+
+.student-login-page .relative > div {
+  position: absolute !important;
+  inset: 0 auto 0 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  padding-left: 13px !important;
+  pointer-events: none !important;
+}
+
+.student-login-page .relative > div svg {
+  width: 19px !important;
+  height: 19px !important;
+}
+
+.student-login-page .bg-white {
+  background: #ffffff !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 45px rgba(31, 41, 55, 0.10) !important;
+}
+
+.student-login-page button[type="submit"] {
+  width: 100% !important;
+  min-height: 48px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
+  color: white !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  border: none !important;
+}
+
+.student-login-page button[type="submit"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.25) !important;
+}
+
+.student-login-page a,
+.student-login-page button[type="button"] {
+  color: #4f46e5;
+}
+
+@media (max-width: 768px) {
+  .student-login-page {
+    padding: 30px 16px !important;
   }
 
-  &::before {
-    left: 0;
-    border-left-color: var(--border);
+  .student-login-page h2 {
+    font-size: 28px !important;
   }
-  &::after {
-    right: 0;
-    border-right-color: var(--border);
+}
+/* ===== LOGIN PAGE LINKS ===== */
+
+.student-login-page a,
+.student-login-page button[type="button"] {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  transition: all 0.2s ease !important;
+}
+
+/* Forgot Password */
+.student-login-page form + * button,
+.student-login-page button {
+  font-weight: 700 !important;
+}
+
+/* Register Here */
+.student-login-page p button {
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  color: #4f46e5 !important;
+}
+
+/* Back to Home */
+.student-login-page button svg + span,
+.student-login-page button {
+  font-weight: 700 !important;
+}
+
+/* Hover */
+.student-login-page button:hover,
+.student-login-page a:hover {
+  transform: translateY(-1px);
+}
+/* Remove dark/black background from login page links */
+
+.student-login-page button[type="button"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Forgot Password */
+.student-login-page button[type="button"].text-indigo-600 {
+  background: transparent !important;
+  color: #4338ca !important;
+}
+
+/* Register here */
+.student-login-page p button {
+  background: transparent !important;
+  border: none !important;
+  color: #4338ca !important;
+  box-shadow: none !important;
+}
+
+/* Back to Home */
+.student-login-page button:not([type="submit"]) {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+/* Keep hover clean */
+.student-login-page button[type="button"]:hover {
+  background: rgba(79, 70, 229, 0.08) !important;
+  box-shadow: none !important;
+}
+/* ===== ADMIN LOGIN - SAME STYLE AS STUDENT LOGIN ===== */
+
+.admin-login-page {
+  min-height: 100vh !important;
+  background: #f5f7ff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  padding: 48px 20px !important;
+}
+
+.admin-login-page h2 {
+  color: #111827 !important;
+  font-size: 32px !important;
+  font-weight: 800 !important;
+  margin-top: 20px !important;
+}
+
+.admin-login-page svg {
+  color: #4f46e5 !important;
+}
+
+/* Card */
+.admin-login-page .bg-gray-800 {
+  background: #ffffff !important;
+  border: 1px solid #e5e7eb !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 45px rgba(31, 41, 55, 0.10) !important;
+}
+
+/* Labels */
+.admin-login-page label {
+  display: block !important;
+  text-align: left !important;
+  color: #374151 !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  margin-bottom: 8px !important;
+}
+
+/* Inputs */
+.admin-login-page input {
+  display: block !important;
+  width: 100% !important;
+  height: 48px !important;
+  box-sizing: border-box !important;
+  padding: 12px 14px !important;
+  border: 1px solid #d1d5db !important;
+  border-radius: 10px !important;
+  background: #ffffff !important;
+  color: #111827 !important;
+  font-size: 15px !important;
+  outline: none !important;
+}
+
+.admin-login-page input:focus {
+  border-color: #4f46e5 !important;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12) !important;
+}
+
+/* Fix browser autofill color */
+.admin-login-page input:-webkit-autofill,
+.admin-login-page input:-webkit-autofill:hover,
+.admin-login-page input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #111827 !important;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset !important;
+  transition: background-color 5000s ease-in-out 0s !important;
+}
+
+/* Forgot Password */
+.admin-login-page button[type="button"] {
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: #4338ca !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+
+/* Login button */
+.admin-login-page button[type="submit"] {
+  width: 100% !important;
+  min-height: 48px !important;
+  border-radius: 10px !important;
+  background: linear-gradient(135deg, #4f46e5, #6366f1) !important;
+  color: #ffffff !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  border: none !important;
+  box-shadow: 0 8px 20px rgba(79, 70, 229, 0.20) !important;
+}
+
+.admin-login-page button[type="submit"]:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(79, 70, 229, 0.28) !important;
+}
+
+/* Back to Home */
+.admin-login-page button:not([type="submit"]) {
+  background: transparent !important;
+  color: #6b7280 !important;
+  border: none !important;
+  box-shadow: none !important;
+  font-weight: 700 !important;
+}
+
+.admin-login-page button:not([type="submit"]):hover {
+  background: rgba(79, 70, 229, 0.08) !important;
+  color: #4338ca !important;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .admin-login-page {
+    padding: 30px 16px !important;
+  }
+
+  .admin-login-page h2 {
+    font-size: 28px !important;
   }
 }
