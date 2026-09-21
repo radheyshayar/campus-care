@@ -796,7 +796,7 @@ const DashboardLayout = ({ role, activeRoute, setRoute, children }) => {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 flex">
+    <div className="dashboard-shell min-h-screen bg-gray-50 flex">
       {/* Mobile Sidebar Overlay */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-40 lg:hidden" onClick={() => setMobileMenuOpen(false)}>
@@ -847,19 +847,40 @@ const DashboardLayout = ({ role, activeRoute, setRoute, children }) => {
         </div>
       </div>
 
-      {/* Main Content */}
+            {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
+
         <header className="bg-white shadow-sm h-16 flex items-center justify-between px-4 sm:px-6 lg:px-8 z-10">
-          <button onClick={() => setMobileMenuOpen(true)} className="lg:hidden p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none">
+
+          <button
+            onClick={() => setMobileMenuOpen(true)}
+            className="lg:hidden p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none"
+          >
             <Menu className="h-6 w-6" />
           </button>
-          <div className="flex-1 flex justify-end">
-             <span className="text-sm text-gray-500">Welcome, <strong className="text-gray-900">{currentUser?.name}</strong></span>
+
+          <div className="dashboard-header-right">
+
+            <span className="dashboard-welcome">
+              Welcome, <strong>{currentUser?.name}</strong>
+            </span>
+
+            <button
+              onClick={handleLogout}
+              className="dashboard-header-logout"
+            >
+              <LogOut className="w-5 h-5" />
+              Logout
+            </button>
+
           </div>
+
         </header>
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
+
+        <main className="dashboard-content flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8">
           {children}
         </main>
+
       </div>
     </div>
   );
