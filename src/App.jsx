@@ -439,67 +439,290 @@ const PriorityBadge = ({ priority }) => {
 
 // --- PAGES ---
 
-// 1. Landing Page
+
+// 1. Landing Page - Premium Neon Design
 const LandingPage = ({ setRoute }) => (
-  <div className="min-h-screen bg-gray-50">
-    <header className="bg-white shadow-sm border-b">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        <div className="flex items-center space-x-2">
-          <div className="bg-indigo-600 p-2 rounded-lg">
-            <Building className="h-6 w-6 text-white" />
-          </div>
-          <span className="text-xl font-bold text-gray-900 tracking-tight">CampusCare</span>
+  <div className="cc-home" id="home">
+
+    {/* NAVBAR */}
+    <header className="cc-home-header">
+      <div className="cc-home-nav-inner">
+
+        <a href="#home" className="cc-home-logo">
+          <span className="cc-home-logo-icon">
+            <GraduationCap />
+          </span>
+          <span>Campus<span className="cc-logo-highlight">Care</span></span>
+        </a>
+
+        <nav className="cc-home-nav-links">
+          <a href="#home" className="cc-nav-active">
+            <Home /> Home
+          </a>
+          <a href="#features">
+            <BookOpen /> Features
+          </a>
+          <a href="#how-it-works">
+            <Clock /> How It Works
+          </a>
+          <a href="#about">
+            <Users /> About
+          </a>
+        </nav>
+
+        <div className="cc-home-nav-actions">
+          <Button
+            variant="outline"
+            className="cc-nav-student"
+            onClick={() => setRoute('student-login')}
+          >
+            <User /> Student Login
+          </Button>
+
+          <Button
+            className="cc-nav-admin"
+            onClick={() => setRoute('admin-login')}
+          >
+            <ShieldAlert /> Admin Login
+          </Button>
         </div>
-        <div className="flex space-x-4">
-          <Button variant="outline" onClick={() => setRoute('student-login')}>Student Login</Button>
-          <Button onClick={() => setRoute('admin-login')}>Admin Login</Button>
-        </div>
+
       </div>
     </header>
 
-    <main>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center max-w-3xl mx-auto">
-          <h1 className="text-5xl font-extrabold text-gray-900 tracking-tight mb-6">
-            <span className="block">Raise. Track. Resolve.</span>
-            <span className="block text-indigo-600 text-3xl mt-2">Student Complaint Tracker</span>
-          </h1>
-          <p className="text-xl text-gray-500 mb-10">
-            CampusCare makes it easy for students to report campus issues and track their resolution from one simple platform.
-          </p>
-          <div className="flex justify-center space-x-4">
-            <Button className="px-8 py-3 text-lg" onClick={() => setRoute('student-register')}>Register Now</Button>
-            <Button variant="outline" className="px-8 py-3 text-lg" onClick={() => setRoute('student-login')}>Login</Button>
+    <main className="cc-home-main">
+
+      {/* HERO SECTION */}
+      <section className="cc-home-hero">
+        <div className="cc-home-hero-inner">
+
+          <div className="cc-home-hero-content">
+
+            <div className="cc-home-tag">
+              <GraduationCap />
+              Student Complaint Tracker
+            </div>
+
+            <h1>
+              Raise. <span>Track.</span> <strong>Resolve.</strong>
+              <br />
+              <em>CampusCare</em>
+            </h1>
+
+            <p>
+              A smart and simple platform for students to report campus
+              issues and track their resolution in real-time.
+            </p>
+
+            <div className="cc-home-hero-buttons">
+
+              <Button
+                className="cc-home-register"
+                onClick={() => setRoute('student-register')}
+              >
+                <PlusCircle /> Register Now
+              </Button>
+
+              <Button
+                variant="outline"
+                className="cc-home-login"
+                onClick={() => setRoute('student-login')}
+              >
+                <ArrowLeft /> Login
+              </Button>
+
+            </div>
+
+            <div className="cc-home-highlights">
+              <span><Clock /> Quick Reporting</span>
+              <span><BarChart3 /> Real-time Tracking</span>
+              <span><CheckCircle /> Transparent Resolution</span>
+            </div>
+
           </div>
+
+          {/* CSS LAPTOP ILLUSTRATION */}
+          <div className="cc-home-visual">
+
+            <div className="cc-home-glow"></div>
+
+            <div className="cc-home-plant">🌿</div>
+            <div className="cc-home-lamp">💡</div>
+
+            <div className="cc-home-books">📚</div>
+
+            <div className="cc-home-laptop">
+
+              <div className="cc-home-laptop-screen">
+
+                <div className="cc-home-screen-top">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                  <b>CampusCare</b>
+                </div>
+
+                <div className="cc-home-screen-layout">
+
+                  <div className="cc-home-screen-sidebar">
+                    <i>⌂</i>
+                    <i>▤</i>
+                    <i>◉</i>
+                    <i>▣</i>
+                    <i>⚙</i>
+                  </div>
+
+                  <div className="cc-home-screen-main">
+
+                    <h3>CampusCare</h3>
+                    <p>Complaint Dashboard</p>
+
+                    <div className="cc-home-screen-cards">
+                      <div><b>Reports</b><strong>↗</strong></div>
+                      <div><b>Resolved</b><strong>✓</strong></div>
+                    </div>
+
+                    <div className="cc-home-chart">
+                      <i style={{height: "35%"}}></i>
+                      <i style={{height: "65%"}}></i>
+                      <i style={{height: "48%"}}></i>
+                      <i style={{height: "85%"}}></i>
+                      <i style={{height: "72%"}}></i>
+                      <i style={{height: "100%"}}></i>
+                    </div>
+
+                    <div className="cc-home-screen-tasks">
+                      <span>✓ Complaint Submitted</span>
+                      <span>✓ Resolution Updated</span>
+                    </div>
+
+                  </div>
+
+                </div>
+
+              </div>
+
+              <div className="cc-home-laptop-base"></div>
+
+            </div>
+
+            <div className="cc-home-mug">🎓</div>
+
+          </div>
+
+        </div>
+      </section>
+
+      {/* HOW IT WORKS */}
+      <section className="cc-home-process" id="how-it-works">
+
+        <div className="cc-home-section-heading">
+          <h2><span></span> How It Works <span></span></h2>
+          <p>
+            Report your issue, track its progress, and get it resolved
+            — in just 3 simple steps.
+          </p>
         </div>
 
-        <div className="mt-20 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
-          <Card className="p-8 border-t-4 border-t-indigo-500">
-            <div className="mx-auto bg-indigo-100 text-indigo-600 w-16 h-16 rounded-full flex items-center justify-center mb-6 text-2xl font-bold">01</div>
-            <h3 className="text-xl font-semibold mb-2">Raise a Complaint</h3>
-            <p className="text-gray-500">Easily submit issues regarding infrastructure, facilities, or administration.</p>
-          </Card>
-          <Card className="p-8 border-t-4 border-t-blue-500">
-            <div className="mx-auto bg-blue-100 text-blue-600 w-16 h-16 rounded-full flex items-center justify-center mb-6 text-2xl font-bold">02</div>
-            <h3 className="text-xl font-semibold mb-2">Track Progress</h3>
-            <p className="text-gray-500">Monitor the real-time status of your complaint and see admin remarks.</p>
-          </Card>
-          <Card className="p-8 border-t-4 border-t-green-500">
-            <div className="mx-auto bg-green-100 text-green-600 w-16 h-16 rounded-full flex items-center justify-center mb-6 text-2xl font-bold">03</div>
-            <h3 className="text-xl font-semibold mb-2">Get Resolution</h3>
-            <p className="text-gray-500">Dedicated departments handle your issues for swift and transparent resolution.</p>
-          </Card>
+        <div className="cc-home-steps" id="features">
+
+          <article className="cc-home-step cc-step-blue">
+            <div className="cc-step-icon">
+              <FileText />
+            </div>
+            <div>
+              <h3>1. Raise a Complaint</h3>
+              <p>
+                Submit issues about infrastructure, facilities,
+                or administration.
+              </p>
+            </div>
+          </article>
+
+          <div className="cc-home-step-arrow">›</div>
+
+          <article className="cc-home-step cc-step-purple">
+            <div className="cc-step-icon">
+              <Clock />
+            </div>
+            <div>
+              <h3>2. Track Progress</h3>
+              <p>
+                Check updates and monitor the progress of your complaint.
+              </p>
+            </div>
+          </article>
+
+          <div className="cc-home-step-arrow">›</div>
+
+          <article className="cc-home-step cc-step-green">
+            <div className="cc-step-icon">
+              <CheckCircle />
+            </div>
+            <div>
+              <h3>3. Get It Resolved</h3>
+              <p>
+                Receive resolution updates and closure information.
+              </p>
+            </div>
+          </article>
+
         </div>
-      </div>
+
+        {/* INFORMATION STRIP */}
+        <div className="cc-home-stats" id="about">
+
+          <div>
+            <Users />
+            <section>
+              <strong>01</strong>
+              <span>Student Friendly</span>
+            </section>
+          </div>
+
+          <div>
+            <FileText />
+            <section>
+              <strong>02</strong>
+              <span>Easy Reporting</span>
+            </section>
+          </div>
+
+          <div>
+            <CheckCircle />
+            <section>
+              <strong>03</strong>
+              <span>Clear Updates</span>
+            </section>
+          </div>
+
+          <div>
+            <Clock />
+            <section>
+              <strong>04</strong>
+              <span>Progress Tracking</span>
+            </section>
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* FOOTER */}
+      <footer className="cc-home-footer">
+        <div className="cc-home-footer-logo">
+          <GraduationCap /> Campus<span>Care</span>
+        </div>
+        <p>CampusCare - Student Complaint Tracker © 2026</p>
+        <p>Making campus better, one complaint at a time.</p>
+      </footer>
+
     </main>
-    <footer className="bg-gray-900 text-gray-400 py-8 text-center mt-auto">
-      <p>CampusCare - Student Complaint Tracker &copy; 2026</p>
-      <p className="text-sm mt-2">Academic Project</p>
-    </footer>
   </div>
 );
 
-// 2. Student Login
+
+// 2. Student Login - Premium Neon Design
 const StudentLogin = ({ setRoute }) => {
   const { api, showToast } = useContext(AppContext);
   const [email, setEmail] = useState('');
@@ -509,48 +732,219 @@ const StudentLogin = ({ setRoute }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true); setError('');
+    setLoading(true);
+    setError('');
+
     try {
       await api.login(email, password);
       showToast('Login successful!');
       setRoute('student-dashboard');
     } catch (err) {
       setError(err.message);
-    } finally { setLoading(false); }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="student-login-page min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <Building className="mx-auto h-12 w-12 text-indigo-600" />
-        <h2 className="mt-6 text-3xl font-extrabold text-gray-900">Student Portal</h2>
+    <div className="cc-student-login-page">
+
+      {/* TOP BRANDING */}
+      <div className="cc-student-topbar">
+        <div className="cc-student-brand">
+          <span className="cc-student-brand-icon">
+            <GraduationCap />
+          </span>
+          <span>Campus<span>Care</span></span>
+        </div>
+
+        <button
+          type="button"
+          className="cc-student-back"
+          onClick={() => setRoute('landing')}
+        >
+          <ArrowLeft /> Back to Home
+        </button>
       </div>
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <Card className="p-8">
-          {error && <div className="mb-4 bg-red-50 text-red-600 p-3 rounded text-sm">{error}</div>}
-          <form onSubmit={handleSubmit}>
-            <Input label="Email Address" type="email" required icon={Mail} value={email} onChange={e => setEmail(e.target.value)} />
-            <Input label="Password" type="password" required icon={Lock} value={password} onChange={e => setPassword(e.target.value)} />
-            <div className="flex items-center justify-between mb-6">
-              <button type="button" onClick={() => setRoute('student-forgot')} className="text-sm text-indigo-600 hover:text-indigo-500 font-medium">Forgot Password?</button>
-            </div>
-            <Button type="submit" className="w-full" disabled={loading}>{loading ? 'Logging in...' : 'Login'}</Button>
-          </form>
-          <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600">
-              Don't have an account? <button onClick={() => setRoute('student-register')} className="text-indigo-600 font-medium hover:underline">Register here</button>
-            </p>
-            <button onClick={() => setRoute('landing')} className="mt-4 text-sm text-gray-500 hover:text-gray-900 inline-flex items-center">
-              <ArrowLeft className="w-4 h-4 mr-1" /> Back to Home
-            </button>
+
+      {/* MAIN LOGIN CONTENT */}
+      <div className="cc-student-login-layout">
+
+        {/* LEFT SIDE */}
+        <section className="cc-student-welcome">
+
+          <div className="cc-student-pill">
+            <GraduationCap />
+            Student Portal
           </div>
-        </Card>
+
+          <h1>
+            Welcome Back,
+            <br />
+            <span>Student!</span> 👋
+          </h1>
+
+          <p className="cc-student-description">
+            Login to your CampusCare account to raise complaints,
+            track progress, and get quick resolutions.
+          </p>
+
+          <div className="cc-student-features">
+
+            <div className="cc-student-feature">
+              <div className="cc-student-feature-icon">
+                <FileText />
+              </div>
+              <div>
+                <h3>Raise Complaints</h3>
+                <p>Report campus issues easily</p>
+              </div>
+            </div>
+
+            <div className="cc-student-feature">
+              <div className="cc-student-feature-icon">
+                <BarChart3 />
+              </div>
+              <div>
+                <h3>Track Progress</h3>
+                <p>Get real-time updates</p>
+              </div>
+            </div>
+
+            <div className="cc-student-feature">
+              <div className="cc-student-feature-icon">
+                <ShieldAlert />
+              </div>
+              <div>
+                <h3>Quick Resolution</h3>
+                <p>Faster and transparent support</p>
+              </div>
+            </div>
+
+          </div>
+
+          {/* CSS CAMPUS ILLUSTRATION */}
+          <div className="cc-student-campus">
+            <div className="cc-campus-stars">✦　 ·　 ✧　 ·　 ✦</div>
+
+            <div className="cc-campus-building">
+              <div className="cc-campus-roof"></div>
+              <div className="cc-campus-name">CAMPUS</div>
+              <div className="cc-campus-pillars">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div className="cc-campus-door"></div>
+              <div className="cc-campus-windows">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <div className="cc-campus-ground"></div>
+          </div>
+
+        </section>
+
+        {/* RIGHT SIDE LOGIN CARD */}
+        <section className="cc-student-form-area">
+
+          <div className="cc-student-form-card">
+
+            <div className="cc-student-card-icon">
+              <GraduationCap />
+            </div>
+
+            <div className="cc-student-form-heading">
+              <h2>Student <span>Portal</span></h2>
+              <p>Login to your CampusCare account</p>
+            </div>
+
+            {error && (
+              <div className="cc-student-error">
+                <AlertCircle />
+                {error}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit}>
+
+              <div className="cc-student-field">
+                <label>Email Address *</label>
+                <div className="cc-student-input-wrap">
+                  <Mail />
+                  <input
+                    type="email"
+                    required
+                    placeholder="Enter your email"
+                    value={email}
+                    onChange={e => setEmail(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="cc-student-field">
+                <label>Password *</label>
+                <div className="cc-student-input-wrap">
+                  <Lock />
+                  <input
+                    type="password"
+                    required
+                    placeholder="Enter your password"
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                  />
+                </div>
+              </div>
+
+              <div className="cc-student-forgot-row">
+                <button
+                  type="button"
+                  onClick={() => setRoute('student-forgot')}
+                >
+                  Forgot Password?
+                </button>
+              </div>
+
+              <button
+                type="submit"
+                className="cc-student-submit"
+                disabled={loading}
+              >
+                <ArrowLeft />
+                {loading ? 'Logging in...' : 'Login'}
+              </button>
+
+              <div className="cc-student-divider">
+                <span></span>
+                <b>or</b>
+                <span></span>
+              </div>
+
+              <div className="cc-student-register">
+                Don't have an account?
+                <button
+                  type="button"
+                  onClick={() => setRoute('student-register')}
+                >
+                  Register here
+                </button>
+              </div>
+
+            </form>
+
+          </div>
+
+        </section>
+
       </div>
+
     </div>
   );
 };
 
-// 3. Admin Login
+
 const AdminLogin = ({ setRoute }) => {
   const { api, showToast } = useContext(AppContext);
   const [username, setUsername] = useState('');
@@ -560,51 +954,223 @@ const AdminLogin = ({ setRoute }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setLoading(true); setError('');
+    setLoading(true);
+    setError('');
+
     try {
       await api.adminLogin(username, password);
       showToast('Admin login successful!');
       setRoute('admin-dashboard');
     } catch (err) {
-      setError('Invalid username or password.'); // Generic error as requested
-    } finally { setLoading(false); }
+      setError('Invalid username or password.');
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="admin-login-page min-h-screen bg-gray-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
-      <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
-        <ShieldAlert className="mx-auto h-12 w-12 text-indigo-500" />
-        <h2 className="mt-6 text-3xl font-extrabold text-white">Admin Portal</h2>
-      </div>
-      <div className="mt-8 sm:mx-auto sm:w-full sm:max-w-md">
-        <Card className="p-8 bg-gray-800 border-gray-700">
-          {error && <div className="mb-4 bg-red-900/50 text-red-400 border border-red-800 p-3 rounded text-sm">{error}</div>}
-          <form onSubmit={handleSubmit}>
-            <div className="mb-4">
-               <label className="block text-sm font-medium text-gray-300 mb-1">Username</label>
-               <input required type="text" value={username} onChange={e => setUsername(e.target.value)} 
-                 className="block w-full rounded-lg border-gray-600 bg-gray-700 text-white shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm border p-2.5" />
-            </div>
-            <div className="mb-6">
-               <label className="block text-sm font-medium text-gray-300 mb-1">Password</label>
-               <input required type="password" value={password} onChange={e => setPassword(e.target.value)} 
-                 className="block w-full rounded-lg border-gray-600 bg-gray-700 text-white shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm border p-2.5" />
-            </div>
-            <div className="flex items-center justify-between mb-6">
-              <button type="button" onClick={() => setRoute('admin-recovery')} className="text-sm text-indigo-400 hover:text-indigo-300 font-medium">Forgot Password?</button>
-            </div>
-            <Button type="submit" className="w-full bg-indigo-600 hover:bg-indigo-700" disabled={loading}>{loading ? 'Authenticating...' : 'Login to Dashboard'}</Button>
-          </form>
-          <div className="mt-6 text-center">
-             <button onClick={() => setRoute('landing')} className="text-sm text-gray-400 hover:text-white inline-flex items-center">
-              <ArrowLeft className="w-4 h-4 mr-1" /> Back to Home
-            </button>
+    <div className="cc-admin-login-page">
+
+      {/* TOP NAVIGATION */}
+      <header className="cc-admin-header">
+
+        <div className="cc-admin-brand">
+          <span><GraduationCap /></span>
+          Campus<span>Care</span>
+        </div>
+
+        <nav>
+          <button type="button" onClick={() => setRoute('landing')}>
+            <Home /> Home
+          </button>
+          <button type="button" onClick={() => setRoute('landing')}>
+            <Users /> About
+          </button>
+          <button type="button" onClick={() => setRoute('landing')}>
+            <FileText /> Features
+          </button>
+        </nav>
+      </header>
+
+      {/* MAIN SECTION */}
+      <div className="cc-admin-layout">
+
+        {/* LEFT SIDE */}
+        <section className="cc-admin-welcome">
+
+          <div className="cc-admin-pill">
+            <ShieldAlert />
+            Admin Portal
           </div>
-        </Card>
+
+          <h1>
+            CampusCare
+            <br />
+            Admin <span>Access</span>
+          </h1>
+
+          <p className="cc-admin-description">
+            Secure access for administrators to manage students,
+            complaints, and system operations.
+          </p>
+
+          <div className="cc-admin-features">
+
+            <div className="cc-admin-feature">
+              <div className="cc-admin-feature-icon">
+                <Settings />
+              </div>
+              <div>
+                <h3>Manage Complaints</h3>
+                <p>View, update and resolve issues</p>
+              </div>
+            </div>
+
+            <div className="cc-admin-feature">
+              <div className="cc-admin-feature-icon">
+                <Users />
+              </div>
+              <div>
+                <h3>Manage Students</h3>
+                <p>Add, update and monitor students</p>
+              </div>
+            </div>
+
+            <div className="cc-admin-feature">
+              <div className="cc-admin-feature-icon">
+                <BarChart3 />
+              </div>
+              <div>
+                <h3>System Reports</h3>
+                <p>Track activity and generate insights</p>
+              </div>
+            </div>
+
+          </div>
+
+          {/* CAMPUS ILLUSTRATION */}
+          <div className="cc-admin-campus">
+            <div className="cc-admin-campus-stars">
+              ✦　·　✧　·　✦　·　✧
+            </div>
+
+            <div className="cc-admin-building">
+              <div className="cc-admin-building-roof"></div>
+              <div className="cc-admin-building-clock">✦</div>
+              <div className="cc-admin-building-label">CAMPUS</div>
+
+              <div className="cc-admin-building-columns">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+
+              <div className="cc-admin-building-door"></div>
+
+              <div className="cc-admin-building-windows">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <div className="cc-admin-campus-ground"></div>
+          </div>
+
+        </section>
+
+        {/* RIGHT SIDE LOGIN CARD */}
+        <section className="cc-admin-form-area">
+
+          <div className="cc-admin-form-card">
+
+            <div className="cc-admin-card-icon">
+              <ShieldAlert />
+            </div>
+
+            <div className="cc-admin-form-heading">
+              <h2>Admin <span>Portal</span></h2>
+              <p>Login to access the CampusCare dashboard</p>
+            </div>
+
+            {error && (
+              <div className="cc-admin-error">
+                <AlertCircle />
+                {error}
+              </div>
+            )}
+
+            <form onSubmit={handleSubmit}>
+
+              <div className="cc-admin-field">
+                <label>Username</label>
+                <div className="cc-admin-input-wrap">
+                  <User />
+                  <input
+                    required
+                    type="text"
+                    value={username}
+                    onChange={e => setUsername(e.target.value)}
+                    placeholder="Enter admin username"
+                    autoComplete="username"
+                  />
+                </div>
+              </div>
+
+              <div className="cc-admin-field">
+                <label>Password</label>
+                <div className="cc-admin-input-wrap">
+                  <Lock />
+                  <input
+                    required
+                    type="password"
+                    value={password}
+                    onChange={e => setPassword(e.target.value)}
+                    placeholder="Enter password"
+                    autoComplete="current-password"
+                  />
+                </div>
+              </div>
+
+              <div className="cc-admin-forgot">
+                <button
+                  type="button"
+                  onClick={() => setRoute('admin-recovery')}
+                >
+                  Forgot Password?
+                </button>
+              </div>
+
+              <button
+                type="submit"
+                className="cc-admin-submit"
+                disabled={loading}
+              >
+                <ArrowLeft />
+                {loading ? 'Authenticating...' : 'Login to Dashboard'}
+              </button>
+
+              <div className="cc-admin-divider">
+                <span></span>
+                <b>or</b>
+                <span></span>
+              </div>
+
+              <button
+                type="button"
+                className="cc-admin-home-button"
+                onClick={() => setRoute('landing')}
+              >
+                <ArrowLeft /> Back to Home
+              </button>
+
+            </form>
+
+          </div>
+
+        </section>
+
       </div>
     </div>
   );
 };
+
 
 // 4. Admin Recovery Flow
 const AdminRecovery = ({ setRoute }) => {
@@ -702,67 +1268,329 @@ const AdminRecovery = ({ setRoute }) => {
   );
 };
 
-// 5. Student Register
+
+// 5. Student Register - Premium Neon Design
 const StudentRegister = ({ setRoute }) => {
   const { api, showToast } = useContext(AppContext);
+
   const [formData, setFormData] = useState({
-    name: '', studentId: '', email: '', phone: '', department: '', course: '', semester: '', password: '', confirmPassword: ''
+    name: '',
+    studentId: '',
+    email: '',
+    phone: '',
+    department: '',
+    course: '',
+    semester: '',
+    password: '',
+    confirmPassword: ''
   });
+
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const handleChange = (e) => setFormData({...formData, [e.target.name]: e.target.value});
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (formData.password !== formData.confirmPassword) return setError("Passwords do not match");
-    if (formData.password.length < 6) return setError("Password must be at least 6 characters");
-    
-    setLoading(true); setError('');
+
+    if (formData.password !== formData.confirmPassword) {
+      return setError("Passwords do not match");
+    }
+
+    if (formData.password.length < 6) {
+      return setError("Password must be at least 6 characters");
+    }
+
+    setLoading(true);
+    setError('');
+
     try {
       const { confirmPassword, ...submitData } = formData;
       await api.register(submitData);
+
       showToast('Registration successful! Please login.');
       setRoute('student-login');
     } catch (err) {
       setError(err.message);
-    } finally { setLoading(false); }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-3xl mx-auto">
-        <div className="text-center mb-8">
-           <Building className="mx-auto h-12 w-12 text-indigo-600" />
-          <h2 className="mt-4 text-3xl font-extrabold text-gray-900">Student Registration</h2>
-          <p className="mt-2 text-gray-600">Create your CampusCare account to submit complaints.</p>
+    <div className="cc-student-register-page">
+
+      {/* NAVBAR */}
+      <header className="cc-register-header">
+        <div className="cc-register-brand">
+          <span><GraduationCap /></span>
+          Campus<span>Care</span>
         </div>
-        <Card className="p-8">
-          {error && <div className="mb-4 bg-red-50 text-red-600 p-3 rounded text-sm">{error}</div>}
-          <form onSubmit={handleSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="md:col-span-2">
-              <Input label="Full Name" name="name" required value={formData.name} onChange={handleChange} icon={User} />
-            </div>
-            <Input label="Student ID / Enrollment" name="studentId" required value={formData.studentId} onChange={handleChange} icon={Hash} />
-            <Input label="Email Address" name="email" type="email" required value={formData.email} onChange={handleChange} icon={Mail} />
-            <Input label="Phone Number" name="phone" required value={formData.phone} onChange={handleChange} icon={Phone} />
-            <Select label="Department" name="department" required value={formData.department} onChange={handleChange} 
-              options={['Computer Science', 'Electrical', 'Mechanical', 'Civil', 'Business', 'Arts']} />
-            <Input label="Course" name="course" required value={formData.course} onChange={handleChange} icon={GraduationCap} />
-            <Select label="Semester" name="semester" required value={formData.semester} onChange={handleChange} 
-              options={['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th']} />
-            <Input label="Password" name="password" type="password" required value={formData.password} onChange={handleChange} icon={Lock} />
-            <Input label="Confirm Password" name="confirmPassword" type="password" required value={formData.confirmPassword} onChange={handleChange} icon={Lock} />
-            <div className="md:col-span-2 pt-4">
-              <Button type="submit" className="w-full text-lg py-3" disabled={loading}>{loading ? 'Registering...' : 'Create Account'}</Button>
-            </div>
-          </form>
-          <div className="mt-6 text-center">
-            <p className="text-sm text-gray-600">
-              Already have an account? <button onClick={() => setRoute('student-login')} className="text-indigo-600 font-medium hover:underline">Login here</button>
-            </p>
+
+        <nav>
+          <button type="button" onClick={() => setRoute('landing')}>
+            <Home /> Home
+          </button>
+          <button type="button" onClick={() => setRoute('landing')}>
+            <Users /> About
+          </button>
+          <button type="button" onClick={() => setRoute('landing')}>
+            <BookOpen /> Features
+          </button>
+        </nav>
+
+        <button
+          type="button"
+          className="cc-register-back"
+          onClick={() => setRoute('student-login')}
+        >
+          <ArrowLeft /> Back to Login
+        </button>
+      </header>
+
+      {/* MAIN LAYOUT */}
+      <div className="cc-register-layout">
+
+        {/* LEFT SIDE */}
+        <section className="cc-register-welcome">
+
+          <div className="cc-register-pill">
+            <User /> Student Registration
           </div>
-        </Card>
+
+          <h1>
+            Join <span>CampusCare</span>
+          </h1>
+
+          <p className="cc-register-description">
+            Create your CampusCare account to submit complaints,
+            track progress and get quick resolutions.
+          </p>
+
+          <div className="cc-register-features">
+
+            <div className="cc-register-feature">
+              <div className="cc-register-feature-icon">
+                <FileText />
+              </div>
+              <div>
+                <h3>Raise Complaints</h3>
+                <p>Report campus issues easily</p>
+              </div>
+            </div>
+
+            <div className="cc-register-feature">
+              <div className="cc-register-feature-icon">
+                <BarChart3 />
+              </div>
+              <div>
+                <h3>Track Progress</h3>
+                <p>Check real-time status</p>
+              </div>
+            </div>
+
+            <div className="cc-register-feature">
+              <div className="cc-register-feature-icon">
+                <ShieldAlert />
+              </div>
+              <div>
+                <h3>Quick Resolution</h3>
+                <p>Get faster and transparent support</p>
+              </div>
+            </div>
+
+          </div>
+
+          {/* CAMPUS ILLUSTRATION */}
+          <div className="cc-register-campus">
+            <div className="cc-register-campus-stars">✦　✧　·　✦　✧</div>
+
+            <div className="cc-register-building">
+              <div className="cc-register-building-roof"></div>
+              <div className="cc-register-building-label">CAMPUS</div>
+              <div className="cc-register-building-columns">
+                <i></i><i></i><i></i><i></i><i></i>
+              </div>
+              <div className="cc-register-building-door"></div>
+              <div className="cc-register-building-windows">
+                <i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+
+            <div className="cc-register-campus-ground"></div>
+          </div>
+
+        </section>
+
+        {/* RIGHT REGISTRATION CARD */}
+        <section className="cc-register-form-area">
+
+          <div className="cc-register-card">
+
+            <div className="cc-register-card-icon">
+              <User />
+            </div>
+
+            <div className="cc-register-card-heading">
+              <h2>Create <span>Student</span> Account</h2>
+              <p>Fill in your details to register on CampusCare.</p>
+            </div>
+
+            {error && (
+              <div className="cc-register-error">
+                <AlertCircle />
+                {error}
+              </div>
+            )}
+
+            <form
+              onSubmit={handleSubmit}
+              className="cc-register-form"
+            >
+
+              <div className="cc-register-grid">
+
+                <Input
+                  label="Full Name"
+                  name="name"
+                  required
+                  value={formData.name}
+                  onChange={handleChange}
+                  placeholder="Enter your full name"
+                  icon={User}
+                />
+
+                <Input
+                  label="Student ID / Enrollment"
+                  name="studentId"
+                  required
+                  value={formData.studentId}
+                  onChange={handleChange}
+                  placeholder="Enter your student ID"
+                  icon={Hash}
+                />
+
+                <Input
+                  label="Email Address"
+                  name="email"
+                  type="email"
+                  required
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="Enter your email address"
+                  icon={Mail}
+                />
+
+                <Input
+                  label="Phone Number"
+                  name="phone"
+                  required
+                  value={formData.phone}
+                  onChange={handleChange}
+                  placeholder="Enter your phone number"
+                  icon={Phone}
+                />
+
+                <div className="cc-register-select-field">
+                  <label><Building /> Department *</label>
+                  <select
+                    name="department"
+                    required
+                    value={formData.department}
+                    onChange={handleChange}
+                  >
+                    <option value="">Select Department</option>
+                    <option value="Computer Science">Computer Science</option>
+                    <option value="Electrical">Electrical</option>
+                    <option value="Mechanical">Mechanical</option>
+                    <option value="Civil">Civil</option>
+                    <option value="Business">Business</option>
+                    <option value="Arts">Arts</option>
+                  </select>
+                </div>
+
+                <Input
+                  label="Course"
+                  name="course"
+                  required
+                  value={formData.course}
+                  onChange={handleChange}
+                  placeholder="Enter your course (e.g. BCA)"
+                  icon={GraduationCap}
+                />
+
+                <div className="cc-register-select-field">
+                  <label><BookOpen /> Semester *</label>
+                  <select
+                    name="semester"
+                    required
+                    value={formData.semester}
+                    onChange={handleChange}
+                  >
+                    <option value="">Select Semester</option>
+                    {['1st', '2nd', '3rd', '4th', '5th', '6th', '7th', '8th'].map(sem => (
+                      <option key={sem} value={sem}>{sem} Semester</option>
+                    ))}
+                  </select>
+                </div>
+
+                <Input
+                  label="Password"
+                  name="password"
+                  type="password"
+                  required
+                  value={formData.password}
+                  onChange={handleChange}
+                  placeholder="Create a password"
+                  icon={Lock}
+                />
+
+                <div className="cc-register-full-width">
+                  <Input
+                    label="Confirm Password"
+                    name="confirmPassword"
+                    type="password"
+                    required
+                    value={formData.confirmPassword}
+                    onChange={handleChange}
+                    placeholder="Re-enter your password"
+                    icon={Lock}
+                  />
+                </div>
+
+              </div>
+
+              <Button
+                type="submit"
+                className="cc-register-submit"
+                disabled={loading}
+              >
+                <User />
+                {loading ? 'Creating Account...' : 'Register Account'}
+              </Button>
+
+              <div className="cc-register-divider">
+                <span></span>
+                <b>or</b>
+                <span></span>
+              </div>
+
+              <div className="cc-register-login-link">
+                Already have an account?
+                <button
+                  type="button"
+                  onClick={() => setRoute('student-login')}
+                >
+                  Login here
+                </button>
+              </div>
+
+            </form>
+          </div>
+        </section>
+
       </div>
     </div>
   );
@@ -799,7 +1627,7 @@ const DashboardLayout = ({ role, activeRoute, setRoute, children }) => {
   };
 
   return (
-    <div className="dashboard-shell min-h-screen bg-gray-50 flex">
+    <div className={`dashboard-shell ${role === 'admin' ? 'admin-dashboard-shell' : 'student-dashboard-shell'} min-h-screen flex`}>
       {/* Mobile Sidebar Overlay */}
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-40 lg:hidden" onClick={() => setMobileMenuOpen(false)}>
@@ -1273,277 +2101,762 @@ const AdminComplaintControls = ({ complaint }) => {
 };
 
 // Admin Dashboard
-const AdminDashboard = () => {
- const { complaints, users } = useContext(AppContext);
-  
-  const stats = {
-    total: complaints.length,
-    pending: complaints.filter(c => c.status === 'Pending').length,
-    inProgress: complaints.filter(c => c.status === 'In Progress').length,
-    resolved: complaints.filter(c => c.status === 'Resolved').length,
-    urgent: complaints.filter(c => c.priority === 'Urgent').length,
-    students: users.filter(u => u.role === 'student').length
-  };
 
-  // Calculate distributions for simple visualization
-  const getPercentage = (count) => stats.total === 0 ? 0 : Math.round((count / stats.total) * 100);
+
+const AdminDashboard = ({ setRoute }) => {
+  const { complaints, users } = useContext(AppContext);
+
+  const total = complaints.length;
+  const pending = complaints.filter(c => c.status === "Pending").length;
+  const progress = complaints.filter(c => c.status === "In Progress").length;
+  const resolved = complaints.filter(c => c.status === "Resolved").length;
+  const students = users.filter(u => u.role === "student").length;
+  const rejected = complaints.filter(c => c.status === "Rejected").length;
+
+  const safeTotal = total || 1;
+  const resolvedPct = resolved / safeTotal * 100;
+  const pendingPct = pending / safeTotal * 100;
+  const progressPct = progress / safeTotal * 100;
+
+  const days = Array.from({ length: 7 }, (_, i) => {
+    const date = new Date();
+    date.setDate(date.getDate() - (6 - i));
+    return date;
+  });
+
+  const counts = days.map(date =>
+    complaints.filter(c =>
+      c.createdAt &&
+      new Date(c.createdAt).toDateString() === date.toDateString()
+    ).length
+  );
+
+  const maxCount = Math.max(1, ...counts);
+  const points = counts.map((v, i) =>
+    `${35 + i * 65},${155 - (v / maxCount) * 115}`
+  ).join(" ");
+
+  const donut = total
+    ? `conic-gradient(#35e6ad 0% ${resolvedPct}%, #ffb547 ${resolvedPct}% ${resolvedPct + pendingPct}%, #4e9eff ${resolvedPct + pendingPct}% ${resolvedPct + pendingPct + progressPct}%, #f06b9c ${resolvedPct + pendingPct + progressPct}% 100%)`
+    : "#30395f";
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Admin Dashboard</h1>
-      
-      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        <Card className="p-4 bg-gray-50 text-center"><p className="text-sm text-gray-500">Total</p><p className="text-2xl font-bold">{stats.total}</p></Card>
-        <Card className="p-4 bg-yellow-50 text-center"><p className="text-sm text-yellow-600">Pending</p><p className="text-2xl font-bold text-yellow-700">{stats.pending}</p></Card>
-        <Card className="p-4 bg-blue-50 text-center"><p className="text-sm text-blue-600">In Progress</p><p className="text-2xl font-bold text-blue-700">{stats.inProgress}</p></Card>
-        <Card className="p-4 bg-green-50 text-center"><p className="text-sm text-green-600">Resolved</p><p className="text-2xl font-bold text-green-700">{stats.resolved}</p></Card>
-        <Card className="p-4 bg-red-50 text-center"><p className="text-sm text-red-600">Urgent</p><p className="text-2xl font-bold text-red-700">{stats.urgent}</p></Card>
-        <Card className="p-4 bg-indigo-50 text-center"><p className="text-sm text-indigo-600">Students</p><p className="text-2xl font-bold text-indigo-700">{stats.students}</p></Card>
+    <div className="admin-neon-page">
+
+      <div className="admin-page-heading">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>Monitor complaints, students, and campus activities in real time.</p>
+        </div>
+        <span className="admin-live-badge"><i /> Live Overview</span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <Card className="p-6">
-          <h3 className="text-lg font-bold text-gray-900 mb-4">Status Distribution</h3>
-          <div className="space-y-4">
-             {['Pending', 'In Progress', 'Resolved', 'Rejected'].map(status => {
-               const count = complaints.filter(c => c.status === status).length;
-               const pct = getPercentage(count);
-               const colors = { 'Pending':'bg-yellow-400', 'In Progress':'bg-blue-400', 'Resolved':'bg-green-400', 'Rejected':'bg-red-400' };
-               return (
-                 <div key={status}>
-                   <div className="flex justify-between text-sm mb-1"><span className="text-gray-600">{status}</span><span className="font-medium">{count} ({pct}%)</span></div>
-                   <div className="w-full bg-gray-200 rounded-full h-2">
-                     <div className={`${colors[status]} h-2 rounded-full`} style={{ width: `${pct}%` }}></div>
-                   </div>
-                 </div>
-               )
-             })}
-          </div>
-        </Card>
-        <Card className="p-6">
-           <h3 className="text-lg font-bold text-gray-900 mb-4">Latest Complaints</h3>
-           <div className="space-y-3">
-             {complaints.slice(0, 4).map(c => (
-               <div key={c.id} className="flex justify-between items-center p-3 hover:bg-gray-50 rounded border border-gray-100">
-                 <div>
-                   <p className="text-sm font-medium text-gray-900 truncate max-w-[200px]">{c.title}</p>
-                   <p className="text-xs text-gray-500">{c.id} &bull; {c.studentName}</p>
-                 </div>
-                 <StatusBadge status={c.status} />
-               </div>
-             ))}
-           </div>
-        </Card>
+      {/* STAT CARDS */}
+      <div className="admin-stat-grid">
+
+        <div className="admin-stat-card stat-cyan">
+          <div className="admin-stat-icon"><Users /></div>
+          <div><strong>{students.toLocaleString()}</strong><span>Total Students</span></div>
+        </div>
+
+        <div className="admin-stat-card stat-purple">
+          <div className="admin-stat-icon"><FileText /></div>
+          <div><strong>{total.toLocaleString()}</strong><span>Total Complaints</span></div>
+        </div>
+
+        <div className="admin-stat-card stat-orange">
+          <div className="admin-stat-icon"><Clock /></div>
+          <div><strong>{pending.toLocaleString()}</strong><span>Pending</span></div>
+        </div>
+
+        <div className="admin-stat-card stat-green">
+          <div className="admin-stat-icon"><CheckCircle /></div>
+          <div><strong>{resolved.toLocaleString()}</strong><span>Resolved</span></div>
+        </div>
+
       </div>
+
+      {/* CHARTS */}
+      <div className="admin-dashboard-grid">
+
+        <section className="admin-panel">
+          <div className="admin-panel-heading">
+            <div>
+              <h2>Complaint Status (All Time)</h2>
+              <p>Current status distribution</p>
+            </div>
+          </div>
+
+          <div className="admin-donut-layout">
+            <div className="admin-donut" style={{ background: donut }}>
+              <div className="admin-donut-hole">
+                <strong>{total}</strong>
+                <span>Complaints</span>
+              </div>
+            </div>
+
+            <div className="admin-chart-legend">
+              <div><i className="legend-green" /><span>Resolved</span><b>{resolved}</b></div>
+              <div><i className="legend-orange" /><span>Pending</span><b>{pending}</b></div>
+              <div><i className="legend-blue" /><span>In Progress</span><b>{progress}</b></div>
+              <div><i className="legend-pink" /><span>Rejected</span><b>{rejected}</b></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="admin-panel">
+          <div className="admin-panel-heading">
+            <div>
+              <h2>Complaints Overview</h2>
+              <p>Submissions over the last 7 days</p>
+            </div>
+            <span className="admin-panel-tag">Last 7 Days</span>
+          </div>
+
+          <div className="admin-line-chart">
+            <svg viewBox="0 0 440 190" role="img" aria-label="Seven day complaint trend">
+              {[40, 80, 120, 160].map(y => (
+                <line key={y} x1="25" y1={y} x2="425" y2={y} className="chart-grid-line" />
+              ))}
+              <polyline
+                points={points}
+                fill="none"
+                stroke="#d66bff"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              {counts.map((v, i) => (
+                <circle
+                  key={i}
+                  cx={35 + i * 65}
+                  cy={155 - (v / maxCount) * 115}
+                  r="5"
+                  fill="#65c9ff"
+                  stroke="white"
+                  strokeWidth="2"
+                />
+              ))}
+            </svg>
+
+            <div className="admin-line-labels">
+              {days.map((date, i) => (
+                <span key={i}>
+                  {date.toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
+                </span>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="admin-panel admin-quick-panel">
+          <div className="admin-panel-heading">
+            <div>
+              <h2>Quick Actions</h2>
+              <p>Frequently used tools</p>
+            </div>
+          </div>
+
+          <button className="admin-quick-action" onClick={() => setRoute("admin-announcements")}>
+            <span className="quick-purple"><PlusCircle /></span>
+            <span>New Announcement</span>
+            <ChevronRight />
+          </button>
+
+          <button className="admin-quick-action" onClick={() => setRoute("admin-departments")}>
+            <span className="quick-cyan"><Building /></span>
+            <span>Add Department</span>
+            <ChevronRight />
+          </button>
+
+          <button className="admin-quick-action" onClick={() => setRoute("admin-departments")}>
+            <span className="quick-blue"><Users /></span>
+            <span>Manage Staff</span>
+            <ChevronRight />
+          </button>
+        </section>
+
+      </div>
+
+      {/* LATEST COMPLAINTS */}
+      <section className="admin-panel admin-latest-panel">
+        <div className="admin-panel-heading">
+          <div>
+            <h2>Latest Complaints</h2>
+            <p>Recently submitted campus complaints</p>
+          </div>
+          <button className="admin-text-link" onClick={() => setRoute("admin-complaints")}>
+            View All <ChevronRight />
+          </button>
+        </div>
+
+        <div className="admin-latest-list">
+          {complaints.slice(0, 5).map(c => (
+            <div className="admin-latest-row" key={c.id}>
+              <div className="admin-latest-file"><FileText /></div>
+              <div className="admin-latest-info">
+                <strong>{c.title}</strong>
+                <span>{c.id} · {c.studentName}</span>
+              </div>
+              <StatusBadge status={c.status} />
+              <button
+                className="admin-action-btn action-view"
+                onClick={() => setRoute(`admin-complaint-detail-${c.id}`)}
+                title="View complaint"
+              >
+                <Eye />
+              </button>
+            </div>
+          ))}
+
+          {complaints.length === 0 && (
+            <div className="admin-empty-state">No complaints available yet.</div>
+          )}
+        </div>
+      </section>
+
     </div>
   );
 };
 
+
+
 // Admin All Complaints
+
 const AdminAllComplaints = ({ setRoute }) => {
-  const { complaints } = useContext(AppContext);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('All');
-  const [priorityFilter, setPriorityFilter] = useState('All');
-  
+  const { complaints, api, showToast } = useContext(AppContext);
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
+  const [priorityFilter, setPriorityFilter] = useState("All");
+
   const filtered = complaints.filter(c => {
-    const matchesSearch = c.title.toLowerCase().includes(searchTerm.toLowerCase()) || 
-                          c.id.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                          c.studentName.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesStatus = statusFilter === 'All' || c.status === statusFilter;
-    const matchesPriority = priorityFilter === 'All' || c.priority === priorityFilter;
+    const search = searchTerm.toLowerCase();
+
+    const matchesSearch =
+      (c.title || "").toLowerCase().includes(search) ||
+      (c.id || "").toLowerCase().includes(search) ||
+      (c.studentName || "").toLowerCase().includes(search);
+
+    const matchesStatus = statusFilter === "All" || c.status === statusFilter;
+    const matchesPriority = priorityFilter === "All" || c.priority === priorityFilter;
+
     return matchesSearch && matchesStatus && matchesPriority;
   });
 
-  return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Manage Complaints</h1>
+  const handleDelete = async (id) => {
+    if (!window.confirm(`Delete complaint ${id}?`)) return;
 
-      <Card className="p-4 grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="md:col-span-2 relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-          <input type="text" placeholder="Search ID, Title, or Student Name..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-indigo-500 focus:border-indigo-500 text-sm" />
+    try {
+      await api.deleteComplaint(id);
+      showToast("Complaint deleted successfully");
+    } catch (error) {
+      showToast(error.message || "Unable to delete complaint", "error");
+    }
+  };
+
+  const exportCSV = () => {
+    const rows = [
+      ["Complaint ID", "Student", "Title", "Category", "Priority", "Status", "Date"],
+      ...filtered.map(c => [
+        c.id, c.studentName, c.title, c.category, c.priority,
+        c.status, c.createdAt ? new Date(c.createdAt).toLocaleDateString() : ""
+      ])
+    ];
+
+    const csv = rows.map(row =>
+      row.map(value => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")
+    ).join("\n");
+
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "CampusCare-Complaints.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="admin-neon-page admin-complaints-page">
+
+      <div className="admin-page-heading">
+        <div>
+          <h1>Manage Complaints</h1>
+          <p>View, track, update and resolve student complaints.</p>
         </div>
-        <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="border rounded-lg px-3 py-2 bg-white text-sm">
+      </div>
+
+      <div className="admin-filter-panel">
+
+        <div className="admin-search-box">
+          <Search />
+          <input
+            type="search"
+            placeholder="Search by ID, Title, or Student Name..."
+            value={searchTerm}
+            onChange={e => setSearchTerm(e.target.value)}
+          />
+        </div>
+
+        <select
+          value={statusFilter}
+          onChange={e => setStatusFilter(e.target.value)}
+          aria-label="Filter by status"
+        >
           <option value="All">All Statuses</option>
           <option value="Pending">Pending</option>
           <option value="In Progress">In Progress</option>
           <option value="Resolved">Resolved</option>
           <option value="Rejected">Rejected</option>
         </select>
-        <select value={priorityFilter} onChange={e => setPriorityFilter(e.target.value)} className="border rounded-lg px-3 py-2 bg-white text-sm">
+
+        <select
+          value={priorityFilter}
+          onChange={e => setPriorityFilter(e.target.value)}
+          aria-label="Filter by priority"
+        >
           <option value="All">All Priorities</option>
           <option value="Low">Low</option>
           <option value="Medium">Medium</option>
           <option value="High">High</option>
           <option value="Urgent">Urgent</option>
         </select>
-      </Card>
+          <button className="admin-neon-button" onClick={exportCSV}>
+          <FileText /> Export CSV
+          </button>
+      </div>
 
-      <Card className="overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+      <section className="admin-panel admin-table-panel">
+        <div className="admin-table-heading">
+          <div>
+            <h2>Complaint Records</h2>
+            <p>Showing {filtered.length} of {complaints.length} complaints</p>
+          </div>
+          <span className="admin-panel-tag">{filtered.length} Records</span>
+        </div>
+
+        <div className="admin-table-wrap">
+          <table className="admin-neon-table">
+            <thead>
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID & Student</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Issue</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Priority</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Manage</th>
+                <th>Complaint ID</th>
+                <th>Student</th>
+                <th>Issue / Title</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
+            <tbody>
               {filtered.map(c => (
-                <tr key={c.id} className="hover:bg-gray-50">
-                  <td className="px-6 py-4">
-                    <div className="text-sm font-medium text-gray-900">{c.id}</div>
-                    <div className="text-xs text-gray-500">{c.studentName}</div>
+                <tr key={c.id}>
+                  <td><strong className="admin-table-id">{c.id}</strong></td>
+                  <td>{c.studentName}</td>
+                  <td>
+                    <strong>{c.title}</strong>
+                    <small>{c.category}</small>
                   </td>
-                  <td className="px-6 py-4">
-                    <div className="text-sm text-gray-900 truncate max-w-[200px] font-medium">{c.title}</div>
-                    <div className="text-xs text-gray-500">{c.category}</div>
-                  </td>
-                  <td className="px-6 py-4 whitespace-nowrap"><PriorityBadge priority={c.priority} /></td>
-                  <td className="px-6 py-4 whitespace-nowrap"><StatusBadge status={c.status} /></td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{new Date(c.createdAt).toLocaleDateString()}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                     <Button variant="outline" className="px-3 py-1 text-xs" onClick={() => setRoute(`admin-complaint-detail-${c.id}`)}>Open</Button>
+                  <td><span className={`admin-priority priority-${(c.priority || "low").toLowerCase()}`}>{c.priority}</span></td>
+                  <td><StatusBadge status={c.status} /></td>
+                  <td>{c.createdAt ? new Date(c.createdAt).toLocaleDateString() : "—"}</td>
+                  <td>
+                    <div className="admin-row-actions">
+                      <button
+                        className="admin-action-btn action-view"
+                        title="View complaint"
+                        onClick={() => setRoute(`admin-complaint-detail-${c.id}`)}
+                      >
+                        <Eye />
+                      </button>
+
+                      <button
+                        className="admin-action-btn action-edit"
+                        title="Edit complaint"
+                        onClick={() => setRoute(`admin-complaint-detail-${c.id}`)}
+                      >
+                        <FileEdit />
+                      </button>
+
+                      <button
+                        className="admin-action-btn action-delete"
+                        title="Delete complaint"
+                        onClick={() => handleDelete(c.id)}
+                      >
+                        <Trash2 />
+                      </button>
+                    </div>
                   </td>
                 </tr>
               ))}
+
+              {filtered.length === 0 && (
+                <tr>
+                  <td colSpan="7" className="admin-empty-cell">
+                    No matching complaints found.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
-      </Card>
+      </section>
+
     </div>
   );
 };
+
 
 // Admin Student List
-const AdminStudentList = () => {
+
+
+const AdminStudentList = ({ setRoute }) => {
   const { users } = useContext(AppContext);
-  const students = users.filter(u => u.role === 'student');
+  const [searchTerm, setSearchTerm] = useState("");
+  const [selectedStudent, setSelectedStudent] = useState(null);
+
+  const students = users.filter(u => {
+    if (u.role !== "student") return false;
+
+    const search = searchTerm.toLowerCase();
+
+    return (
+      (u.name || "").toLowerCase().includes(search) ||
+      (u.studentId || "").toLowerCase().includes(search) ||
+      (u.email || "").toLowerCase().includes(search)
+    );
+  });
+
+  const exportCSV = () => {
+    const rows = [
+      ["Name", "Student ID", "Email", "Phone", "Department", "Course", "Semester"],
+      ...students.map(s => [
+        s.name, s.studentId, s.email, s.phone,
+        s.department, s.course, s.semester
+      ])
+    ];
+
+    const csv = rows.map(row =>
+      row.map(value => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")
+    ).join("\n");
+
+    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "CampusCare-Students.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
 
   return (
-    <div className="space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Registered Students</h1>
-      <Card className="overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+    <div className="admin-neon-page admin-students-page">
+      <div className="admin-page-heading">
+        <div>
+          <h1>Registered Students</h1>
+          <p>List of students registered on CampusCare.</p>
+        </div>
+        <div className="admin-student-heading-actions">
+  <button
+    className="admin-neon-button admin-add-student"
+    onClick={() => setRoute('student-register')}
+  >
+    <PlusCircle /> Add Student
+  </button>
+</div>
+        <button className="admin-neon-button" onClick={exportCSV}>
+          <FileText /> Export CSV
+        </button>
+      </div>
+
+      <div className="admin-filter-panel">
+        <div className="admin-search-box">
+          <Search />
+          <input
+            type="search"
+            placeholder="Search by Name, Student ID, or Email..."
+            value={searchTerm}
+            onChange={e => setSearchTerm(e.target.value)}
+          />
+        </div>
+        <span className="admin-panel-tag">{students.length} Students</span>
+      </div>
+
+      <section className="admin-panel admin-table-panel">
+        <div className="admin-table-heading">
+          <div>
+            <h2>Student Directory</h2>
+            <p>Registered student records</p>
+          </div>
+        </div>
+
+        <div className="admin-table-wrap">
+          <table className="admin-neon-table">
+            <thead>
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Name</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Student ID</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Contact</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Course Info</th>
+                <th>#</th>
+                <th>Name</th>
+                <th>Student ID</th>
+                <th>Contact</th>
+                <th>Department</th>
+                <th>Course / Semester</th>
+                <th>Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {students.map(s => (
-                <tr key={s.id} className="hover:bg-gray-50">
-                  <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{s.name}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{s.studentId}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    <div>{s.email}</div>
-                    <div className="text-xs">{s.phone}</div>
+            <tbody>
+              {students.map((s, index) => (
+                <tr key={s.id}>
+                  <td>{index + 1}</td>
+                  <td><strong>{s.name}</strong></td>
+                  <td><span className="admin-table-id">{s.studentId}</span></td>
+                  <td>
+                    <strong>{s.email}</strong>
+                    <small>{s.phone}</small>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                    <div>{s.department}</div>
-                    <div className="text-xs">{s.course} - {s.semester} Sem</div>
+                  <td>{s.department}</td>
+                  <td>{s.course} · {s.semester} Sem</td>
+                  <td>
+                    <button
+                      className="admin-action-btn action-view"
+                      title="View student details"
+                      onClick={() => setSelectedStudent(s)}
+                    >
+                      <Eye />
+                    </button>
                   </td>
                 </tr>
               ))}
+
+              {students.length === 0 && (
+                <tr>
+                  <td colSpan="7" className="admin-empty-cell">
+                    No students found.
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
-      </Card>
+      </section>
+
+      {selectedStudent && (
+        <div
+          className="admin-modal-backdrop"
+          onClick={() => setSelectedStudent(null)}
+        >
+          <div className="admin-modal" onClick={e => e.stopPropagation()}>
+            <button
+              className="admin-modal-close"
+              onClick={() => setSelectedStudent(null)}
+            >
+              ×
+            </button>
+
+            <div className="admin-modal-avatar">
+              {selectedStudent.name?.charAt(0)}
+            </div>
+
+            <h2>{selectedStudent.name}</h2>
+            <p>{selectedStudent.studentId}</p>
+
+            <div className="admin-student-detail-grid">
+              <span>Email</span><strong>{selectedStudent.email}</strong>
+              <span>Phone</span><strong>{selectedStudent.phone}</strong>
+              <span>Department</span><strong>{selectedStudent.department}</strong>
+              <span>Course</span><strong>{selectedStudent.course}</strong>
+              <span>Semester</span><strong>{selectedStudent.semester}</strong>
+            </div>
+
+            <button
+              className="admin-neon-button"
+              onClick={() => setSelectedStudent(null)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
 
+
+
 // ================= API BASE URL =================
-const API_BASE = "https://campus-care-nyfl.onrender.com";
+const API_BASE = "https://campus-care-nyfl.onrender.com";   
 
 
 // ================= ADMIN REPORTS & ANALYTICS =================
+
 const AdminReports = () => {
   const { complaints } = useContext(AppContext);
 
   const total = complaints.length;
+  const resolved = complaints.filter(c => c.status === "Resolved").length;
   const pending = complaints.filter(c => c.status === "Pending").length;
   const progress = complaints.filter(c => c.status === "In Progress").length;
-  const resolved = complaints.filter(c => c.status === "Resolved").length;
   const rejected = complaints.filter(c => c.status === "Rejected").length;
+  const resolutionRate = total ? Math.round((resolved / total) * 100) : 0;
 
-  const percentage = value =>
-    total ? Math.round((value / total) * 100) : 0;
-
-  const stats = [
-    { label: "Total Complaints", value: total, color: "text-indigo-600" },
-    { label: "Pending", value: pending, color: "text-yellow-600" },
-    { label: "In Progress", value: progress, color: "text-blue-600" },
-    { label: "Resolved", value: resolved, color: "text-green-600" },
-    { label: "Rejected", value: rejected, color: "text-red-600" },
+  const statuses = [
+    { label: "Resolved", value: resolved, color: "#35e6ad" },
+    { label: "Pending", value: pending, color: "#ffb547" },
+    { label: "In Progress", value: progress, color: "#4e9eff" },
+    { label: "Rejected", value: rejected, color: "#f06b9c" }
   ];
 
+  const departmentCounts = complaints.reduce((acc, complaint) => {
+    const department = complaint.assignedDepartment || "Unassigned";
+    acc[department] = (acc[department] || 0) + 1;
+    return acc;
+  }, {});
+
+  const departments = Object.entries(departmentCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6);
+
+  const maxDepartment = Math.max(1, ...departments.map(item => item[1]));
+  const donutParts = statuses.map(item => item.value);
+  const totalForDonut = total || 1;
+
+  let currentPercent = 0;
+  const donutSegments = statuses.map(item => {
+    const start = currentPercent;
+    currentPercent += (item.value / totalForDonut) * 100;
+    return `${item.color} ${start}% ${currentPercent}%`;
+  }).join(", ");
+
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">Reports & Analytics</h1>
-        <p className="text-gray-500 mt-1">
-          Campus complaint performance overview
-        </p>
+    <div className="admin-neon-page admin-reports-page">
+
+      <div className="admin-page-heading">
+        <div>
+          <h1>Reports & Analytics</h1>
+          <p>Detailed insights and performance reports.</p>
+        </div>
+        <button
+          className="admin-neon-button"
+          onClick={() => window.print()}
+        >
+          <FileText /> Print Report
+        </button>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-        {stats.map(item => (
-          <Card key={item.label} className="p-5">
-            <p className="text-sm text-gray-500">{item.label}</p>
-            <p className={`text-3xl font-bold mt-2 ${item.color}`}>
-              {item.value}
-            </p>
-          </Card>
-        ))}
+      {/* REPORT STATS */}
+      <div className="admin-stat-grid admin-report-stats">
+
+        <div className="admin-stat-card stat-purple">
+          <div className="admin-stat-icon"><FileText /></div>
+          <div><strong>{total}</strong><span>Total Complaints</span></div>
+        </div>
+
+        <div className="admin-stat-card stat-green">
+          <div className="admin-stat-icon"><CheckCircle /></div>
+          <div><strong>{resolved}</strong><span>Resolved</span></div>
+        </div>
+
+        <div className="admin-stat-card stat-orange">
+          <div className="admin-stat-icon"><Clock /></div>
+          <div><strong>{pending}</strong><span>Pending</span></div>
+        </div>
+
+        <div className="admin-stat-card stat-cyan">
+          <div className="admin-stat-icon"><BarChart3 /></div>
+          <div><strong>{resolutionRate}%</strong><span>Resolution Rate</span></div>
+        </div>
+
       </div>
 
-      <Card className="p-6">
-        <h2 className="text-lg font-bold mb-5">
-          Complaint Status Distribution
-        </h2>
+      {/* REPORT CHARTS */}
+      <div className="admin-report-chart-grid">
 
-        {stats.slice(1).map(item => (
-          <div key={item.label} className="mb-5">
-            <div className="flex justify-between text-sm mb-2">
-              <span>{item.label}</span>
-              <span>{item.value} ({percentage(item.value)}%)</span>
-            </div>
-
-            <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-indigo-500 rounded-full"
-                style={{ width: `${percentage(item.value)}%` }}
-              />
+        {/* DEPARTMENT BAR CHART */}
+        <section className="admin-panel">
+          <div className="admin-panel-heading">
+            <div>
+              <h2>Complaints by Department</h2>
+              <p>Distribution based on assigned department</p>
             </div>
           </div>
-        ))}
-      </Card>
 
-      <Card className="p-6">
-        <h2 className="text-lg font-bold mb-3">Report Summary</h2>
-        <p className="text-gray-600">
-          {resolved} out of {total} complaints have been resolved.
-          Resolution rate: {percentage(resolved)}%.
+          <div className="admin-bar-chart">
+            {departments.length === 0 && (
+              <div className="admin-empty-state">No department data available.</div>
+            )}
+
+            {departments.map(([name, value], index) => (
+              <div className="admin-bar-item" key={name}>
+                <div className="admin-bar-value">{value}</div>
+                <div className="admin-bar-track">
+                  <div
+                    className={`admin-bar-fill bar-color-${index % 6}`}
+                    style={{ height: `${Math.max(5, (value / maxDepartment) * 100)}%` }}
+                  />
+                </div>
+                <span>{name}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* STATUS DONUT CHART */}
+        <section className="admin-panel">
+          <div className="admin-panel-heading">
+            <div>
+              <h2>Complaints by Status</h2>
+              <p>Current status breakdown</p>
+            </div>
+          </div>
+
+          <div className="admin-donut-layout report-donut-layout">
+            <div
+              className="admin-donut report-donut"
+              style={{
+                background: total
+                  ? `conic-gradient(${donutSegments})`
+                  : "conic-gradient(#30395f 0% 100%)"
+              }}
+            >
+              <div className="admin-donut-hole">
+                <strong>{total}</strong>
+                <span>Total</span>
+              </div>
+            </div>
+
+            <div className="admin-chart-legend">
+              {statuses.map(item => (
+                <div key={item.label}>
+                  <i style={{ background: item.color }}></i>
+                  <span>{item.label}</span>
+                  <b>{item.value}</b>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <section className="admin-panel admin-report-summary">
+        <h2>Performance Summary</h2>
+        <div className="admin-summary-row">
+          <span>Resolved complaints</span>
+          <strong>{resolved} / {total}</strong>
+        </div>
+        <div className="admin-summary-track">
+          <div style={{ width: `${resolutionRate}%` }} />
+        </div>
+        <p>
+          Resolution rate is {resolutionRate}%. There are {pending} pending,
+          {` ${progress} in-progress`} and {` ${rejected} rejected`} complaints.
         </p>
+      </section>
 
-        <Button className="mt-5" onClick={() => window.print()}>
-          Print Report
-        </Button>
-      </Card>
     </div>
   );
 };
+
 
 
 // ================= ADMIN ANNOUNCEMENTS =================
@@ -2143,21 +3456,24 @@ const AppContent = () => {
         {/* Admin Routes */}
 {currentUser.role === 'admin' && (
   <>
-    {route === 'admin-dashboard' && <AdminDashboard />}
+    {route === 'admin-dashboard' && <AdminDashboard setRoute={setRoute} />}
 
-    {route === 'admin-complaints' && (
-      <AdminAllComplaints setRoute={setRoute} />
-    )}
+    
+{route === 'admin-complaints' && (
+  <AdminAllComplaints setRoute={setRoute} />
+)}
 
-    {route.startsWith('admin-complaint-detail-') && (
-      <ComplaintDetail
-        id={route.replace('admin-complaint-detail-', '')}
-        role="admin"
-        setRoute={setRoute}
-      />
-    )}
+{route.startsWith('admin-complaint-detail-') && (
+  <ComplaintDetail
+    id={route.replace('admin-complaint-detail-', '')}
+    role="admin"
+    setRoute={setRoute}
+  />
+)}
 
-    {route === 'admin-students' && <AdminStudentList />}
+{route === 'admin-students' && (
+  <AdminStudentList setRoute={setRoute} />
+)}
 
     {route === 'admin-reports' && <AdminReports />}
 
