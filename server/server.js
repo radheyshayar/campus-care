@@ -4,8 +4,11 @@ const mongoose = require("mongoose");
 const dotenv = require("dotenv");
 const Complaint = require("./models/Complaint");
 const Student = require("./models/Student");
-dotenv.config();
+const Announcement = require("./models/Announcement");
+const Department = require("./models/Department");
+const Staff = require("./models/Staff");
 
+dotenv.config();
 const app = express();
 
 app.use(cors());
@@ -274,6 +277,110 @@ app.delete("/api/students/:id", async (req, res) => {
       success: false,
       message: error.message,
     });
+  }
+});
+// ================= ANNOUNCEMENT APIs =================
+
+// GET announcements
+app.get("/api/announcements", async (req, res) => {
+  try {
+    const announcements = await Announcement.find().sort({ createdAt: -1 });
+    res.json({ success: true, announcements });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// CREATE announcement
+app.post("/api/announcements", async (req, res) => {
+  try {
+    const announcement = await Announcement.create(req.body);
+    res.status(201).json({ success: true, announcement });
+  } catch (error) {
+    res.status(400).json({ success: false, message: error.message });
+  }
+});
+
+// DELETE announcement
+app.delete("/api/announcements/:id", async (req, res) => {
+  try {
+    const announcement = await Announcement.findByIdAndDelete(req.params.id);
+    if (!announcement) {
+      return res.status(404).json({ success: false, message: "Announcement not found" });
+    }
+    res.json({ success: true, message: "Announcement deleted" });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// ================= DEPARTMENT APIs =================
+
+// GET departments
+app.get("/api/departments", async (req, res) => {
+  try {
+    const departments = await Department.find().sort({ name: 1 });
+    res.json({ success: true, departments });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// CREATE department
+app.post("/api/departments", async (req, res) => {
+  try {
+    const department = await Department.create(req.body);
+    res.status(201).json({ success: true, department });
+  } catch (error) {
+    res.status(400).json({ success: false, message: error.message });
+  }
+});
+
+// DELETE department
+app.delete("/api/departments/:id", async (req, res) => {
+  try {
+    const department = await Department.findByIdAndDelete(req.params.id);
+    if (!department) {
+      return res.status(404).json({ success: false, message: "Department not found" });
+    }
+    res.json({ success: true, message: "Department deleted" });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// ================= STAFF APIs =================
+
+// GET staff
+app.get("/api/staff", async (req, res) => {
+  try {
+    const staff = await Staff.find().sort({ createdAt: -1 });
+    res.json({ success: true, staff });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
+  }
+});
+
+// CREATE staff
+app.post("/api/staff", async (req, res) => {
+  try {
+    const staff = await Staff.create(req.body);
+    res.status(201).json({ success: true, staff });
+  } catch (error) {
+    res.status(400).json({ success: false, message: error.message });
+  }
+});
+
+// DELETE staff
+app.delete("/api/staff/:id", async (req, res) => {
+  try {
+    const staff = await Staff.findByIdAndDelete(req.params.id);
+    if (!staff) {
+      return res.status(404).json({ success: false, message: "Staff not found" });
+    }
+    res.json({ success: true, message: "Staff deleted" });
+  } catch (error) {
+    res.status(500).json({ success: false, message: error.message });
   }
 });
 // Start server

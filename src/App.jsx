@@ -782,10 +782,13 @@ const DashboardLayout = ({ role, activeRoute, setRoute, children }) => {
   ];
 
   const adminNav = [
-    { id: 'admin-dashboard', label: 'Dashboard', icon: BarChart3 },
-    { id: 'admin-complaints', label: 'All Complaints', icon: FileText },
-    { id: 'admin-students', label: 'Students', icon: Users },
-    { id: 'admin-settings', label: 'Account Settings', icon: Settings },
+  { id: 'admin-dashboard', label: 'Dashboard', icon: BarChart3 },
+  { id: 'admin-complaints', label: 'All Complaints', icon: FileText },
+  { id: 'admin-students', label: 'Students', icon: Users },
+  { id: 'admin-reports', label: 'Reports & Analytics', icon: BarChart3 },
+  { id: 'admin-announcements', label: 'Announcements', icon: PlusCircle },
+  { id: 'admin-departments', label: 'Department & Staff', icon: Building },
+  { id: 'admin-settings', label: 'Account Settings', icon: Settings },
   ];
 
   const navItems = role === 'admin' ? adminNav : studentNav;
@@ -1460,6 +1463,565 @@ const AdminStudentList = () => {
   );
 };
 
+// ================= API BASE URL =================
+const API_BASE = "https://campus-care-nyfl.onrender.com";
+
+
+// ================= ADMIN REPORTS & ANALYTICS =================
+const AdminReports = () => {
+  const { complaints } = useContext(AppContext);
+
+  const total = complaints.length;
+  const pending = complaints.filter(c => c.status === "Pending").length;
+  const progress = complaints.filter(c => c.status === "In Progress").length;
+  const resolved = complaints.filter(c => c.status === "Resolved").length;
+  const rejected = complaints.filter(c => c.status === "Rejected").length;
+
+  const percentage = value =>
+    total ? Math.round((value / total) * 100) : 0;
+
+  const stats = [
+    { label: "Total Complaints", value: total, color: "text-indigo-600" },
+    { label: "Pending", value: pending, color: "text-yellow-600" },
+    { label: "In Progress", value: progress, color: "text-blue-600" },
+    { label: "Resolved", value: resolved, color: "text-green-600" },
+    { label: "Rejected", value: rejected, color: "text-red-600" },
+  ];
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold">Reports & Analytics</h1>
+        <p className="text-gray-500 mt-1">
+          Campus complaint performance overview
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
+        {stats.map(item => (
+          <Card key={item.label} className="p-5">
+            <p className="text-sm text-gray-500">{item.label}</p>
+            <p className={`text-3xl font-bold mt-2 ${item.color}`}>
+              {item.value}
+            </p>
+          </Card>
+        ))}
+      </div>
+
+      <Card className="p-6">
+        <h2 className="text-lg font-bold mb-5">
+          Complaint Status Distribution
+        </h2>
+
+        {stats.slice(1).map(item => (
+          <div key={item.label} className="mb-5">
+            <div className="flex justify-between text-sm mb-2">
+              <span>{item.label}</span>
+              <span>{item.value} ({percentage(item.value)}%)</span>
+            </div>
+
+            <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-indigo-500 rounded-full"
+                style={{ width: `${percentage(item.value)}%` }}
+              />
+            </div>
+          </div>
+        ))}
+      </Card>
+
+      <Card className="p-6">
+        <h2 className="text-lg font-bold mb-3">Report Summary</h2>
+        <p className="text-gray-600">
+          {resolved} out of {total} complaints have been resolved.
+          Resolution rate: {percentage(resolved)}%.
+        </p>
+
+        <Button className="mt-5" onClick={() => window.print()}>
+          Print Report
+        </Button>
+      </Card>
+    </div>
+  );
+};
+
+
+// ================= ADMIN ANNOUNCEMENTS =================
+const AdminAnnouncements = () => {
+  const { showToast } = useContext(AppContext);
+
+  const [items, setItems] = useState([]);
+  const [title, setTitle] = useState("");
+  const [message, setMessage] = useState("");
+  const [audience, setAudience] = useState("All");
+  const [loading, setLoading] = useState(false);
+
+  const loadAnnouncements = async () => {
+    try {
+      const response = await fetch(`${API_BASE}/api/announcements`);
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Unable to load announcements");
+      }
+
+      setItems(result.announcements || []);
+    } catch (error) {
+      showToast(error.message, "error");
+    }
+  };
+
+  useEffect(() => {
+    loadAnnouncements();
+  }, []);
+
+  const handleCreate = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+
+    try {
+      const response = await fetch(`${API_BASE}/api/announcements`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ title, message, audience }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Unable to publish announcement");
+      }
+
+      setItems(prev => [result.announcement, ...prev]);
+      setTitle("");
+      setMessage("");
+      setAudience("All");
+
+      showToast("Announcement published successfully");
+    } catch (error) {
+      showToast(error.message, "error");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleDelete = async (id) => {
+    if (!window.confirm("Delete this announcement?")) return;
+
+    try {
+      const response = await fetch(
+        `${API_BASE}/api/announcements/${id}`,
+        { method: "DELETE" }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Delete failed");
+      }
+
+      setItems(prev => prev.filter(item => item._id !== id));
+      showToast("Announcement deleted");
+    } catch (error) {
+      showToast(error.message, "error");
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold">Announcements</h1>
+        <p className="text-gray-500 mt-1">
+          Publish important campus updates
+        </p>
+      </div>
+
+      <Card className="p-6">
+        <h2 className="text-lg font-bold mb-4">Create Announcement</h2>
+
+        <form onSubmit={handleCreate} className="space-y-3">
+          <Input
+            label="Announcement Title"
+            required
+            value={title}
+            onChange={e => setTitle(e.target.value)}
+            placeholder="Enter announcement title"
+          />
+
+          <div>
+            <label className="block text-sm font-medium mb-1">
+              Announcement Message
+            </label>
+            <textarea
+              required
+              value={message}
+              onChange={e => setMessage(e.target.value)}
+              placeholder="Write announcement..."
+              className="w-full border rounded-lg p-3"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium mb-1">
+              Audience
+            </label>
+            <select
+              value={audience}
+              onChange={e => setAudience(e.target.value)}
+            >
+              <option value="All">Everyone</option>
+              <option value="Students">Students</option>
+              <option value="Staff">Staff</option>
+            </select>
+          </div>
+
+          <Button type="submit" disabled={loading}>
+            {loading ? "Publishing..." : "Publish Announcement"}
+          </Button>
+        </form>
+      </Card>
+
+      <div className="space-y-4">
+        <h2 className="text-lg font-bold">
+          Published Announcements ({items.length})
+        </h2>
+
+        {items.map(item => (
+          <Card key={item._id} className="p-5">
+            <div className="flex justify-between gap-4">
+              <div>
+                <h3 className="font-bold text-lg">{item.title}</h3>
+                <p className="text-gray-600 mt-2 whitespace-pre-wrap">
+                  {item.message}
+                </p>
+                <p className="text-xs text-gray-400 mt-3">
+                  {item.audience} ·{" "}
+                  {new Date(item.createdAt).toLocaleString()}
+                </p>
+              </div>
+
+              <Button
+                variant="danger"
+                onClick={() => handleDelete(item._id)}
+              >
+                <Trash2 className="w-4 h-4" />
+              </Button>
+            </div>
+          </Card>
+        ))}
+
+        {items.length === 0 && (
+          <Card className="p-8 text-center text-gray-500">
+            No announcements yet.
+          </Card>
+        )}
+      </div>
+    </div>
+  );
+};
+
+
+// ================= ADMIN DEPARTMENT & STAFF =================
+const AdminDepartments = () => {
+  const { showToast } = useContext(AppContext);
+
+  const [departments, setDepartments] = useState([]);
+  const [staff, setStaff] = useState([]);
+
+  const [departmentName, setDepartmentName] = useState("");
+  const [description, setDescription] = useState("");
+
+  const [staffName, setStaffName] = useState("");
+  const [staffEmail, setStaffEmail] = useState("");
+  const [staffPhone, setStaffPhone] = useState("");
+  const [staffDepartment, setStaffDepartment] = useState("");
+  const [designation, setDesignation] = useState("Staff");
+
+  const loadData = async () => {
+    try {
+      const [departmentResponse, staffResponse] = await Promise.all([
+        fetch(`${API_BASE}/api/departments`),
+        fetch(`${API_BASE}/api/staff`)
+      ]);
+
+      const departmentResult = await departmentResponse.json();
+      const staffResult = await staffResponse.json();
+
+      if (!departmentResponse.ok) {
+        throw new Error(departmentResult.message || "Department loading failed");
+      }
+
+      if (!staffResponse.ok) {
+        throw new Error(staffResult.message || "Staff loading failed");
+      }
+
+      setDepartments(departmentResult.departments || []);
+      setStaff(staffResult.staff || []);
+    } catch (error) {
+      showToast(error.message, "error");
+    }
+  };
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  const addDepartment = async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch(`${API_BASE}/api/departments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: departmentName,
+          description
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Unable to add department");
+      }
+
+      setDepartments(prev => [...prev, result.department]);
+      setDepartmentName("");
+      setDescription("");
+
+      showToast("Department added successfully");
+    } catch (error) {
+      showToast(error.message, "error");
+    }
+  };
+
+  const addStaff = async (e) => {
+    e.preventDefault();
+
+    try {
+      const response = await fetch(`${API_BASE}/api/staff`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: staffName,
+          email: staffEmail,
+          phone: staffPhone,
+          department: staffDepartment,
+          designation
+        })
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Unable to add staff");
+      }
+
+      setStaff(prev => [result.staff, ...prev]);
+
+      setStaffName("");
+      setStaffEmail("");
+      setStaffPhone("");
+      setStaffDepartment("");
+      setDesignation("Staff");
+
+      showToast("Staff member added successfully");
+    } catch (error) {
+      showToast(error.message, "error");
+    }
+  };
+
+  const deleteItem = async (type, id) => {
+    if (!window.confirm(`Delete this ${type === "staff" ? "staff member" : "department"}?`)) {
+      return;
+    }
+
+    try {
+      const response = await fetch(`${API_BASE}/api/${type}/${id}`, {
+        method: "DELETE"
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Delete failed");
+      }
+
+      if (type === "departments") {
+        setDepartments(prev => prev.filter(item => item._id !== id));
+      } else {
+        setStaff(prev => prev.filter(item => item._id !== id));
+      }
+
+      showToast("Deleted successfully");
+    } catch (error) {
+      showToast(error.message, "error");
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold">Department & Staff</h1>
+        <p className="text-gray-500 mt-1">
+          Manage campus departments and staff members
+        </p>
+      </div>
+
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-6">
+        <Card className="p-6">
+          <h2 className="font-bold text-lg mb-4">Add Department</h2>
+
+          <form onSubmit={addDepartment}>
+            <Input
+              label="Department Name"
+              required
+              value={departmentName}
+              onChange={e => setDepartmentName(e.target.value)}
+              placeholder="Enter department name"
+            />
+
+            <Input
+              label="Description"
+              value={description}
+              onChange={e => setDescription(e.target.value)}
+              placeholder="Department description"
+            />
+
+            <Button type="submit">Add Department</Button>
+          </form>
+        </Card>
+
+        <Card className="p-6">
+          <h2 className="font-bold text-lg mb-4">Add Staff Member</h2>
+
+          <form onSubmit={addStaff}>
+            <Input
+              label="Staff Name"
+              required
+              value={staffName}
+              onChange={e => setStaffName(e.target.value)}
+            />
+
+            <Input
+              label="Email Address"
+              type="email"
+              required
+              value={staffEmail}
+              onChange={e => setStaffEmail(e.target.value)}
+            />
+
+            <Input
+              label="Phone Number"
+              value={staffPhone}
+              onChange={e => setStaffPhone(e.target.value)}
+            />
+
+            <div className="mb-4">
+              <label className="block text-sm font-medium mb-1">
+                Department
+              </label>
+
+              <select
+                required
+                value={staffDepartment}
+                onChange={e => setStaffDepartment(e.target.value)}
+              >
+                <option value="">Select Department</option>
+
+                {departments.map(dept => (
+                  <option key={dept._id} value={dept.name}>
+                    {dept.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            <Input
+              label="Designation"
+              value={designation}
+              onChange={e => setDesignation(e.target.value)}
+            />
+
+            <Button type="submit">Add Staff Member</Button>
+          </form>
+        </Card>
+      </div>
+
+      <Card className="p-6">
+        <h2 className="font-bold text-lg mb-4">
+          Departments ({departments.length})
+        </h2>
+
+        {departments.map(dept => (
+          <div
+            key={dept._id}
+            className="flex justify-between items-center border-b py-3"
+          >
+            <div>
+              <p className="font-semibold">{dept.name}</p>
+              <p className="text-sm text-gray-500">{dept.description}</p>
+            </div>
+
+            <Button
+              variant="danger"
+              onClick={() => deleteItem("departments", dept._id)}
+            >
+              <Trash2 className="w-4 h-4" />
+            </Button>
+          </div>
+        ))}
+
+        {departments.length === 0 && (
+          <p className="text-gray-500">No departments added.</p>
+        )}
+      </Card>
+
+      <Card className="p-6">
+        <h2 className="font-bold text-lg mb-4">
+          Staff Members ({staff.length})
+        </h2>
+
+        <div className="overflow-x-auto">
+          <table className="min-w-full">
+            <thead>
+              <tr>
+                <th className="text-left p-3">Name</th>
+                <th className="text-left p-3">Email</th>
+                <th className="text-left p-3">Department</th>
+                <th className="text-left p-3">Designation</th>
+                <th className="text-left p-3">Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {staff.map(person => (
+                <tr key={person._id}>
+                  <td className="p-3">{person.name}</td>
+                  <td className="p-3">{person.email}</td>
+                  <td className="p-3">{person.department}</td>
+                  <td className="p-3">{person.designation}</td>
+                  <td className="p-3">
+                    <Button
+                      variant="danger"
+                      onClick={() => deleteItem("staff", person._id)}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {staff.length === 0 && (
+          <p className="text-gray-500 mt-3">No staff members added.</p>
+        )}
+      </Card>
+    </div>
+  );
+};
 // Admin Settings (Username/Password Change)
 const AdminSettings = () => {
   const { currentUser, api, showToast } = useContext(AppContext);
@@ -1579,15 +2141,33 @@ const AppContent = () => {
         )}
         
         {/* Admin Routes */}
-        {currentUser.role === 'admin' && (
-          <>
-            {route === 'admin-dashboard' && <AdminDashboard />}
-            {route === 'admin-complaints' && <AdminAllComplaints setRoute={setRoute} />}
-            {route.startsWith('admin-complaint-detail-') && <ComplaintDetail id={route.replace('admin-complaint-detail-', '')} role="admin" setRoute={setRoute} />}
-            {route === 'admin-students' && <AdminStudentList />}
-            {route === 'admin-settings' && <AdminSettings />}
-          </>
-        )}
+{currentUser.role === 'admin' && (
+  <>
+    {route === 'admin-dashboard' && <AdminDashboard />}
+
+    {route === 'admin-complaints' && (
+      <AdminAllComplaints setRoute={setRoute} />
+    )}
+
+    {route.startsWith('admin-complaint-detail-') && (
+      <ComplaintDetail
+        id={route.replace('admin-complaint-detail-', '')}
+        role="admin"
+        setRoute={setRoute}
+      />
+    )}
+
+    {route === 'admin-students' && <AdminStudentList />}
+
+    {route === 'admin-reports' && <AdminReports />}
+
+    {route === 'admin-announcements' && <AdminAnnouncements />}
+
+    {route === 'admin-departments' && <AdminDepartments />}
+
+    {route === 'admin-settings' && <AdminSettings />}
+  </>
+)}
       </DashboardLayout>
     );
   };
