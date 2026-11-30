@@ -159,19 +159,36 @@ useEffect(() => {
   // --- MOCK API METHODS ---
   const api = {
     // Auth
-    login: async (email, password) => {
-      return new Promise((resolve, reject) => {
-        setTimeout(() => {
-          const user = users.find(u => u.email === email && u.role === 'student');
-          if (user && user.password === password) {
-            setCurrentUser(user);
-            resolve(user);
-          } else {
-            reject(new Error('Invalid email or password'));
-          }
-        }, 500);
-      });
+    
+login: async (email, password) => {
+  const response = await fetch(`${API_BASE}/api/auth/student-login`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
     },
+    body: JSON.stringify({ email, password })
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Invalid email or password");
+  }
+
+  const loggedInStudent = {
+    ...result.student,
+    role: "student"
+  };
+
+  setCurrentUser(loggedInStudent);
+
+  setStudents(prev => [
+    loggedInStudent,
+    ...prev.filter(s => s.id !== loggedInStudent.id)
+  ]);
+
+  return loggedInStudent;
+},
     adminLogin: async (username, password) => {
       return new Promise((resolve, reject) => {
         setTimeout(() => {
@@ -186,17 +203,33 @@ useEffect(() => {
       });
     },
     register: async (userData) => {
-      return new Promise((resolve, reject) => {
-        setTimeout(() => {
-          if (users.some(u => u.email === userData.email)) return reject(new Error('Email already exists'));
-          if (users.some(u => u.studentId === userData.studentId)) return reject(new Error('Student ID already exists'));
-          
-          const newUser = { ...userData, id: `u${Date.now()}`, role: 'student', isActive: true };
-          setUsers([...users, newUser]);
-          resolve(newUser);
-        }, 500);
-      });
+  const studentData = {
+    ...userData,
+    id: `STU-${Date.now()}`,
+    isActive: true
+  };
+
+  const response = await fetch(`${API_BASE}/api/auth/student-register`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
     },
+    body: JSON.stringify(studentData)
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Student registration failed");
+  }
+
+  setStudents(prev => [
+    result.student,
+    ...prev.filter(s => s.id !== result.student.id)
+  ]);
+
+  return result.student;
+},
     logout: () => {
       setCurrentUser(null);
       showToast('Logged out successfully');
@@ -336,7 +369,7 @@ useEffect(() => {
   };
 
   return (
-    <AppContext.Provider value={{ users, complaints, currentUser, api, showToast }}>
+    <AppContext.Provider value={{ users, complaints, students, currentUser, api, showToast }}>
       {children}
       {/* Toast Notification Layer */}
       {toast && (
@@ -2830,37 +2863,80 @@ const AdminAllComplaints = ({ setRoute }) => {
 // Admin Student List
 
 
+
 const AdminStudentList = ({ setRoute }) => {
-  const { users } = useContext(AppContext);
+  const [students, setStudents] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedStudent, setSelectedStudent] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-  const students = users.filter(u => {
-    if (u.role !== "student") return false;
+  const loadStudents = async () => {
+    try {
+      const response = await fetch(`${API_BASE}/api/students`, {
+        cache: "no-store"
+      });
 
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Unable to load students");
+      }
+
+      setStudents(result.students || []);
+      setError("");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadStudents();
+
+    const interval = setInterval(loadStudents, 15000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const filteredStudents = students.filter(student => {
     const search = searchTerm.toLowerCase();
 
     return (
-      (u.name || "").toLowerCase().includes(search) ||
-      (u.studentId || "").toLowerCase().includes(search) ||
-      (u.email || "").toLowerCase().includes(search)
+      (student.name || "").toLowerCase().includes(search) ||
+      (student.studentId || "").toLowerCase().includes(search) ||
+      (student.email || "").toLowerCase().includes(search) ||
+      (student.department || "").toLowerCase().includes(search)
     );
   });
 
   const exportCSV = () => {
+    const headers = [
+      "Name", "Student ID", "Email", "Phone",
+      "Department", "Course", "Semester"
+    ];
+
+    const escapeCSV = value =>
+      `"${String(value ?? "").replace(/"/g, '""')}"`;
+
     const rows = [
-      ["Name", "Student ID", "Email", "Phone", "Department", "Course", "Semester"],
-      ...students.map(s => [
-        s.name, s.studentId, s.email, s.phone,
-        s.department, s.course, s.semester
+      headers,
+      ...filteredStudents.map(student => [
+        student.name,
+        student.studentId,
+        student.email,
+        student.phone,
+        student.department,
+        student.course,
+        student.semester
       ])
     ];
 
-    const csv = rows.map(row =>
-      row.map(value => `"${String(value ?? "").replace(/"/g, '""')}"`).join(",")
-    ).join("\n");
+    const csv = rows.map(row => row.map(escapeCSV).join(",")).join("\n");
+    const blob = new Blob(["\uFEFF" + csv], {
+      type: "text/csv;charset=utf-8;"
+    });
 
-    const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -2870,126 +2946,140 @@ const AdminStudentList = ({ setRoute }) => {
   };
 
   return (
-    <div className="admin-neon-page admin-students-page">
-      <div className="admin-page-heading">
+    <div className="admin-neon-page admin-students-page space-y-6">
+      <div className="admin-page-heading flex justify-between items-center flex-wrap gap-4">
         <div>
           <h1>Registered Students</h1>
-          <p>List of students registered on CampusCare.</p>
+          <p>Students registered on CampusCare</p>
+          <p className="text-sm mt-2">
+            Total Students: {students.length}
+          </p>
         </div>
-        <div className="admin-student-heading-actions">
-  <button
-    className="admin-neon-button admin-add-student"
-    onClick={() => setRoute('student-register')}
-  >
-    <PlusCircle /> Add Student
-  </button>
-</div>
-        <button className="admin-neon-button" onClick={exportCSV}>
-          <FileText /> Export CSV
-        </button>
+
+        <div className="admin-student-heading-actions flex gap-2 flex-wrap">
+          <button
+            className="admin-neon-button admin-add-student"
+            onClick={() => setRoute("student-register")}
+          >
+            <PlusCircle /> Add Student
+          </button>
+
+          <button
+            className="admin-neon-button"
+            onClick={exportCSV}
+          >
+            <FileText /> Export CSV
+          </button>
+
+          <button
+            className="admin-neon-button"
+            onClick={loadStudents}
+            disabled={loading}
+          >
+            {loading ? "Loading..." : "Refresh"}
+          </button>
+        </div>
       </div>
 
       <div className="admin-filter-panel">
-        <div className="admin-search-box">
-          <Search />
-          <input
-            type="search"
-            placeholder="Search by Name, Student ID, or Email..."
-            value={searchTerm}
-            onChange={e => setSearchTerm(e.target.value)}
-          />
-        </div>
-        <span className="admin-panel-tag">{students.length} Students</span>
+        <input
+          type="text"
+          value={searchTerm}
+          onChange={e => setSearchTerm(e.target.value)}
+          placeholder="Search by name, student ID, email or department..."
+          className="w-full"
+        />
       </div>
 
-      <section className="admin-panel admin-table-panel">
-        <div className="admin-table-heading">
-          <div>
-            <h2>Student Directory</h2>
-            <p>Registered student records</p>
-          </div>
+      {error && (
+        <div className="p-4 rounded-lg bg-red-100 text-red-700">
+          {error}
+          <button
+            onClick={loadStudents}
+            className="ml-3 font-bold underline"
+          >
+            Retry
+          </button>
         </div>
+      )}
 
-        <div className="admin-table-wrap">
-          <table className="admin-neon-table">
+      {loading ? (
+        <div className="p-8 text-center">Loading students...</div>
+      ) : (
+        <div className="overflow-x-auto">
+          <table className="min-w-full">
             <thead>
               <tr>
-                <th>#</th>
-                <th>Name</th>
-                <th>Student ID</th>
-                <th>Contact</th>
-                <th>Department</th>
-                <th>Course / Semester</th>
-                <th>Actions</th>
+                <th className="p-3 text-left">Name</th>
+                <th className="p-3 text-left">Student ID</th>
+                <th className="p-3 text-left">Contact</th>
+                <th className="p-3 text-left">Course Info</th>
+                <th className="p-3 text-left">Action</th>
               </tr>
             </thead>
+
             <tbody>
-              {students.map((s, index) => (
-                <tr key={s.id}>
-                  <td>{index + 1}</td>
-                  <td><strong>{s.name}</strong></td>
-                  <td><span className="admin-table-id">{s.studentId}</span></td>
-                  <td>
-                    <strong>{s.email}</strong>
-                    <small>{s.phone}</small>
+              {filteredStudents.map(student => (
+                <tr key={student._id || student.id}>
+                  <td className="p-3">{student.name}</td>
+                  <td className="p-3">{student.studentId}</td>
+                  <td className="p-3">
+                    <div>{student.email}</div>
+                    <div className="text-sm">{student.phone}</div>
                   </td>
-                  <td>{s.department}</td>
-                  <td>{s.course} · {s.semester} Sem</td>
-                  <td>
+                  <td className="p-3">
+                    <div>{student.department}</div>
+                    <div className="text-sm">
+                      {student.course} - {student.semester} Sem
+                    </div>
+                  </td>
+                  <td className="p-3">
                     <button
-                      className="admin-action-btn action-view"
-                      title="View student details"
-                      onClick={() => setSelectedStudent(s)}
+                      className="admin-neon-button"
+                      onClick={() => setSelectedStudent(student)}
                     >
-                      <Eye />
+                      View
                     </button>
                   </td>
                 </tr>
               ))}
-
-              {students.length === 0 && (
-                <tr>
-                  <td colSpan="7" className="admin-empty-cell">
-                    No students found.
-                  </td>
-                </tr>
-              )}
             </tbody>
           </table>
+
+          {filteredStudents.length === 0 && (
+            <p className="text-center p-8">
+              No students found.
+            </p>
+          )}
         </div>
-      </section>
+      )}
 
       {selectedStudent && (
-        <div
-          className="admin-modal-backdrop"
-          onClick={() => setSelectedStudent(null)}
-        >
-          <div className="admin-modal" onClick={e => e.stopPropagation()}>
-            <button
-              className="admin-modal-close"
-              onClick={() => setSelectedStudent(null)}
-            >
-              ×
-            </button>
-
-            <div className="admin-modal-avatar">
-              {selectedStudent.name?.charAt(0)}
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+          <div className="bg-white text-gray-900 rounded-xl p-6 w-full max-w-lg">
+            <div className="flex justify-between items-center mb-4">
+              <h2 className="text-xl font-bold">Student Details</h2>
+              <button
+                onClick={() => setSelectedStudent(null)}
+                className="text-xl"
+              >
+                ×
+              </button>
             </div>
 
-            <h2>{selectedStudent.name}</h2>
-            <p>{selectedStudent.studentId}</p>
-
-            <div className="admin-student-detail-grid">
-              <span>Email</span><strong>{selectedStudent.email}</strong>
-              <span>Phone</span><strong>{selectedStudent.phone}</strong>
-              <span>Department</span><strong>{selectedStudent.department}</strong>
-              <span>Course</span><strong>{selectedStudent.course}</strong>
-              <span>Semester</span><strong>{selectedStudent.semester}</strong>
+            <div className="space-y-3">
+              <p><b>Name:</b> {selectedStudent.name}</p>
+              <p><b>Student ID:</b> {selectedStudent.studentId}</p>
+              <p><b>Email:</b> {selectedStudent.email}</p>
+              <p><b>Phone:</b> {selectedStudent.phone}</p>
+              <p><b>Department:</b> {selectedStudent.department}</p>
+              <p><b>Course:</b> {selectedStudent.course}</p>
+              <p><b>Semester:</b> {selectedStudent.semester}</p>
             </div>
 
             <button
-              className="admin-neon-button"
               onClick={() => setSelectedStudent(null)}
+              className="mt-6 px-5 py-2 rounded-lg bg-indigo-600 text-white"
             >
               Close
             </button>
@@ -2999,6 +3089,7 @@ const AdminStudentList = ({ setRoute }) => {
     </div>
   );
 };
+
 
 
 
