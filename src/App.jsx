@@ -1603,11 +1603,13 @@ const DashboardLayout = ({ role, activeRoute, setRoute, children }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const studentNav = [
-    { id: 'student-dashboard', label: 'Dashboard', icon: LayoutDashboard },
-    { id: 'student-complaint-new', label: 'Submit Complaint', icon: PlusCircle },
-    { id: 'student-complaints', label: 'My Complaints', icon: FileText },
-    { id: 'student-profile', label: 'Profile', icon: User },
-  ];
+  { id: 'student-dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { id: 'student-complaint-new', label: 'Submit Complaint', icon: PlusCircle },
+  { id: 'student-complaints', label: 'My Complaints', icon: FileText },
+  { id: 'student-profile', label: 'Profile', icon: User },
+  { id: 'student-announcements', label: 'Announcements', icon: BookOpen },
+  { id: 'student-departments', label: 'Department & Staff', icon: Users },
+];
 
   const adminNav = [
   { id: 'admin-dashboard', label: 'Dashboard', icon: BarChart3 },
@@ -2044,6 +2046,323 @@ const ComplaintDetail = ({ id, role, setRoute }) => {
           </Card>
         </div>
       </div>
+    </div>
+  );
+};
+
+
+// ================= STUDENT ANNOUNCEMENTS =================
+
+const StudentAnnouncements = () => {
+  const [items, setItems] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const loadAnnouncements = async () => {
+    try {
+      const response = await fetch(
+        `${API_BASE}/api/announcements`,
+        { cache: "no-store" }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        throw new Error(result.message || "Unable to load announcements");
+      }
+
+      const studentItems = (result.announcements || [])
+        .filter(item => {
+          const audience = String(item.audience || "All").toLowerCase();
+          return audience === "all" || audience === "students";
+        })
+        .sort((a, b) =>
+          new Date(b.createdAt) - new Date(a.createdAt)
+        );
+
+      setItems(studentItems);
+      setError("");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadAnnouncements();
+    const interval = setInterval(loadAnnouncements, 15000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-gray-900">
+          Announcements
+        </h1>
+        <p className="text-gray-500 mt-1">
+          Latest updates and notices from your college
+        </p>
+      </div>
+
+      {loading && (
+        <Card className="p-6 text-center text-gray-500">
+          Loading announcements...
+        </Card>
+      )}
+
+      {error && (
+        <Card className="p-6 text-center text-red-500">
+          {error}
+          <button
+            onClick={loadAnnouncements}
+            className="block mx-auto mt-3 text-indigo-600 font-semibold"
+          >
+            Retry
+          </button>
+        </Card>
+      )}
+
+      {!loading && !error && items.length === 0 && (
+        <Card className="p-10 text-center">
+          <BookOpen className="w-12 h-12 mx-auto text-gray-300 mb-3" />
+          <h3 className="font-semibold text-gray-700">
+            No announcements yet
+          </h3>
+          <p className="text-gray-500 text-sm mt-1">
+            College announcements will appear here.
+          </p>
+        </Card>
+      )}
+
+      {!error && items.map(item => (
+        <Card key={item._id} className="p-5">
+          <div className="flex gap-3">
+            <div className="w-11 h-11 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center shrink-0">
+              <BookOpen className="w-5 h-5" />
+            </div>
+
+            <div className="min-w-0 flex-1">
+              <h2 className="font-bold text-lg text-gray-900">
+                {item.title}
+              </h2>
+
+              <p className="text-gray-600 mt-2 whitespace-pre-wrap">
+                {item.message}
+              </p>
+
+              <div className="flex flex-wrap gap-3 text-xs text-gray-400 mt-4">
+                <span>
+                  {item.createdAt
+                    ? new Date(item.createdAt).toLocaleString()
+                    : "Date unavailable"}
+                </span>
+                <span className="text-indigo-600 font-medium">
+                  {item.audience || "All"}
+                </span>
+              </div>
+            </div>
+          </div>
+        </Card>
+      ))}
+    </div>
+  );
+};
+
+
+// ================= STUDENT DEPARTMENT & STAFF =================
+
+const StudentDepartments = () => {
+  const [departments, setDepartments] = useState([]);
+  const [staff, setStaff] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  const loadData = async () => {
+    try {
+      const [departmentResponse, staffResponse] = await Promise.all([
+        fetch(`${API_BASE}/api/departments`, { cache: "no-store" }),
+        fetch(`${API_BASE}/api/staff`, { cache: "no-store" })
+      ]);
+
+      const departmentResult = await departmentResponse.json();
+      const staffResult = await staffResponse.json();
+
+      if (!departmentResponse.ok) {
+        throw new Error(
+          departmentResult.message || "Unable to load departments"
+        );
+      }
+
+      if (!staffResponse.ok) {
+        throw new Error(
+          staffResult.message || "Unable to load staff"
+        );
+      }
+
+      setDepartments(departmentResult.departments || []);
+      setStaff(staffResult.staff || []);
+      setError("");
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    loadData();
+    const interval = setInterval(loadData, 15000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const renderStaffCard = (person) => (
+    <Card key={person._id} className="p-5">
+      <div className="flex items-center gap-4">
+        {person.photoUrl ? (
+          <img
+            src={person.photoUrl}
+            alt={person.name}
+            className="w-16 h-16 rounded-full object-cover border"
+          />
+        ) : (
+          <div className="w-16 h-16 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center text-xl font-bold">
+            {person.name?.charAt(0)?.toUpperCase() || "S"}
+          </div>
+        )}
+
+        <div className="min-w-0">
+          <h3 className="font-bold text-gray-900">
+            {person.name}
+          </h3>
+          <p className="text-sm text-indigo-600">
+            {person.designation || "Staff"}
+          </p>
+          <p className="text-xs text-gray-500 mt-1">
+            {person.department}
+          </p>
+        </div>
+      </div>
+
+      <div className="border-t mt-4 pt-3 space-y-2 text-sm">
+        <p className="flex items-center gap-2 text-gray-600">
+          <Mail className="w-4 h-4 text-indigo-500" />
+          {person.email ? (
+            <a
+              href={`mailto:${person.email}`}
+              className="hover:text-indigo-600 break-all"
+            >
+              {person.email}
+            </a>
+          ) : "Email not available"}
+        </p>
+
+        <p className="flex items-center gap-2 text-gray-600">
+          <Phone className="w-4 h-4 text-indigo-500" />
+          {person.phone ? (
+            <a
+              href={`tel:${person.phone}`}
+              className="hover:text-indigo-600"
+            >
+              {person.phone}
+            </a>
+          ) : "Phone not available"}
+        </p>
+      </div>
+    </Card>
+  );
+
+  return (
+    <div className="space-y-6">
+      <div>
+        <h1 className="text-2xl font-bold text-gray-900">
+          Department & Staff
+        </h1>
+        <p className="text-gray-500 mt-1">
+          Find college departments and staff contact details
+        </p>
+      </div>
+
+      {loading && (
+        <Card className="p-6 text-center text-gray-500">
+          Loading department and staff details...
+        </Card>
+      )}
+
+      {error && (
+        <Card className="p-6 text-center text-red-500">
+          {error}
+          <button
+            onClick={loadData}
+            className="block mx-auto mt-3 text-indigo-600 font-semibold"
+          >
+            Retry
+          </button>
+        </Card>
+      )}
+
+      {!loading && !error && departments.length === 0 && staff.length === 0 && (
+        <Card className="p-8 text-center text-gray-500">
+          No departments or staff details available yet.
+        </Card>
+      )}
+
+      {!error && departments.map(dept => {
+        const departmentStaff = staff.filter(
+          person =>
+            person.department?.toLowerCase() === dept.name?.toLowerCase()
+        );
+
+        return (
+          <section key={dept._id} className="space-y-4">
+            <div className="border-l-4 border-indigo-500 pl-4">
+              <h2 className="text-xl font-bold text-gray-900">
+                {dept.name}
+              </h2>
+              {dept.description && (
+                <p className="text-sm text-gray-500 mt-1">
+                  {dept.description}
+                </p>
+              )}
+              <p className="text-xs text-indigo-600 mt-1">
+                {departmentStaff.length} Staff Member(s)
+              </p>
+            </div>
+
+            {departmentStaff.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                {departmentStaff.map(renderStaffCard)}
+              </div>
+            ) : (
+              <Card className="p-5 text-sm text-gray-500">
+                No staff members in this department yet.
+              </Card>
+            )}
+          </section>
+        );
+      })}
+
+      {!error && staff.some(person =>
+        !departments.some(
+          dept => dept.name?.toLowerCase() === person.department?.toLowerCase()
+        )
+      ) && (
+        <section className="space-y-4">
+          <h2 className="text-xl font-bold text-gray-900">
+            Other Staff
+          </h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+            {staff
+              .filter(person =>
+                !departments.some(
+                  dept => dept.name?.toLowerCase() === person.department?.toLowerCase()
+                )
+              )
+              .map(renderStaffCard)}
+          </div>
+        </section>
+      )}
     </div>
   );
 };
@@ -2988,8 +3307,12 @@ const AdminAnnouncements = () => {
             </select>
           </div>
 
-          <Button type="submit" disabled={loading}>
-            {loading ? "Publishing..." : "Publish Announcement"}
+          <Button
+             type="submit"
+              disabled={loading}
+              className="px-6 py-3 text-base font-bold shadow-lg"
+              >
+              {loading ? "Publishing..." : "Publish Announcement"}
           </Button>
         </form>
       </Card>
@@ -3035,6 +3358,7 @@ const AdminAnnouncements = () => {
 
 
 // ================= ADMIN DEPARTMENT & STAFF =================
+
 const AdminDepartments = () => {
   const { showToast } = useContext(AppContext);
 
@@ -3049,6 +3373,10 @@ const AdminDepartments = () => {
   const [staffPhone, setStaffPhone] = useState("");
   const [staffDepartment, setStaffDepartment] = useState("");
   const [designation, setDesignation] = useState("Staff");
+  const [photoUrl, setPhotoUrl] = useState("");
+
+  const [editingStaffId, setEditingStaffId] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const loadData = async () => {
     try {
@@ -3079,6 +3407,16 @@ const AdminDepartments = () => {
     loadData();
   }, []);
 
+  const resetStaffForm = () => {
+    setStaffName("");
+    setStaffEmail("");
+    setStaffPhone("");
+    setStaffDepartment("");
+    setDesignation("Staff");
+    setPhotoUrl("");
+    setEditingStaffId(null);
+  };
+
   const addDepartment = async (e) => {
     e.preventDefault();
 
@@ -3101,47 +3439,75 @@ const AdminDepartments = () => {
       setDepartments(prev => [...prev, result.department]);
       setDepartmentName("");
       setDescription("");
-
       showToast("Department added successfully");
     } catch (error) {
       showToast(error.message, "error");
     }
   };
 
-  const addStaff = async (e) => {
+  const handleStaffSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
+
+    const staffData = {
+      name: staffName,
+      email: staffEmail,
+      phone: staffPhone,
+      department: staffDepartment,
+      designation,
+      photoUrl
+    };
 
     try {
-      const response = await fetch(`${API_BASE}/api/staff`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: staffName,
-          email: staffEmail,
-          phone: staffPhone,
-          department: staffDepartment,
-          designation
-        })
-      });
+      const isEditing = Boolean(editingStaffId);
+
+      const response = await fetch(
+        isEditing
+          ? `${API_BASE}/api/staff/${editingStaffId}`
+          : `${API_BASE}/api/staff`,
+        {
+          method: isEditing ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(staffData)
+        }
+      );
 
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Unable to add staff");
+        throw new Error(result.message || "Unable to save staff");
       }
 
-      setStaff(prev => [result.staff, ...prev]);
+      if (isEditing) {
+        setStaff(prev =>
+          prev.map(person =>
+            person._id === editingStaffId ? result.staff : person
+          )
+        );
+        showToast("Staff details updated successfully");
+      } else {
+        setStaff(prev => [result.staff, ...prev]);
+        showToast("Staff member added successfully");
+      }
 
-      setStaffName("");
-      setStaffEmail("");
-      setStaffPhone("");
-      setStaffDepartment("");
-      setDesignation("Staff");
-
-      showToast("Staff member added successfully");
+      resetStaffForm();
     } catch (error) {
       showToast(error.message, "error");
+    } finally {
+      setLoading(false);
     }
+  };
+
+  const editStaff = (person) => {
+    setEditingStaffId(person._id);
+    setStaffName(person.name || "");
+    setStaffEmail(person.email || "");
+    setStaffPhone(person.phone || "");
+    setStaffDepartment(person.department || "");
+    setDesignation(person.designation || "Staff");
+    setPhotoUrl(person.photoUrl || "");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const deleteItem = async (type, id) => {
@@ -3191,14 +3557,12 @@ const AdminDepartments = () => {
               required
               value={departmentName}
               onChange={e => setDepartmentName(e.target.value)}
-              placeholder="Enter department name"
             />
 
             <Input
               label="Description"
               value={description}
               onChange={e => setDescription(e.target.value)}
-              placeholder="Department description"
             />
 
             <Button type="submit">Add Department</Button>
@@ -3206,9 +3570,11 @@ const AdminDepartments = () => {
         </Card>
 
         <Card className="p-6">
-          <h2 className="font-bold text-lg mb-4">Add Staff Member</h2>
+          <h2 className="font-bold text-lg mb-4">
+            {editingStaffId ? "Edit Staff Member" : "Add Staff Member"}
+          </h2>
 
-          <form onSubmit={addStaff}>
+          <form onSubmit={handleStaffSubmit}>
             <Input
               label="Staff Name"
               required
@@ -3230,6 +3596,19 @@ const AdminDepartments = () => {
               onChange={e => setStaffPhone(e.target.value)}
             />
 
+            <Input
+              label="Designation"
+              value={designation}
+              onChange={e => setDesignation(e.target.value)}
+            />
+
+            <Input
+              label="Staff Photo URL"
+              value={photoUrl}
+              onChange={e => setPhotoUrl(e.target.value)}
+              placeholder="Paste image URL here"
+            />
+
             <div className="mb-4">
               <label className="block text-sm font-medium mb-1">
                 Department
@@ -3239,9 +3618,9 @@ const AdminDepartments = () => {
                 required
                 value={staffDepartment}
                 onChange={e => setStaffDepartment(e.target.value)}
+                className="w-full border rounded-lg p-2.5"
               >
                 <option value="">Select Department</option>
-
                 {departments.map(dept => (
                   <option key={dept._id} value={dept.name}>
                     {dept.name}
@@ -3250,13 +3629,25 @@ const AdminDepartments = () => {
               </select>
             </div>
 
-            <Input
-              label="Designation"
-              value={designation}
-              onChange={e => setDesignation(e.target.value)}
-            />
+            <div className="flex gap-2">
+              <Button type="submit" disabled={loading}>
+                {loading
+                  ? "Saving..."
+                  : editingStaffId
+                    ? "Update Staff"
+                    : "Add Staff Member"}
+              </Button>
 
-            <Button type="submit">Add Staff Member</Button>
+              {editingStaffId && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={resetStaffForm}
+                >
+                  Cancel
+                </Button>
+              )}
+            </div>
           </form>
         </Card>
       </div>
@@ -3284,10 +3675,6 @@ const AdminDepartments = () => {
             </Button>
           </div>
         ))}
-
-        {departments.length === 0 && (
-          <p className="text-gray-500">No departments added.</p>
-        )}
       </Card>
 
       <Card className="p-6">
@@ -3299,28 +3686,53 @@ const AdminDepartments = () => {
           <table className="min-w-full">
             <thead>
               <tr>
+                <th className="text-left p-3">Photo</th>
                 <th className="text-left p-3">Name</th>
                 <th className="text-left p-3">Email</th>
                 <th className="text-left p-3">Department</th>
                 <th className="text-left p-3">Designation</th>
-                <th className="text-left p-3">Action</th>
+                <th className="text-left p-3">Actions</th>
               </tr>
             </thead>
 
             <tbody>
               {staff.map(person => (
-                <tr key={person._id}>
+                <tr key={person._id} className="border-t">
+                  <td className="p-3">
+                    {person.photoUrl ? (
+                      <img
+                        src={person.photoUrl}
+                        alt={person.name}
+                        className="w-10 h-10 rounded-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-10 h-10 rounded-full bg-indigo-100 text-indigo-700 flex items-center justify-center font-bold">
+                        {person.name?.charAt(0)?.toUpperCase()}
+                      </div>
+                    )}
+                  </td>
+
                   <td className="p-3">{person.name}</td>
                   <td className="p-3">{person.email}</td>
                   <td className="p-3">{person.department}</td>
                   <td className="p-3">{person.designation}</td>
+
                   <td className="p-3">
-                    <Button
-                      variant="danger"
-                      onClick={() => deleteItem("staff", person._id)}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
+                    <div className="flex gap-2">
+                      <Button
+                        variant="outline"
+                        onClick={() => editStaff(person)}
+                      >
+                        <FileEdit className="w-4 h-4" />
+                      </Button>
+
+                      <Button
+                        variant="danger"
+                        onClick={() => deleteItem("staff", person._id)}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
                   </td>
                 </tr>
               ))}
@@ -3335,6 +3747,7 @@ const AdminDepartments = () => {
     </div>
   );
 };
+
 // Admin Settings (Username/Password Change)
 const AdminSettings = () => {
   const { currentUser, api, showToast } = useContext(AppContext);
@@ -3443,16 +3856,18 @@ const AppContent = () => {
       <DashboardLayout role={currentUser.role} activeRoute={route} setRoute={setRoute}>
         {/* Student Routes */}
         {currentUser.role === 'student' && (
-          <>
-            {route === 'student-dashboard' && <StudentDashboard setRoute={setRoute} />}
-            {route === 'student-complaints' && <StudentComplaintsList setRoute={setRoute} />}
-            {route === 'student-complaint-new' && <StudentComplaintForm setRoute={setRoute} />}
-            {route.startsWith('student-complaint-edit-') && <StudentComplaintForm setRoute={setRoute} editId={route.replace('student-complaint-edit-', '')} />}
-            {route.startsWith('student-complaint-detail-') && <ComplaintDetail id={route.replace('student-complaint-detail-', '')} role="student" setRoute={setRoute} />}
-            {route === 'student-profile' && <StudentProfile />}
-          </>
+           <>
+           {route === 'student-dashboard' && <StudentDashboard setRoute={setRoute} />}
+           {route === 'student-complaints' && <StudentComplaintsList setRoute={setRoute} />}
+           {route === 'student-complaint-new' && <StudentComplaintForm setRoute={setRoute} />}
+           {route.startsWith('student-complaint-edit-') && <StudentComplaintForm setRoute={setRoute} editId={route.replace('student-complaint-edit-', '')} />}
+           {route.startsWith('student-complaint-detail-') && <ComplaintDetail id={route.replace('student-complaint-detail-', '')} role="student" setRoute={setRoute} />}
+           {route === 'student-profile' && <StudentProfile />}
+           {route === 'student-announcements' && <StudentAnnouncements />}
+            {route === 'student-departments' && <StudentDepartments />}
+           </>
         )}
-        
+
         {/* Admin Routes */}
 {currentUser.role === 'admin' && (
   <>

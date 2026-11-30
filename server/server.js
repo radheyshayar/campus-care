@@ -316,6 +316,8 @@ app.delete("/api/announcements/:id", async (req, res) => {
 
 // ================= DEPARTMENT APIs =================
 
+// ================= DEPARTMENT APIs =================
+
 // GET departments
 app.get("/api/departments", async (req, res) => {
   try {
@@ -340,9 +342,14 @@ app.post("/api/departments", async (req, res) => {
 app.delete("/api/departments/:id", async (req, res) => {
   try {
     const department = await Department.findByIdAndDelete(req.params.id);
+
     if (!department) {
-      return res.status(404).json({ success: false, message: "Department not found" });
+      return res.status(404).json({
+        success: false,
+        message: "Department not found"
+      });
     }
+
     res.json({ success: true, message: "Department deleted" });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
@@ -354,7 +361,7 @@ app.delete("/api/departments/:id", async (req, res) => {
 // GET staff
 app.get("/api/staff", async (req, res) => {
   try {
-    const staff = await Staff.find().sort({ createdAt: -1 });
+    const staff = await Staff.find({ isActive: true }).sort({ name: 1 });
     res.json({ success: true, staff });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
@@ -364,8 +371,49 @@ app.get("/api/staff", async (req, res) => {
 // CREATE staff
 app.post("/api/staff", async (req, res) => {
   try {
-    const staff = await Staff.create(req.body);
+    const staff = await Staff.create({
+      name: req.body.name,
+      email: req.body.email,
+      phone: req.body.phone || "",
+      department: req.body.department,
+      designation: req.body.designation || "Staff",
+      photoUrl: req.body.photoUrl || "",
+      isActive: true
+    });
+
     res.status(201).json({ success: true, staff });
+  } catch (error) {
+    res.status(400).json({ success: false, message: error.message });
+  }
+});
+
+// UPDATE staff
+app.put("/api/staff/:id", async (req, res) => {
+  try {
+    const staff = await Staff.findByIdAndUpdate(
+      req.params.id,
+      {
+        name: req.body.name,
+        email: req.body.email,
+        phone: req.body.phone || "",
+        department: req.body.department,
+        designation: req.body.designation || "Staff",
+        photoUrl: req.body.photoUrl || ""
+      },
+      {
+        new: true,
+        runValidators: true
+      }
+    );
+
+    if (!staff) {
+      return res.status(404).json({
+        success: false,
+        message: "Staff not found"
+      });
+    }
+
+    res.json({ success: true, staff });
   } catch (error) {
     res.status(400).json({ success: false, message: error.message });
   }
@@ -375,14 +423,20 @@ app.post("/api/staff", async (req, res) => {
 app.delete("/api/staff/:id", async (req, res) => {
   try {
     const staff = await Staff.findByIdAndDelete(req.params.id);
+
     if (!staff) {
-      return res.status(404).json({ success: false, message: "Staff not found" });
+      return res.status(404).json({
+        success: false,
+        message: "Staff not found"
+      });
     }
+
     res.json({ success: true, message: "Staff deleted" });
   } catch (error) {
     res.status(500).json({ success: false, message: error.message });
   }
 });
+
 // Start server
 app.listen(process.env.PORT || 5000, () => {
   console.log(`Server running on port ${process.env.PORT || 5000}`);
