@@ -6,7 +6,7 @@ import {
   LogOut, PlusCircle, Search, Filter, AlertCircle, CheckCircle, 
   Clock, XCircle, ChevronRight, FileEdit, Trash2, ArrowLeft,
   Mail, Lock, Phone, Hash, BookOpen, GraduationCap, Building, Eye,
-  BarChart3, Users, ShieldAlert, KeyRound
+  BarChart3, Users, ShieldAlert, KeyRound, Megaphone
 } from 'lucide-react';
 
 // --- MOCK DATABASE (Simulating MongoDB) ---
@@ -2002,82 +2002,104 @@ const StudentComplaintsList = ({ setRoute }) => {
 
 
 // 4. Complaint Detail View (Shared styling logic)
+
 const ComplaintDetail = ({ id, role, setRoute }) => {
   const { complaints } = useContext(AppContext);
   const complaint = complaints.find(c => c.id === id);
 
-  if (!complaint) return <div className="p-8 text-center text-gray-500">Complaint not found.</div>;
+  if (!complaint) {
+    return <div className="p-8 text-center text-gray-500">Complaint not found.</div>;
+  }
+
+  const submittedDate = complaint.createdAt
+    ? new Date(complaint.createdAt).toLocaleDateString("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      })
+    : "Date unavailable";
+
+  const statusClass = (complaint.status || "Pending").toLowerCase().replace(/\s+/g, "-");
 
   return (
-    <div className="max-w-4xl mx-auto">
-       <div className="flex items-center mb-6">
-        <button onClick={() => setRoute(role === 'admin' ? 'admin-complaints' : 'student-complaints')} className="mr-4 text-gray-500 hover:text-gray-900">
-          <ArrowLeft className="w-5 h-5"/>
+    <div className="complaint-detail-page">
+      <div className="complaint-detail-breadcrumb">
+        <button
+          onClick={() => setRoute(role === "admin" ? "admin-complaints" : "student-complaints")}
+          className="complaint-back-button"
+        >
+          <ArrowLeft />
         </button>
-        <h1 className="text-2xl font-bold text-gray-900">Complaint Details</h1>
+        <span>{role === "admin" ? "All Complaints" : "My Complaints"}</span>
+        <span className="breadcrumb-separator">&gt;</span>
+        <span className="breadcrumb-current">Complaint Details</span>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 space-y-6">
-          <Card className="p-6">
-            <div className="flex justify-between items-start mb-4">
-              <div>
-                <h2 className="text-xl font-bold text-gray-900 mb-1">{complaint.title}</h2>
-                <p className="text-sm text-gray-500 flex items-center gap-2">
-                  <Hash className="w-4 h-4"/> {complaint.id} &bull; <Clock className="w-4 h-4"/> {new Date(complaint.createdAt).toLocaleDateString()}
-                </p>
-              </div>
-              <StatusBadge status={complaint.status} />
-            </div>
-            
-            <div className="prose prose-sm max-w-none text-gray-700 mt-4 border-t pt-4 border-b pb-4">
-              <h4 className="text-sm font-medium text-gray-900 mb-2">Description</h4>
-              <p className="whitespace-pre-wrap">{complaint.description}</p>
+      <div className="complaint-detail-heading">
+        <div className="complaint-heading-icon"><FileText /></div>
+        <div>
+          <h1>Complaint Details</h1>
+          <p>View complaint information and update its status, priority, and assignment.</p>
+        </div>
+        <div className="complaint-campus-art">
+          <Building />
+          <span>CAMPUS</span>
+        </div>
+      </div>
+
+      <div className="complaint-detail-grid">
+        <section className="complaint-neon-card">
+          <h2 className="complaint-card-heading">
+            <FileText /> Complaint Information
+          </h2>
+
+          <div className="complaint-information-rows">
+            <div className="complaint-information-row">
+              <span className="complaint-row-icon"><Hash /></span>
+              <span className="complaint-row-label">Complaint ID</span>
+              <span className="complaint-id-value">{complaint.id}</span>
             </div>
 
-            {complaint.adminRemark && (
-              <div className="mt-4 bg-blue-50 p-4 rounded-lg border border-blue-100">
-                <h4 className="text-sm font-bold text-blue-900 mb-1 flex items-center"><ShieldAlert className="w-4 h-4 mr-1"/> Admin Remark</h4>
-                <p className="text-sm text-blue-800">{complaint.adminRemark}</p>
-              </div>
-            )}
-          </Card>
+            <div className="complaint-information-row">
+              <span className="complaint-row-icon"><Clock /></span>
+              <span className="complaint-row-label">Submitted On</span>
+              <strong>{submittedDate}</strong>
+            </div>
 
-          {role === 'admin' && (
-            <AdminComplaintControls complaint={complaint} setRoute={setRoute} />
+            <div className="complaint-information-row">
+              <span className="complaint-row-icon"><ShieldAlert /></span>
+              <span className="complaint-row-label">Current Status</span>
+              <span className={`complaint-status-pill ${statusClass}`}>
+                {complaint.status}
+              </span>
+            </div>
+          </div>
+
+          <div className="complaint-description-section">
+            <h3><FileText /> Description</h3>
+            <div className="complaint-description-box">
+              {complaint.description || "No description provided."}
+            </div>
+          </div>
+
+          <div className="complaint-extra-details">
+            <div><span>Category</span><strong>{complaint.category}</strong></div>
+            <div><span>Priority</span><strong>{complaint.priority}</strong></div>
+            <div><span>Location</span><strong>{complaint.location}</strong></div>
+            <div><span>Student</span><strong>{complaint.studentName}</strong></div>
+          </div>
+
+          {complaint.adminRemark && (
+            <div className="complaint-admin-remark">
+              <h3><ShieldAlert /> Admin Remark</h3>
+              <p>{complaint.adminRemark}</p>
+            </div>
           )}
-        </div>
+        </section>
 
-        <div className="space-y-6">
-          <Card className="p-6">
-            <h3 className="text-lg font-bold text-gray-900 mb-4 border-b pb-2">Properties</h3>
-            <div className="space-y-3 text-sm">
-              <div className="flex justify-between"><span className="text-gray-500">Category:</span> <span className="font-medium text-gray-900">{complaint.category}</span></div>
-              <div className="flex justify-between"><span className="text-gray-500">Priority:</span> <PriorityBadge priority={complaint.priority} /></div>
-              <div className="flex justify-between"><span className="text-gray-500">Location:</span> <span className="font-medium text-gray-900 text-right">{complaint.location}</span></div>
-              <div className="flex justify-between"><span className="text-gray-500">Last Updated:</span> <span className="font-medium text-gray-900">{new Date(complaint.updatedAt).toLocaleDateString()}</span></div>
-              {complaint.resolvedAt && (
-                <div className="flex justify-between"><span className="text-gray-500">Resolved Date:</span> <span className="font-medium text-green-700">{new Date(complaint.resolvedAt).toLocaleDateString()}</span></div>
-              )}
-            </div>
-          </Card>
-
-          <Card className="p-6">
-            <h3 className="text-lg font-bold text-gray-900 mb-4 border-b pb-2">Student Info</h3>
-            <div className="space-y-3 text-sm">
-              <div className="flex justify-between"><span className="text-gray-500">Name:</span> <span className="font-medium text-gray-900">{complaint.studentName}</span></div>
-              <div className="flex justify-between"><span className="text-gray-500">Email:</span> <span className="font-medium text-gray-900 truncate max-w-[150px]">{complaint.studentEmail}</span></div>
-            </div>
-          </Card>
-          
-           <Card className="p-6">
-            <h3 className="text-lg font-bold text-gray-900 mb-4 border-b pb-2">Assignment</h3>
-            <div className="space-y-3 text-sm">
-              <div className="flex justify-between"><span className="text-gray-500">Department:</span> <span className="font-medium text-gray-900">{complaint.assignedDepartment || 'Unassigned'}</span></div>
-              <div className="flex justify-between"><span className="text-gray-500">Assigned To:</span> <span className="font-medium text-gray-900">{complaint.assignedTo || 'Unassigned'}</span></div>
-            </div>
-          </Card>
-        </div>
+        {role === "admin" && (
+          <AdminComplaintControls complaint={complaint} />
+        )}
       </div>
     </div>
   );
@@ -2404,65 +2426,131 @@ const StudentDepartments = () => {
 // --- ADMIN PAGES ---
 
 // Admin specific component for details page
+
 const AdminComplaintControls = ({ complaint }) => {
   const { api, showToast } = useContext(AppContext);
-  const [formData, setFormData] = useState({
-    status: complaint.status,
-    priority: complaint.priority,
-    assignedDepartment: complaint.assignedDepartment,
-    assignedTo: complaint.assignedTo,
-    adminRemark: complaint.adminRemark
-  });
+
+  const initialData = {
+    status: complaint.status || "Pending",
+    priority: complaint.priority || "Medium",
+    assignedDepartment: complaint.assignedDepartment || "",
+    assignedTo: complaint.assignedTo || "",
+    adminRemark: complaint.adminRemark || ""
+  };
+
+  const [formData, setFormData] = useState(initialData);
   const [loading, setLoading] = useState(false);
 
-  const statuses = ['Pending', 'In Progress', 'Resolved', 'Rejected'];
-  const priorities = ['Low', 'Medium', 'High', 'Urgent'];
-  const departments = ['Administration', 'IT Support', 'Maintenance', 'Library', 'Hostel', 'Transport', 'Security', 'Other'];
+  const statuses = ["Pending", "In Progress", "Resolved", "Rejected"];
+  const priorities = ["Low", "Medium", "High", "Urgent"];
+  const departments = [
+    "Administration", "IT Support", "Maintenance", "Library",
+    "Hostel", "Transport", "Security", "Other"
+  ];
 
   const handleSave = async () => {
     setLoading(true);
     try {
       await api.adminUpdateComplaint(complaint.id, formData);
-      showToast('Complaint updated successfully');
-    } catch (e) {
-      showToast('Error updating complaint', 'error');
-    } finally { setLoading(false); }
+      showToast("Complaint updated successfully");
+    } catch (error) {
+      showToast(error.message || "Error updating complaint", "error");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
-    <Card className="p-6 border-indigo-200 border-2 shadow-md">
-      <h3 className="text-lg font-bold text-indigo-900 mb-4 flex items-center"><Settings className="w-5 h-5 mr-2"/> Admin Controls</h3>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
-        <Select label="Update Status" options={statuses} value={formData.status} onChange={e => setFormData({...formData, status: e.target.value})} />
-        <Select label="Update Priority" options={priorities} value={formData.priority} onChange={e => setFormData({...formData, priority: e.target.value})} />
-        <Select label="Assign Department" options={departments} value={formData.assignedDepartment} onChange={e => setFormData({...formData, assignedDepartment: e.target.value})} />
-        <Input label="Assign Person (Name)" value={formData.assignedTo} onChange={e => setFormData({...formData, assignedTo: e.target.value})} />
+    <section className="complaint-neon-card complaint-admin-controls">
+      <h2 className="complaint-card-heading">
+        <Settings /> Admin Controls
+      </h2>
+
+      <div className="complaint-control-form">
+        <div className="complaint-control-field">
+          <label>Update Status <span>*</span></label>
+          <select
+            value={formData.status}
+            onChange={e => setFormData({ ...formData, status: e.target.value })}
+          >
+            {statuses.map(item => <option key={item}>{item}</option>)}
+          </select>
+        </div>
+
+        <div className="complaint-control-field">
+          <label>Update Priority <span>*</span></label>
+          <select
+            value={formData.priority}
+            onChange={e => setFormData({ ...formData, priority: e.target.value })}
+          >
+            {priorities.map(item => <option key={item}>{item}</option>)}
+          </select>
+        </div>
+
+        <div className="complaint-control-field">
+          <label>Assign Department</label>
+          <select
+            value={formData.assignedDepartment}
+            onChange={e => setFormData({ ...formData, assignedDepartment: e.target.value })}
+          >
+            <option value="">Select Department</option>
+            {departments.map(item => <option key={item}>{item}</option>)}
+          </select>
+        </div>
+
+        <div className="complaint-control-field">
+          <label>Assign Person (Name)</label>
+          <input
+            value={formData.assignedTo}
+            onChange={e => setFormData({ ...formData, assignedTo: e.target.value })}
+            placeholder="Enter staff name"
+          />
+        </div>
+
+        <div className="complaint-control-field">
+          <label>Admin Remark (Visible to Student)</label>
+          <textarea
+            rows={4}
+            value={formData.adminRemark}
+            onChange={e => setFormData({ ...formData, adminRemark: e.target.value })}
+            placeholder="Add a remark or explanation..."
+          />
+        </div>
       </div>
-      <div className="mb-4">
-        <label className="block text-sm font-medium text-gray-700 mb-1">Admin Remark (Visible to Student)</label>
-        <textarea rows={3} value={formData.adminRemark} onChange={e => setFormData({...formData, adminRemark: e.target.value})}
-          className="block w-full rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm border p-2.5"
-          placeholder="Add a remark or explanation..."
-        />
+
+      <div className="complaint-control-actions">
+        <button
+          className="complaint-save-button"
+          onClick={handleSave}
+          disabled={loading}
+        >
+          {loading ? "Saving Changes..." : "Save All Changes"}
+        </button>
+
+        <button
+          className="complaint-reset-button"
+          onClick={() => setFormData(initialData)}
+          disabled={loading}
+        >
+          Reset
+        </button>
       </div>
-      <div className="flex justify-end">
-        <Button onClick={handleSave} disabled={loading}>{loading ? 'Saving Changes...' : 'Save All Changes'}</Button>
-      </div>
-    </Card>
+    </section>
   );
 };
+
 
 // Admin Dashboard
 
 
 const AdminDashboard = ({ setRoute }) => {
-  const { complaints, users } = useContext(AppContext);
+  const { complaints, students: registeredStudents } = useContext(AppContext);
 
   const total = complaints.length;
   const pending = complaints.filter(c => c.status === "Pending").length;
   const progress = complaints.filter(c => c.status === "In Progress").length;
   const resolved = complaints.filter(c => c.status === "Resolved").length;
-  const students = users.filter(u => u.role === "student").length;
+  const students = registeredStudents.length;
   const rejected = complaints.filter(c => c.status === "Rejected").length;
 
   const safeTotal = total || 1;
@@ -2867,76 +2955,82 @@ const AdminAllComplaints = ({ setRoute }) => {
 const AdminStudentList = ({ setRoute }) => {
   const [students, setStudents] = useState([]);
   const [searchTerm, setSearchTerm] = useState("");
+  const [departmentFilter, setDepartmentFilter] = useState("All");
+  const [courseFilter, setCourseFilter] = useState("All");
+  const [semesterFilter, setSemesterFilter] = useState("All");
   const [selectedStudent, setSelectedStudent] = useState(null);
+  const [modalMode, setModalMode] = useState("view");
+  const [editForm, setEditForm] = useState({});
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
 
   const loadStudents = async () => {
     try {
       const response = await fetch(`${API_BASE}/api/students`, {
         cache: "no-store"
       });
-
       const result = await response.json();
 
-      if (!response.ok) {
-        throw new Error(result.message || "Unable to load students");
-      }
+      if (!response.ok) throw new Error(result.message || "Unable to load students");
 
       setStudents(result.students || []);
-      setError("");
-    } catch (err) {
-      setError(err.message);
+    } catch (error) {
+      console.error(error);
+      showStudentMessage(error.message);
     } finally {
       setLoading(false);
     }
   };
 
+  const showStudentMessage = (message) => {
+    window.alert(message);
+  };
+
   useEffect(() => {
     loadStudents();
-
-    const interval = setInterval(loadStudents, 15000);
-    return () => clearInterval(interval);
+    const timer = setInterval(loadStudents, 15000);
+    return () => clearInterval(timer);
   }, []);
+
+  const departments = [...new Set(students.map(s => s.department).filter(Boolean))];
+  const courses = [...new Set(students.map(s => s.course).filter(Boolean))];
+  const semesters = [...new Set(students.map(s => s.semester).filter(Boolean))];
 
   const filteredStudents = students.filter(student => {
     const search = searchTerm.toLowerCase();
 
     return (
-      (student.name || "").toLowerCase().includes(search) ||
-      (student.studentId || "").toLowerCase().includes(search) ||
-      (student.email || "").toLowerCase().includes(search) ||
-      (student.department || "").toLowerCase().includes(search)
+      (
+        (student.name || "").toLowerCase().includes(search) ||
+        (student.studentId || "").toLowerCase().includes(search) ||
+        (student.email || "").toLowerCase().includes(search)
+      ) &&
+      (departmentFilter === "All" || student.department === departmentFilter) &&
+      (courseFilter === "All" || student.course === courseFilter) &&
+      (semesterFilter === "All" || student.semester === semesterFilter)
     );
   });
 
-  const exportCSV = () => {
-    const headers = [
-      "Name", "Student ID", "Email", "Phone",
-      "Department", "Course", "Semester"
-    ];
+  const resetFilters = () => {
+    setSearchTerm("");
+    setDepartmentFilter("All");
+    setCourseFilter("All");
+    setSemesterFilter("All");
+  };
 
-    const escapeCSV = value =>
-      `"${String(value ?? "").replace(/"/g, '""')}"`;
+  const exportCSV = () => {
+    const headers = ["Name", "Student ID", "Email", "Phone", "Department", "Course", "Semester"];
+    const escapeCSV = value => `"${String(value ?? "").replace(/"/g, '""')}"`;
 
     const rows = [
       headers,
-      ...filteredStudents.map(student => [
-        student.name,
-        student.studentId,
-        student.email,
-        student.phone,
-        student.department,
-        student.course,
-        student.semester
+      ...filteredStudents.map(s => [
+        s.name, s.studentId, s.email, s.phone,
+        s.department, s.course, s.semester
       ])
     ];
 
     const csv = rows.map(row => row.map(escapeCSV).join(",")).join("\n");
-    const blob = new Blob(["\uFEFF" + csv], {
-      type: "text/csv;charset=utf-8;"
-    });
-
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -2945,151 +3039,284 @@ const AdminStudentList = ({ setRoute }) => {
     URL.revokeObjectURL(url);
   };
 
+  const openEdit = student => {
+    setSelectedStudent(student);
+    setEditForm({
+      name: student.name || "",
+      studentId: student.studentId || "",
+      email: student.email || "",
+      phone: student.phone || "",
+      department: student.department || "",
+      course: student.course || "",
+      semester: student.semester || "",
+      isActive: student.isActive !== false
+    });
+    setModalMode("edit");
+  };
+
+  const saveStudent = async () => {
+    try {
+      const response = await fetch(
+        `${API_BASE}/api/students/${selectedStudent.id}`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(editForm)
+        }
+      );
+
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || "Update failed");
+
+      setStudents(prev =>
+        prev.map(s => s.id === selectedStudent.id ? result.student : s)
+      );
+
+      setSelectedStudent(null);
+      showStudentMessage("Student details updated successfully.");
+    } catch (error) {
+      showStudentMessage(error.message);
+    }
+  };
+
+  const deleteStudent = async student => {
+    if (!window.confirm(`Delete ${student.name}'s record?`)) return;
+
+    try {
+      const response = await fetch(
+        `${API_BASE}/api/students/${student.id}`,
+        { method: "DELETE" }
+      );
+
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.message || "Delete failed");
+
+      setStudents(prev => prev.filter(s => s.id !== student.id));
+    } catch (error) {
+      showStudentMessage(error.message);
+    }
+  };
+
   return (
-    <div className="admin-neon-page admin-students-page space-y-6">
-      <div className="admin-page-heading flex justify-between items-center flex-wrap gap-4">
-        <div>
+    <div className="admin-students-neo">
+
+      <div className="students-hero">
+        <div className="students-hero-icon"><Users /></div>
+
+        <div className="students-hero-title">
           <h1>Registered Students</h1>
-          <p>Students registered on CampusCare</p>
-          <p className="text-sm mt-2">
-            Total Students: {students.length}
-          </p>
+          <p>List of students registered on CampusCare.</p>
         </div>
 
-        <div className="admin-student-heading-actions flex gap-2 flex-wrap">
-          <button
-            className="admin-neon-button admin-add-student"
-            onClick={() => setRoute("student-register")}
-          >
+        <div className="students-campus-art">
+          <Building />
+          <span>CAMPUS</span>
+        </div>
+
+        <div className="students-hero-actions">
+          <button className="students-add-btn" onClick={() => setRoute("student-register")}>
             <PlusCircle /> Add Student
           </button>
 
-          <button
-            className="admin-neon-button"
-            onClick={exportCSV}
-          >
+          <button className="students-export-btn" onClick={exportCSV}>
             <FileText /> Export CSV
           </button>
-
-          <button
-            className="admin-neon-button"
-            onClick={loadStudents}
-            disabled={loading}
-          >
-            {loading ? "Loading..." : "Refresh"}
-          </button>
         </div>
       </div>
 
-      <div className="admin-filter-panel">
-        <input
-          type="text"
-          value={searchTerm}
-          onChange={e => setSearchTerm(e.target.value)}
-          placeholder="Search by name, student ID, email or department..."
-          className="w-full"
-        />
+      <div className="students-stats-grid">
+        <div className="students-stat-card stat-purple">
+          <div className="students-stat-icon"><Users /></div>
+          <div><p>Total Students</p><strong>{students.length}</strong></div>
+        </div>
+
+        <div className="students-stat-card stat-blue">
+          <div className="students-stat-icon"><GraduationCap /></div>
+          <div><p>Departments</p><strong>{departments.length}</strong></div>
+        </div>
+
+        <div className="students-stat-card stat-orange">
+          <div className="students-stat-icon"><BookOpen /></div>
+          <div><p>Courses</p><strong>{courses.length}</strong></div>
+        </div>
+
+        <div className="students-stat-card stat-green">
+          <div className="students-stat-icon"><Users /></div>
+          <div><p>Active Students</p>
+            <strong>{students.filter(s => s.isActive !== false).length}</strong>
+          </div>
+        </div>
       </div>
 
-      {error && (
-        <div className="p-4 rounded-lg bg-red-100 text-red-700">
-          {error}
-          <button
-            onClick={loadStudents}
-            className="ml-3 font-bold underline"
-          >
-            Retry
-          </button>
+      <div className="students-filter-bar">
+        <div className="students-search-box">
+          <Search />
+          <input
+            placeholder="Search by Name, Student ID, or Email..."
+            value={searchTerm}
+            onChange={e => setSearchTerm(e.target.value)}
+          />
         </div>
-      )}
 
-      {loading ? (
-        <div className="p-8 text-center">Loading students...</div>
-      ) : (
-        <div className="overflow-x-auto">
-          <table className="min-w-full">
-            <thead>
-              <tr>
-                <th className="p-3 text-left">Name</th>
-                <th className="p-3 text-left">Student ID</th>
-                <th className="p-3 text-left">Contact</th>
-                <th className="p-3 text-left">Course Info</th>
-                <th className="p-3 text-left">Action</th>
-              </tr>
-            </thead>
+        <select value={departmentFilter} onChange={e => setDepartmentFilter(e.target.value)}>
+          <option value="All">All Departments</option>
+          {departments.map(d => <option key={d}>{d}</option>)}
+        </select>
 
-            <tbody>
-              {filteredStudents.map(student => (
-                <tr key={student._id || student.id}>
-                  <td className="p-3">{student.name}</td>
-                  <td className="p-3">{student.studentId}</td>
-                  <td className="p-3">
-                    <div>{student.email}</div>
-                    <div className="text-sm">{student.phone}</div>
-                  </td>
-                  <td className="p-3">
-                    <div>{student.department}</div>
-                    <div className="text-sm">
-                      {student.course} - {student.semester} Sem
-                    </div>
-                  </td>
-                  <td className="p-3">
-                    <button
-                      className="admin-neon-button"
-                      onClick={() => setSelectedStudent(student)}
-                    >
-                      View
-                    </button>
-                  </td>
+        <select value={courseFilter} onChange={e => setCourseFilter(e.target.value)}>
+          <option value="All">All Courses</option>
+          {courses.map(c => <option key={c}>{c}</option>)}
+        </select>
+
+        <select value={semesterFilter} onChange={e => setSemesterFilter(e.target.value)}>
+          <option value="All">All Semesters</option>
+          {semesters.map(s => <option key={s}>{s}</option>)}
+        </select>
+
+        <button className="students-reset-btn" onClick={resetFilters}>
+          Reset
+        </button>
+      </div>
+
+      <section className="students-directory-card">
+        <div className="students-directory-heading">
+          <div className="students-directory-icon"><FileText /></div>
+          <div>
+            <h2>Student Directory</h2>
+            <p>Registered student records</p>
+          </div>
+          <span className="students-count-pill">{filteredStudents.length} Students</span>
+        </div>
+
+        {loading ? (
+          <p className="students-empty">Loading students...</p>
+        ) : (
+          <div className="students-table-wrap">
+            <table className="students-directory-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Name</th>
+                  <th>Student ID</th>
+                  <th>Contact</th>
+                  <th>Department</th>
+                  <th>Course / Semester</th>
+                  <th>Actions</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
 
-          {filteredStudents.length === 0 && (
-            <p className="text-center p-8">
-              No students found.
-            </p>
-          )}
-        </div>
-      )}
+              <tbody>
+                {filteredStudents.map((student, index) => (
+                  <tr key={student._id || student.id}>
+                    <td>{index + 1}</td>
+
+                    <td>
+                      <div className="students-name-cell">
+                        <span className={`students-avatar avatar-${index % 4}`}>
+                          {(student.name || "S").charAt(0).toUpperCase()}
+                        </span>
+                        <strong>{student.name}</strong>
+                      </div>
+                    </td>
+
+                    <td><span className="students-id-pill">{student.studentId}</span></td>
+
+                    <td>
+                      <div className="students-contact-cell">
+                        <span><Mail /> {student.email}</span>
+                        <span><Phone /> {student.phone}</span>
+                      </div>
+                    </td>
+
+                    <td>{student.department}</td>
+                    <td>{student.course} · {student.semester} Sem</td>
+
+                    <td>
+                      <div className="students-row-actions">
+                        <button className="student-view-action" title="View"
+                          onClick={() => {
+                            setSelectedStudent(student);
+                            setModalMode("view");
+                          }}>
+                          <Eye />
+                        </button>
+
+                        <button className="student-edit-action" title="Edit"
+                          onClick={() => openEdit(student)}>
+                          <FileEdit />
+                        </button>
+
+                        <button className="student-delete-action" title="Delete"
+                          onClick={() => deleteStudent(student)}>
+                          <Trash2 />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            {!filteredStudents.length && (
+              <p className="students-empty">No students found.</p>
+            )}
+          </div>
+        )}
+      </section>
 
       {selectedStudent && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
-          <div className="bg-white text-gray-900 rounded-xl p-6 w-full max-w-lg">
-            <div className="flex justify-between items-center mb-4">
-              <h2 className="text-xl font-bold">Student Details</h2>
-              <button
-                onClick={() => setSelectedStudent(null)}
-                className="text-xl"
-              >
-                ×
+        <div className="students-modal-overlay">
+          <div className="students-modal">
+            <button className="students-modal-close" onClick={() => setSelectedStudent(null)}>×</button>
+            <h2>{modalMode === "edit" ? "Edit Student" : "Student Details"}</h2>
+
+            {modalMode === "view" ? (
+              <div className="students-modal-details">
+                <p><b>Name:</b> {selectedStudent.name}</p>
+                <p><b>Student ID:</b> {selectedStudent.studentId}</p>
+                <p><b>Email:</b> {selectedStudent.email}</p>
+                <p><b>Phone:</b> {selectedStudent.phone}</p>
+                <p><b>Department:</b> {selectedStudent.department}</p>
+                <p><b>Course:</b> {selectedStudent.course}</p>
+                <p><b>Semester:</b> {selectedStudent.semester}</p>
+              </div>
+            ) : (
+              <div className="students-edit-form">
+                {[
+                  ["name", "Name"],
+                  ["studentId", "Student ID"],
+                  ["email", "Email"],
+                  ["phone", "Phone"],
+                  ["department", "Department"],
+                  ["course", "Course"],
+                  ["semester", "Semester"]
+                ].map(([field, label]) => (
+                  <label key={field}>
+                    {label}
+                    <input
+                      value={editForm[field] || ""}
+                      onChange={e => setEditForm(prev => ({ ...prev, [field]: e.target.value }))}
+                    />
+                  </label>
+                ))}
+              </div>
+            )}
+
+            <div className="students-modal-actions">
+              {modalMode === "edit" && (
+                <button className="students-add-btn" onClick={saveStudent}>Save Changes</button>
+              )}
+              <button className="students-export-btn" onClick={() => setSelectedStudent(null)}>
+                Close
               </button>
             </div>
-
-            <div className="space-y-3">
-              <p><b>Name:</b> {selectedStudent.name}</p>
-              <p><b>Student ID:</b> {selectedStudent.studentId}</p>
-              <p><b>Email:</b> {selectedStudent.email}</p>
-              <p><b>Phone:</b> {selectedStudent.phone}</p>
-              <p><b>Department:</b> {selectedStudent.department}</p>
-              <p><b>Course:</b> {selectedStudent.course}</p>
-              <p><b>Semester:</b> {selectedStudent.semester}</p>
-            </div>
-
-            <button
-              onClick={() => setSelectedStudent(null)}
-              className="mt-6 px-5 py-2 rounded-lg bg-indigo-600 text-white"
-            >
-              Close
-            </button>
           </div>
         </div>
       )}
+
     </div>
   );
 };
-
 
 
 
@@ -3270,6 +3497,7 @@ const AdminReports = () => {
 
 
 // ================= ADMIN ANNOUNCEMENTS =================
+
 const AdminAnnouncements = () => {
   const { showToast } = useContext(AppContext);
 
@@ -3278,10 +3506,15 @@ const AdminAnnouncements = () => {
   const [message, setMessage] = useState("");
   const [audience, setAudience] = useState("All");
   const [loading, setLoading] = useState(false);
+  const [search, setSearch] = useState("");
+  const [editingId, setEditingId] = useState(null);
+  const [viewItem, setViewItem] = useState(null);
 
   const loadAnnouncements = async () => {
     try {
-      const response = await fetch(`${API_BASE}/api/announcements`);
+      const response = await fetch(`${API_BASE}/api/announcements`, {
+        cache: "no-store"
+      });
       const result = await response.json();
 
       if (!response.ok) {
@@ -3298,29 +3531,50 @@ const AdminAnnouncements = () => {
     loadAnnouncements();
   }, []);
 
-  const handleCreate = async (e) => {
+  const resetForm = () => {
+    setTitle("");
+    setMessage("");
+    setAudience("All");
+    setEditingId(null);
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
 
     try {
-      const response = await fetch(`${API_BASE}/api/announcements`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ title, message, audience }),
-      });
+      const isEditing = Boolean(editingId);
+
+      const response = await fetch(
+        isEditing
+          ? `${API_BASE}/api/announcements/${editingId}`
+          : `${API_BASE}/api/announcements`,
+        {
+          method: isEditing ? "PUT" : "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ title, message, audience })
+        }
+      );
 
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(result.message || "Unable to publish announcement");
+        throw new Error(result.message || "Unable to save announcement");
       }
 
-      setItems(prev => [result.announcement, ...prev]);
-      setTitle("");
-      setMessage("");
-      setAudience("All");
+      if (isEditing) {
+        setItems(prev =>
+          prev.map(item =>
+            item._id === editingId ? result.announcement : item
+          )
+        );
+        showToast("Announcement updated successfully");
+      } else {
+        setItems(prev => [result.announcement, ...prev]);
+        showToast("Announcement published successfully");
+      }
 
-      showToast("Announcement published successfully");
+      resetForm();
     } catch (error) {
       showToast(error.message, "error");
     } finally {
@@ -3328,7 +3582,16 @@ const AdminAnnouncements = () => {
     }
   };
 
-  const handleDelete = async (id) => {
+  const editAnnouncement = (item) => {
+    setEditingId(item._id);
+    setTitle(item.title || "");
+    setMessage(item.message || "");
+    setAudience(item.audience || "All");
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const deleteAnnouncement = async (id) => {
     if (!window.confirm("Delete this announcement?")) return;
 
     try {
@@ -3344,108 +3607,256 @@ const AdminAnnouncements = () => {
       }
 
       setItems(prev => prev.filter(item => item._id !== id));
+
+      if (editingId === id) resetForm();
+
       showToast("Announcement deleted");
     } catch (error) {
       showToast(error.message, "error");
     }
   };
 
+  const filteredItems = items.filter(item =>
+    `${item.title} ${item.message} ${item.audience}`
+      .toLowerCase()
+      .includes(search.toLowerCase())
+  );
+
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-2xl font-bold">Announcements</h1>
-        <p className="text-gray-500 mt-1">
-          Publish important campus updates
-        </p>
+    <div className="admin-announcements-neo">
+
+      <div className="announcement-hero">
+        <div className="announcement-hero-icon">
+          <Megaphone />
+        </div>
+
+        <div className="announcement-hero-title">
+          <h1>Announcements</h1>
+          <p>Publish important campus updates and notifications for students.</p>
+        </div>
+
+        <div className="announcement-campus-art">
+          <Building />
+          <span>CAMPUS</span>
+        </div>
       </div>
 
-      <Card className="p-6">
-        <h2 className="text-lg font-bold mb-4">Create Announcement</h2>
-
-        <form onSubmit={handleCreate} className="space-y-3">
-          <Input
-            label="Announcement Title"
-            required
-            value={title}
-            onChange={e => setTitle(e.target.value)}
-            placeholder="Enter announcement title"
-          />
-
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              Announcement Message
-            </label>
-            <textarea
-              required
-              value={message}
-              onChange={e => setMessage(e.target.value)}
-              placeholder="Write announcement..."
-              className="w-full border rounded-lg p-3"
-            />
-          </div>
-
-          <div>
-            <label className="block text-sm font-medium mb-1">
-              Audience
-            </label>
-            <select
-              value={audience}
-              onChange={e => setAudience(e.target.value)}
-            >
-              <option value="All">Everyone</option>
-              <option value="Students">Students</option>
-              <option value="Staff">Staff</option>
-            </select>
-          </div>
-
-          <Button
-             type="submit"
-              disabled={loading}
-              className="px-6 py-3 text-base font-bold shadow-lg"
-              >
-              {loading ? "Publishing..." : "Publish Announcement"}
-          </Button>
-        </form>
-      </Card>
-
-      <div className="space-y-4">
-        <h2 className="text-lg font-bold">
-          Published Announcements ({items.length})
+      <section className="announcement-form-card">
+        <h2 className="announcement-section-heading">
+          <span><FileEdit /></span>
+          {editingId ? "Edit Announcement" : "Create Announcement"}
         </h2>
 
-        {items.map(item => (
-          <Card key={item._id} className="p-5">
-            <div className="flex justify-between gap-4">
-              <div>
-                <h3 className="font-bold text-lg">{item.title}</h3>
-                <p className="text-gray-600 mt-2 whitespace-pre-wrap">
-                  {item.message}
-                </p>
-                <p className="text-xs text-gray-400 mt-3">
-                  {item.audience} ·{" "}
-                  {new Date(item.createdAt).toLocaleString()}
-                </p>
+        <form onSubmit={handleSubmit}>
+          <div className="announcement-form-top">
+            <div className="announcement-field">
+              <label>Announcement Title <b>*</b></label>
+              <div className="announcement-input-wrap">
+                <FileText />
+                <input
+                  required
+                  value={title}
+                  onChange={e => setTitle(e.target.value)}
+                  placeholder="Enter announcement title"
+                />
               </div>
-
-              <Button
-                variant="danger"
-                onClick={() => handleDelete(item._id)}
-              >
-                <Trash2 className="w-4 h-4" />
-              </Button>
             </div>
-          </Card>
-        ))}
 
-        {items.length === 0 && (
-          <Card className="p-8 text-center text-gray-500">
-            No announcements yet.
-          </Card>
-        )}
-      </div>
+            <div className="announcement-field">
+              <label>Audience</label>
+              <div className="announcement-input-wrap">
+                <Users />
+                <select
+                  value={audience}
+                  onChange={e => setAudience(e.target.value)}
+                >
+                  <option value="All">Everyone</option>
+                  <option value="Students">Students</option>
+                  <option value="Staff">Staff</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div className="announcement-field announcement-message-field">
+            <label>Announcement Message <b>*</b></label>
+            <div className="announcement-textarea-wrap">
+              <FileText />
+              <textarea
+                required
+                rows={3}
+                value={message}
+                onChange={e => setMessage(e.target.value)}
+                placeholder="Write announcement..."
+              />
+            </div>
+          </div>
+
+          <div className="announcement-form-actions">
+            {editingId && (
+              <button
+                type="button"
+                className="announcement-cancel-btn"
+                onClick={resetForm}
+              >
+                Cancel Edit
+              </button>
+            )}
+
+            <button
+              type="submit"
+              className="announcement-publish-btn"
+              disabled={loading}
+            >
+              <PlusCircle />
+              {loading
+                ? "Saving..."
+                : editingId
+                  ? "Update Announcement"
+                  : "Publish Announcement"}
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section className="announcement-list-card">
+        <div className="announcement-list-heading">
+          <div className="announcement-list-title">
+            <span><Megaphone /></span>
+            <div>
+              <h2>Published Announcements ({items.length})</h2>
+              <p>Manage your campus announcements</p>
+            </div>
+          </div>
+
+          <div className="announcement-search">
+            <Search />
+            <input
+              value={search}
+              onChange={e => setSearch(e.target.value)}
+              placeholder="Search announcements..."
+            />
+          </div>
+        </div>
+
+        <div className="announcement-table-wrap">
+          <table className="announcement-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Message (Preview)</th>
+                <th>Audience</th>
+                <th>Published On</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {filteredItems.map((item, index) => (
+                <tr key={item._id}>
+                  <td>{index + 1}</td>
+
+                  <td>
+                    <div className="announcement-table-title">
+                      <span><Megaphone /></span>
+                      <strong>{item.title}</strong>
+                    </div>
+                  </td>
+
+                  <td>
+                    <div className="announcement-message-preview">
+                      {item.message}
+                    </div>
+                  </td>
+
+                  <td>
+                    <span className="announcement-audience-pill">
+                      <Users /> {item.audience || "All"}
+                    </span>
+                  </td>
+
+                  <td className="announcement-date">
+                    {item.createdAt
+                      ? new Date(item.createdAt).toLocaleString("en-IN", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                          hour: "2-digit",
+                          minute: "2-digit"
+                        })
+                      : "Date unavailable"}
+                  </td>
+
+                  <td>
+                    <div className="announcement-row-actions">
+                      <button
+                        className="announcement-view-action"
+                        title="View"
+                        onClick={() => setViewItem(item)}
+                      >
+                        <Eye />
+                      </button>
+
+                      <button
+                        className="announcement-edit-action"
+                        title="Edit"
+                        onClick={() => editAnnouncement(item)}
+                      >
+                        <FileEdit />
+                      </button>
+
+                      <button
+                        className="announcement-delete-action"
+                        title="Delete"
+                        onClick={() => deleteAnnouncement(item._id)}
+                      >
+                        <Trash2 />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          {filteredItems.length === 0 && (
+            <div className="announcement-empty">
+              No announcements found.
+            </div>
+          )}
+        </div>
+      </section>
+
+      {viewItem && (
+        <div className="announcement-modal-overlay">
+          <div className="announcement-view-modal">
+            <button
+              className="announcement-modal-close"
+              onClick={() => setViewItem(null)}
+            >
+              ×
+            </button>
+
+            <h2>{viewItem.title}</h2>
+            <p>{viewItem.message}</p>
+            <div>
+              Audience: {viewItem.audience || "All"}
+            </div>
+
+            <button
+              className="announcement-publish-btn"
+              onClick={() => setViewItem(null)}
+            >
+              Close
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
+
 
 
 // ================= ADMIN DEPARTMENT & STAFF =================

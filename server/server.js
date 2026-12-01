@@ -301,6 +301,42 @@ app.post("/api/announcements", async (req, res) => {
   }
 });
 
+// UPDATE announcement
+app.put("/api/announcements/:id", async (req, res) => {
+  try {
+    const announcement = await Announcement.findByIdAndUpdate(
+      req.params.id,
+      {
+        title: req.body.title,
+        message: req.body.message,
+        audience: req.body.audience
+      },
+      {
+        new: true,
+        runValidators: true
+      }
+    );
+
+    if (!announcement) {
+      return res.status(404).json({
+        success: false,
+        message: "Announcement not found"
+      });
+    }
+
+    res.json({
+      success: true,
+      announcement
+    });
+  } catch (error) {
+    res.status(400).json({
+      success: false,
+      message: error.message
+    });
+  }
+});
+
+
 // DELETE announcement
 app.delete("/api/announcements/:id", async (req, res) => {
   try {
