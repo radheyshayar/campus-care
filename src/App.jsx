@@ -6,7 +6,7 @@ import {
   LogOut, PlusCircle, Search, Filter, AlertCircle, CheckCircle, 
   Clock, XCircle, ChevronRight, FileEdit, Trash2, ArrowLeft,
   Mail, Lock, Phone, Hash, BookOpen, GraduationCap, Building, Eye,
-  BarChart3, Users, ShieldAlert, KeyRound, Megaphone
+  BarChart3, Users, ShieldAlert, KeyRound, Megaphone, Flag
 } from 'lucide-react';
 
 // --- MOCK DATABASE (Simulating MongoDB) ---
@@ -1756,236 +1756,697 @@ const DashboardLayout = ({ role, activeRoute, setRoute, children }) => {
 // --- STUDENT PAGES ---
 
 // 1. Student Dashboard
+
 const StudentDashboard = ({ setRoute }) => {
   const { complaints, currentUser } = useContext(AppContext);
-  const myComplaints = complaints.filter(c => c.studentId === currentUser.id);
-  
+
+  const myComplaints = complaints
+    .filter(c => c.studentId === currentUser.id)
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
   const stats = {
     total: myComplaints.length,
-    pending: myComplaints.filter(c => c.status === 'Pending').length,
-    inProgress: myComplaints.filter(c => c.status === 'In Progress').length,
-    resolved: myComplaints.filter(c => c.status === 'Resolved').length
+    pending: myComplaints.filter(c => c.status === "Pending").length,
+    inProgress: myComplaints.filter(c => c.status === "In Progress").length,
+    resolved: myComplaints.filter(c => c.status === "Resolved").length,
+    rejected: myComplaints.filter(c => c.status === "Rejected").length
   };
 
+  const totalSafe = stats.total || 1;
+
+  const pendingDeg = stats.pending / totalSafe * 360;
+  const progressDeg = pendingDeg + stats.inProgress / totalSafe * 360;
+  const resolvedDeg = progressDeg + stats.resolved / totalSafe * 360;
+
+  const year = new Date().getFullYear();
+  const monthNames = Array.from(
+    { length: 12 },
+    (_, i) => new Date(year, i, 1).toLocaleString("en-US", { month: "short" })
+  );
+
+  const monthlyCounts = monthNames.map((_, month) =>
+    myComplaints.filter(c => {
+      const date = new Date(c.createdAt);
+      return date.getFullYear() === year && date.getMonth() === month;
+    }).length
+  );
+
+  const trendMax = Math.max(...monthlyCounts, 1);
+
+  const trendPoints = monthlyCounts.map((count, index) =>
+    `${25 + index * 50},${145 - (count / trendMax) * 105}`
+  ).join(" ");
+
   return (
-    <div className="max-w-5xl mx-auto space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Dashboard</h1>
-      
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <Card className="p-4 border-l-4 border-l-gray-400">
-          <p className="text-sm font-medium text-gray-500">Total Complaints</p>
-          <p className="text-3xl font-bold text-gray-900">{stats.total}</p>
-        </Card>
-        <Card className="p-4 border-l-4 border-l-yellow-400">
-          <p className="text-sm font-medium text-gray-500">Pending</p>
-          <p className="text-3xl font-bold text-gray-900">{stats.pending}</p>
-        </Card>
-        <Card className="p-4 border-l-4 border-l-blue-400">
-          <p className="text-sm font-medium text-gray-500">In Progress</p>
-          <p className="text-3xl font-bold text-gray-900">{stats.inProgress}</p>
-        </Card>
-        <Card className="p-4 border-l-4 border-l-green-400">
-          <p className="text-sm font-medium text-gray-500">Resolved</p>
-          <p className="text-3xl font-bold text-gray-900">{stats.resolved}</p>
-        </Card>
+    <div className="student-dashboard-neo">
+
+      {/* Dashboard heading */}
+      <div className="student-neo-heading">
+        <div className="student-neo-heading-icon">
+          <LayoutDashboard />
+        </div>
+
+        <div>
+          <h1>Dashboard</h1>
+          <p>Overview of your campus complaints and activities.</p>
+        </div>
+
+        <div className="student-campus-art">
+          <Building />
+          <span>CAMPUS</span>
+        </div>
       </div>
 
-      <div className="flex justify-between items-center mt-8 mb-4">
-        <h2 className="text-lg font-bold text-gray-900">Recent Activity</h2>
-        <Button onClick={() => setRoute('student-complaint-new')} className="text-sm"><PlusCircle className="w-4 h-4 mr-2"/> New Complaint</Button>
-      </div>
+      {/* Statistics */}
+      <div className="student-neo-stats">
 
-      <Card>
-        {myComplaints.length === 0 ? (
-          <div className="p-8 text-center text-gray-500">
-            <FileText className="w-12 h-12 mx-auto text-gray-300 mb-3" />
-            <p>You haven't submitted any complaints yet.</p>
+        <div className="student-neo-stat stat-purple">
+          <div className="student-neo-stat-icon"><FileText /></div>
+          <div>
+            <p>Total Complaints</p>
+            <strong>{stats.total}</strong>
           </div>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-gray-200">
-              <thead className="bg-gray-50">
-                <tr>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">ID & Title</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
-                  <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Date</th>
-                  <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Action</th>
+        </div>
+
+        <div className="student-neo-stat stat-orange">
+          <div className="student-neo-stat-icon"><Clock /></div>
+          <div>
+            <p>Pending</p>
+            <strong>{stats.pending}</strong>
+          </div>
+        </div>
+
+        <div className="student-neo-stat stat-blue">
+          <div className="student-neo-stat-icon"><BarChart3 /></div>
+          <div>
+            <p>In Progress</p>
+            <strong>{stats.inProgress}</strong>
+          </div>
+        </div>
+
+        <div className="student-neo-stat stat-green">
+          <div className="student-neo-stat-icon"><CheckCircle /></div>
+          <div>
+            <p>Resolved</p>
+            <strong>{stats.resolved}</strong>
+          </div>
+        </div>
+
+      </div>
+
+      {/* Charts */}
+      <div className="student-neo-charts">
+
+        <section className="student-neo-panel">
+          <h2><BarChart3 /> Complaint Status (Distribution)</h2>
+
+          <div className="student-donut-layout">
+            <div
+              className="student-donut"
+              style={{
+                background: stats.total
+                  ? `conic-gradient(
+                      #ffc64d 0deg ${pendingDeg}deg,
+                      #45b7ff ${pendingDeg}deg ${progressDeg}deg,
+                      #64e58d ${progressDeg}deg ${resolvedDeg}deg,
+                      #fb6097 ${resolvedDeg}deg 360deg
+                    )`
+                  : "conic-gradient(#34416f 0deg 360deg)"
+              }}
+            >
+              <div className="student-donut-center">
+                <strong>{stats.total}</strong>
+                <span>Total</span>
+              </div>
+            </div>
+
+            <div className="student-donut-legend">
+              <div><i className="dot-pending" /> Pending <strong>{stats.pending}</strong></div>
+              <div><i className="dot-progress" /> In Progress <strong>{stats.inProgress}</strong></div>
+              <div><i className="dot-resolved" /> Resolved <strong>{stats.resolved}</strong></div>
+              <div><i className="dot-rejected" /> Rejected <strong>{stats.rejected}</strong></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="student-neo-panel">
+          <h2><BarChart3 /> Monthly Complaints Trend</h2>
+          <p className="student-chart-subtitle">Your complaints during {year}</p>
+
+          <div className="student-trend-chart">
+            <svg viewBox="0 0 600 190" preserveAspectRatio="none">
+              {[35, 70, 105, 140].map(y => (
+                <line
+                  key={y}
+                  x1="20" y1={y} x2="580" y2={y}
+                  stroke="#48558c"
+                  strokeDasharray="4 5"
+                />
+              ))}
+
+              <polyline
+                points={trendPoints}
+                fill="none"
+                stroke="#db65ff"
+                strokeWidth="4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+
+              {monthlyCounts.map((count, index) => (
+                <circle
+                  key={index}
+                  cx={25 + index * 50}
+                  cy={145 - (count / trendMax) * 105}
+                  r="4.5"
+                  fill="#45c8ff"
+                  stroke="#ffffff"
+                  strokeWidth="2"
+                />
+              ))}
+            </svg>
+          </div>
+
+          <div className="student-month-labels">
+            {monthNames.map(month => <span key={month}>{month}</span>)}
+          </div>
+        </section>
+
+      </div>
+
+      {/* Recent Complaints */}
+      <section className="student-neo-recent">
+        <div className="student-recent-heading">
+          <div>
+            <h2><FileText /> Recent Complaints</h2>
+            <p>Your recently submitted campus complaints</p>
+          </div>
+
+          <button
+            className="student-new-complaint-btn"
+            onClick={() => setRoute("student-complaint-new")}
+          >
+            <PlusCircle /> New Complaint
+          </button>
+        </div>
+
+        <div className="student-recent-table-wrap">
+          <table className="student-recent-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Title</th>
+                <th>Department</th>
+                <th>Status</th>
+                <th>Submitted On</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {myComplaints.slice(0, 5).map((c, index) => (
+                <tr key={c.id}>
+                  <td>{index + 1}</td>
+                  <td>
+                    <strong>{c.title}</strong>
+                    <small>{c.id}</small>
+                  </td>
+                  <td>{c.assignedDepartment || c.category || "Unassigned"}</td>
+                  <td>
+                    <span className={`student-status-pill ${c.status.toLowerCase().replace(/\s+/g, "-")}`}>
+                      {c.status}
+                    </span>
+                  </td>
+                  <td>{new Date(c.createdAt).toLocaleDateString()}</td>
+                  <td>
+                    <button
+                      className="student-view-complaint"
+                      onClick={() => setRoute(`student-complaint-detail-${c.id}`)}
+                    >
+                      View
+                    </button>
+                  </td>
                 </tr>
-              </thead>
-              <tbody className="bg-white divide-y divide-gray-200">
-                {myComplaints.slice(0, 5).map(c => (
-                  <tr key={c.id} className="hover:bg-gray-50">
-                    <td className="px-6 py-4">
-                      <div className="text-sm font-medium text-gray-900">{c.id}</div>
-                      <div className="text-sm text-gray-500 truncate max-w-xs">{c.title}</div>
-                    </td>
-                    <td className="px-6 py-4 whitespace-nowrap"><StatusBadge status={c.status} /></td>
-                    <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{new Date(c.createdAt).toLocaleDateString()}</td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                      <button onClick={() => setRoute(`student-complaint-detail-${c.id}`)} className="text-indigo-600 hover:text-indigo-900">View</button>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {myComplaints.length === 0 && (
+          <div className="student-empty-state">
+            <FileText />
+            <p>You haven't submitted any complaints yet.</p>
+            <button
+              className="student-new-complaint-btn"
+              onClick={() => setRoute("student-complaint-new")}
+            >
+              <PlusCircle /> Submit a Complaint
+            </button>
           </div>
         )}
-      </Card>
+
+      </section>
     </div>
   );
 };
 
+
 // 2. Student Complaint Form (New/Edit)
+
 const StudentComplaintForm = ({ setRoute, editId = null }) => {
   const { api, showToast, complaints } = useContext(AppContext);
-  const isEdit = !!editId;
-  const existingComplaint = isEdit ? complaints.find(c => c.id === editId) : null;
+  const isEdit = Boolean(editId);
+  const existingComplaint = isEdit
+    ? complaints.find(c => c.id === editId)
+    : null;
 
   const [formData, setFormData] = useState(existingComplaint || {
-    title: '', category: '', description: '', location: '', priority: 'Low'
+    title: "",
+    category: "",
+    description: "",
+    location: "",
+    priority: "Low"
   });
+
   const [loading, setLoading] = useState(false);
 
-  const categories = ['Classroom', 'Laboratory', 'Library', 'Hostel', 'Canteen', 'Transport', 'Internet / Wi-Fi', 'Electricity', 'Cleanliness', 'Water Supply', 'Security', 'Other'];
-  const priorities = ['Low', 'Medium', 'High', 'Urgent'];
+  const categories = [
+    "Classroom", "Laboratory", "Library", "Hostel",
+    "Canteen", "Transport", "Internet / Wi-Fi",
+    "Electricity", "Cleanliness", "Water Supply",
+    "Security", "Other"
+  ];
+
+  const priorities = ["Low", "Medium", "High", "Urgent"];
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+
     try {
       if (isEdit) {
         await api.updateComplaint(editId, formData);
-        showToast('Complaint updated successfully');
+        showToast("Complaint updated successfully");
       } else {
         await api.createComplaint(formData);
-        showToast('Complaint submitted successfully');
+        showToast("Complaint submitted successfully");
       }
-      setRoute('student-complaints');
-    } catch (err) {
-      showToast(err.message, 'error');
-    } finally { setLoading(false); }
+
+      setRoute("student-complaints");
+    } catch (error) {
+      showToast(error.message, "error");
+    } finally {
+      setLoading(false);
+    }
   };
 
-  if (isEdit && existingComplaint?.status !== 'Pending') {
-    return <div className="p-4 bg-red-50 text-red-600 rounded">You cannot edit a complaint that is already being processed.</div>;
+  if (isEdit && existingComplaint?.status !== "Pending") {
+    return (
+      <div className="student-complaint-error">
+        You cannot edit a complaint that is already being processed.
+      </div>
+    );
   }
 
   return (
-    <div className="max-w-3xl mx-auto">
-      <div className="flex items-center mb-6">
-        <button onClick={() => setRoute('student-complaints')} className="mr-4 text-gray-500 hover:text-gray-900"><ArrowLeft className="w-5 h-5"/></button>
-        <h1 className="text-2xl font-bold text-gray-900">{isEdit ? 'Edit Complaint' : 'Submit New Complaint'}</h1>
+    <div className="student-complaint-form-page">
+
+      <div className="student-complaint-heading">
+        <div className="student-complaint-heading-icon">
+          <FileText />
+        </div>
+
+        <div>
+          <h1>{isEdit ? "Edit Complaint" : "Submit New Complaint"}</h1>
+          <p>Raise a new complaint or issue to the campus administration.</p>
+        </div>
       </div>
-      
-      <Card className="p-6">
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <Input label="Complaint Title" required value={formData.title} onChange={e => setFormData({...formData, title: e.target.value})} placeholder="Brief summary of the issue" />
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Select label="Category" required options={categories} value={formData.category} onChange={e => setFormData({...formData, category: e.target.value})} />
-            <Select label="Priority" required options={priorities} value={formData.priority} onChange={e => setFormData({...formData, priority: e.target.value})} />
+
+      <div className="student-complaint-layout">
+
+        <section className="student-complaint-form-card">
+          <form onSubmit={handleSubmit}>
+
+            <div className="student-form-field">
+              <label><FileText /> Complaint Title <b>*</b></label>
+              <input
+                type="text"
+                required
+                value={formData.title}
+                onChange={e => setFormData({
+                  ...formData,
+                  title: e.target.value
+                })}
+                placeholder="Brief summary of the issue"
+              />
+            </div>
+
+            <div className="student-form-two-columns">
+
+              <div className="student-form-field">
+                <label><LayoutDashboard /> Category <b>*</b></label>
+                <select
+                  required
+                  value={formData.category}
+                  onChange={e => setFormData({
+                    ...formData,
+                    category: e.target.value
+                  })}
+                >
+                  <option value="">Select category</option>
+                  {categories.map(category => (
+                    <option key={category} value={category}>
+                      {category}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="student-form-field">
+                <label><ShieldAlert /> Priority <b>*</b></label>
+                <select
+                  required
+                  value={formData.priority}
+                  onChange={e => setFormData({
+                    ...formData,
+                    priority: e.target.value
+                  })}
+                >
+                  {priorities.map(priority => (
+                    <option key={priority} value={priority}>
+                      {priority}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+            </div>
+
+            <div className="student-form-field">
+              <label><Building /> Specific Location <b>*</b></label>
+              <input
+                type="text"
+                required
+                value={formData.location}
+                onChange={e => setFormData({
+                  ...formData,
+                  location: e.target.value
+                })}
+                placeholder="e.g., Room 204, Block A, Library, etc."
+              />
+            </div>
+
+            <div className="student-form-field">
+              <label><FileText /> Detailed Description <b>*</b></label>
+              <textarea
+                required
+                rows={5}
+                value={formData.description}
+                onChange={e => setFormData({
+                  ...formData,
+                  description: e.target.value
+                })}
+                placeholder="Provide as much detail as possible..."
+              />
+            </div>
+
+            <div className="student-form-actions">
+              <button
+                type="button"
+                className="student-form-cancel"
+                onClick={() => setRoute("student-complaints")}
+              >
+                <X /> Cancel
+              </button>
+
+              <button
+                type="submit"
+                className="student-form-submit"
+                disabled={loading}
+              >
+                <PlusCircle />
+                {loading
+                  ? "Submitting..."
+                  : isEdit
+                    ? "Update Complaint"
+                    : "Submit Complaint"}
+              </button>
+            </div>
+
+          </form>
+        </section>
+
+        <aside className="student-complaint-tips-card">
+
+          <div className="student-complaint-illustration">
+            <div className="student-illustration-board">
+              <FileText />
+              <strong>Complaint</strong>
+              <span><CheckCircle /></span>
+              <span><CheckCircle /></span>
+              <span><CheckCircle /></span>
+            </div>
+            <div className="student-illustration-megaphone">📣</div>
           </div>
 
-          <Input label="Specific Location" required value={formData.location} onChange={e => setFormData({...formData, location: e.target.value})} placeholder="e.g., Room 204, Block A" />
+          <h2>Before You Submit</h2>
 
-          <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">Detailed Description <span className="text-red-500">*</span></label>
-            <textarea required rows={5} value={formData.description} onChange={e => setFormData({...formData, description: e.target.value})}
-              className="block w-full rounded-lg border-gray-300 shadow-sm focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm border p-2.5"
-              placeholder="Provide as much detail as possible..."
-            />
+          <div className="student-complaint-tip">
+            <CheckCircle />
+            <span>Provide a clear and concise title.</span>
           </div>
 
-          <div className="flex justify-end space-x-3 pt-4 border-t">
-            <Button variant="outline" onClick={() => setRoute('student-complaints')}>Cancel</Button>
-            <Button type="submit" disabled={loading}>{loading ? 'Saving...' : (isEdit ? 'Update Complaint' : 'Submit Complaint')}</Button>
+          <div className="student-complaint-tip">
+            <CheckCircle />
+            <span>Select the correct category and priority.</span>
           </div>
-        </form>
-      </Card>
+
+          <div className="student-complaint-tip">
+            <CheckCircle />
+            <span>Mention the exact location (if applicable).</span>
+          </div>
+
+          <div className="student-complaint-tip">
+            <CheckCircle />
+            <span>Add a detailed description for faster resolution.</span>
+          </div>
+
+        </aside>
+      </div>
     </div>
   );
 };
 
+
 // 3. Student Complaints List
+
 const StudentComplaintsList = ({ setRoute }) => {
   const { complaints, currentUser, api, showToast } = useContext(AppContext);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('All');
-  
-  const myComplaints = complaints.filter(c => c.studentId === currentUser.id);
-  
+  const [searchTerm, setSearchTerm] = useState("");
+  const [statusFilter, setStatusFilter] = useState("All");
+
+  const myComplaints = complaints
+    .filter(c => c.studentId === currentUser.id)
+    .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  const stats = {
+    total: myComplaints.length,
+    pending: myComplaints.filter(c => c.status === "Pending").length,
+    inProgress: myComplaints.filter(c => c.status === "In Progress").length,
+    resolved: myComplaints.filter(c => c.status === "Resolved").length
+  };
+
   const filtered = myComplaints.filter(c => {
-    const matchesSearch = c.title.toLowerCase().includes(searchTerm.toLowerCase()) || c.id.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesStatus = statusFilter === 'All' || c.status === statusFilter;
+    const search = searchTerm.toLowerCase();
+    const matchesSearch =
+      (c.title || "").toLowerCase().includes(search) ||
+      (c.id || "").toLowerCase().includes(search) ||
+      (c.category || "").toLowerCase().includes(search);
+
+    const matchesStatus =
+      statusFilter === "All" || c.status === statusFilter;
+
     return matchesSearch && matchesStatus;
   });
 
+  const exportCSV = () => {
+    const headers = ["Complaint ID", "Title", "Category", "Priority", "Status", "Date"];
+    const escapeCSV = value => `"${String(value ?? "").replace(/"/g, '""')}"`;
+
+    const rows = [
+      headers,
+      ...filtered.map(c => [
+        c.id, c.title, c.category, c.priority, c.status, c.createdAt
+      ])
+    ];
+
+    const csv = rows.map(row => row.map(escapeCSV).join(",")).join("\n");
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "My-CampusCare-Complaints.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  };
+
   const handleDelete = async (id) => {
-    if (confirm('Are you sure you want to delete this complaint?')) {
-      try {
-        await api.deleteComplaint(id);
-        showToast('Complaint deleted');
-      } catch (e) {
-        showToast(e.message, 'error');
-      }
+    if (!window.confirm("Are you sure you want to delete this complaint?")) return;
+
+    try {
+      await api.deleteComplaint(id);
+      showToast("Complaint deleted successfully");
+    } catch (error) {
+      showToast(error.message, "error");
     }
   };
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
-        <h1 className="text-2xl font-bold text-gray-900">My Complaints</h1>
-        <Button onClick={() => setRoute('student-complaint-new')}><PlusCircle className="w-4 h-4 mr-2"/> New Complaint</Button>
+    <div className="student-complaints-neo">
+
+      <div className="student-complaints-heading">
+        <div className="student-complaints-heading-icon">
+          <FileText />
+        </div>
+        <div>
+          <h1>My Complaints</h1>
+          <p>Track and manage your submitted complaints.</p>
+        </div>
       </div>
 
-      <Card className="p-4 flex flex-col sm:flex-row gap-4">
-        <div className="flex-1 relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-          <input type="text" placeholder="Search ID or Title..." value={searchTerm} onChange={e => setSearchTerm(e.target.value)}
-            className="w-full pl-10 pr-4 py-2 border rounded-lg focus:ring-indigo-500 focus:border-indigo-500" />
+      <div className="student-complaints-stats">
+        <div className="student-complaint-stat stat-purple">
+          <span><FileText /></span>
+          <div><p>Total Complaints</p><strong>{stats.total}</strong></div>
         </div>
-        <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="border rounded-lg px-4 py-2 bg-white">
-          <option value="All">All Statuses</option>
-          <option value="Pending">Pending</option>
-          <option value="In Progress">In Progress</option>
-          <option value="Resolved">Resolved</option>
-          <option value="Rejected">Rejected</option>
-        </select>
-      </Card>
 
-      <Card className="overflow-hidden">
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-gray-200">
-            <thead className="bg-gray-50">
+        <div className="student-complaint-stat stat-orange">
+          <span><Clock /></span>
+          <div><p>Pending</p><strong>{stats.pending}</strong></div>
+        </div>
+
+        <div className="student-complaint-stat stat-blue">
+          <span><BarChart3 /></span>
+          <div><p>In Progress</p><strong>{stats.inProgress}</strong></div>
+        </div>
+
+        <div className="student-complaint-stat stat-green">
+          <span><CheckCircle /></span>
+          <div><p>Resolved</p><strong>{stats.resolved}</strong></div>
+        </div>
+      </div>
+
+      <section className="student-complaints-tools">
+
+        <div className="student-complaints-tool-actions">
+          <button
+            className="student-complaints-new-btn"
+            onClick={() => setRoute("student-complaint-new")}
+          >
+            <PlusCircle /> New Complaint
+          </button>
+
+          <button
+            className="student-complaints-export-btn"
+            onClick={exportCSV}
+          >
+            <FileText /> Export CSV
+          </button>
+        </div>
+
+        <div className="student-complaints-filters">
+          <div className="student-complaints-search">
+            <Search />
+            <input
+              type="text"
+              placeholder="Search by ID or Title..."
+              value={searchTerm}
+              onChange={e => setSearchTerm(e.target.value)}
+            />
+          </div>
+
+          <select
+            value={statusFilter}
+            onChange={e => setStatusFilter(e.target.value)}
+          >
+            <option value="All">All Statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Resolved">Resolved</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+        </div>
+      </section>
+
+      <section className="student-complaints-directory">
+        <div className="student-complaints-table-wrap">
+          <table className="student-complaints-table">
+            <thead>
               <tr>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">ID</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Title & Category</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Priority</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
-                <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th>
+                <th><Hash /> ID</th>
+                <th><FileText /> Title & Category</th>
+                <th><Flag /> Priority</th>
+                <th><BarChart3 /> Status</th>
+                <th><Clock /> Date</th>
+                <th><Settings /> Actions</th>
               </tr>
             </thead>
-            <tbody className="bg-white divide-y divide-gray-200">
-              {filtered.length === 0 ? (
-                <tr><td colSpan="6" className="px-6 py-12 text-center text-gray-500">No complaints found.</td></tr>
-              ) : filtered.map(c => (
-                <tr key={c.id} className="hover:bg-gray-50">
-                  <td className="px-6 py-4 whitespace-nowrap font-medium text-gray-900 text-sm">{c.id}</td>
-                  <td className="px-6 py-4">
-                    <div className="text-sm font-medium text-gray-900 truncate max-w-xs">{c.title}</div>
-                    <div className="text-xs text-gray-500">{c.category}</div>
+
+            <tbody>
+              {filtered.map(c => (
+                <tr key={c.id}>
+                  <td className="complaint-id-cell">{c.id}</td>
+
+                  <td>
+                    <strong>{c.title}</strong>
+                    <small>{c.category}</small>
                   </td>
-                  <td className="px-6 py-4 whitespace-nowrap"><PriorityBadge priority={c.priority} /></td>
-                  <td className="px-6 py-4 whitespace-nowrap"><StatusBadge status={c.status} /></td>
-                  <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{new Date(c.createdAt).toLocaleDateString()}</td>
-                  <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                    <div className="flex justify-end space-x-2">
-                      <button onClick={() => setRoute(`student-complaint-detail-${c.id}`)} className="p-1 text-gray-500 hover:text-indigo-600" title="View"><Eye className="w-4 h-4"/></button>
-                      {c.status === 'Pending' && (
+
+                  <td>
+                    <span className={`complaint-priority-pill ${(c.priority || "Low").toLowerCase()}`}>
+                      {c.priority}
+                    </span>
+                  </td>
+
+                  <td>
+                    <span className={`student-status-pill ${(c.status || "Pending").toLowerCase().replace(/\s+/g, "-")}`}>
+                      {c.status}
+                    </span>
+                  </td>
+
+                  <td>
+                    {c.createdAt
+                      ? new Date(c.createdAt).toLocaleDateString()
+                      : "—"}
+                  </td>
+
+                  <td>
+                    <div className="student-complaints-actions">
+                      <button
+                        className="complaint-action-view"
+                        title="View"
+                        onClick={() => setRoute(`student-complaint-detail-${c.id}`)}
+                      >
+                        <Eye />
+                      </button>
+
+                      {c.status === "Pending" && (
                         <>
-                          <button onClick={() => setRoute(`student-complaint-edit-${c.id}`)} className="p-1 text-gray-500 hover:text-blue-600" title="Edit"><FileEdit className="w-4 h-4"/></button>
-                          <button onClick={() => handleDelete(c.id)} className="p-1 text-gray-500 hover:text-red-600" title="Delete"><Trash2 className="w-4 h-4"/></button>
+                          <button
+                            className="complaint-action-edit"
+                            title="Edit"
+                            onClick={() => setRoute(`student-complaint-edit-${c.id}`)}
+                          >
+                            <FileEdit />
+                          </button>
+
+                          <button
+                            className="complaint-action-delete"
+                            title="Delete"
+                            onClick={() => handleDelete(c.id)}
+                          >
+                            <Trash2 />
+                          </button>
                         </>
                       )}
                     </div>
@@ -1994,11 +2455,37 @@ const StudentComplaintsList = ({ setRoute }) => {
               ))}
             </tbody>
           </table>
+
+          {filtered.length === 0 && (
+            <div className="student-complaints-empty">
+              <div className="student-complaints-empty-icon">
+                <FileText />
+                <Search />
+              </div>
+              <h2>{myComplaints.length === 0 ? "No Complaints Found" : "No Matching Complaints"}</h2>
+              <p>
+                {myComplaints.length === 0
+                  ? "You haven't submitted any complaints yet."
+                  : "Try changing your search or status filter."}
+              </p>
+
+              {myComplaints.length === 0 && (
+                <button
+                  className="student-complaints-first-btn"
+                  onClick={() => setRoute("student-complaint-new")}
+                >
+                  <PlusCircle /> Submit Your First Complaint
+                </button>
+              )}
+            </div>
+          )}
         </div>
-      </Card>
+      </section>
+
     </div>
   );
 };
+
 
 
 // 4. Complaint Detail View (Shared styling logic)

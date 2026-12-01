@@ -6853,3 +6853,1423 @@ body:has(.cc-admin-login-page) #root {
   .announcement-form-actions { flex-wrap: wrap; }
   .announcement-publish-btn, .announcement-cancel-btn { flex: 1; }
 }
+
+/* =========================================
+   STUDENT DASHBOARD - NEON CAMPUS DESIGN
+========================================= */
+
+.student-dashboard-neo {
+  min-height: calc(100vh - 80px);
+  padding: 26px 28px 85px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 78% 5%, #172b79 0%, transparent 42%),
+    linear-gradient(140deg, #070e32, #0b1748 65%, #111052);
+  position: relative;
+  isolation: isolate;
+}
+
+.student-dashboard-neo::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: -5%;
+  width: 110%;
+  height: 65px;
+  background: linear-gradient(100deg, #7613d6, #5424ce, #1729b8);
+  clip-path: polygon(0 55%, 12% 20%, 24% 70%, 38% 35%, 52% 80%, 68% 30%, 82% 65%, 100% 20%, 100% 100%, 0 100%);
+}
+
+.student-neo-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 25px;
+  min-height: 90px;
+}
+
+.student-neo-heading-icon {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #bf45ff;
+  border-radius: 18px;
+  color: #eacaff;
+  background: linear-gradient(140deg, #5013a6, #172b87);
+  box-shadow: 0 0 22px #a42aff55;
+}
+
+.student-neo-heading-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.student-neo-heading h1 {
+  color: white;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 850;
+  margin: 0 0 5px;
+}
+
+.student-neo-heading p {
+  color: #cbd3f6;
+  margin: 0;
+  font-size: 15px;
+}
+
+.student-campus-art {
+  flex: 1;
+  max-width: 250px;
+  height: 100px;
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #ffc3ff;
+  background: radial-gradient(ellipse, #a62fff55, transparent 68%);
+}
+
+.student-campus-art svg {
+  width: 62px;
+  height: 62px;
+  filter: drop-shadow(0 0 13px #ff83fa);
+}
+
+.student-campus-art span {
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 5px;
+}
+
+.student-neo-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 25px;
+}
+
+.student-neo-stat {
+  min-width: 0;
+  min-height: 105px;
+  padding: 17px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  border: 1.5px solid;
+  border-radius: 17px;
+  box-shadow: inset 0 0 25px #ffffff08;
+}
+
+.student-neo-stat-icon {
+  width: 57px;
+  height: 57px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.student-neo-stat-icon svg {
+  width: 29px;
+  height: 29px;
+}
+
+.student-neo-stat p {
+  color: #eeeaff;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.student-neo-stat strong {
+  color: white;
+  font-size: 30px;
+  font-weight: 850;
+}
+
+.student-neo-stat.stat-purple {
+  border-color: #c03fff;
+  background: linear-gradient(120deg, #29105d, #161d56);
+}
+.student-neo-stat.stat-purple .student-neo-stat-icon {
+  background: #6721a8;
+  color: #f0c5ff;
+}
+
+.student-neo-stat.stat-orange {
+  border-color: #ffb62e;
+  background: linear-gradient(120deg, #48221d, #252047);
+}
+.student-neo-stat.stat-orange .student-neo-stat-icon {
+  background: #8a4a17;
+  color: #ffe3a6;
+}
+
+.student-neo-stat.stat-blue {
+  border-color: #159dff;
+  background: linear-gradient(120deg, #092d71, #10245b);
+}
+.student-neo-stat.stat-blue .student-neo-stat-icon {
+  background: #0757bd;
+  color: #d7ecff;
+}
+
+.student-neo-stat.stat-green {
+  border-color: #05d58a;
+  background: linear-gradient(120deg, #063e43, #102e4e);
+}
+.student-neo-stat.stat-green .student-neo-stat-icon {
+  background: #087e59;
+  color: #c5ffe7;
+}
+
+.student-neo-charts {
+  display: grid;
+  grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.student-neo-panel {
+  min-width: 0;
+  min-height: 260px;
+  padding: 20px;
+  border: 1.5px solid #a943ef;
+  border-radius: 20px;
+  background: linear-gradient(140deg, #22236d, #111a4b);
+  box-shadow: 0 0 20px #9b2bff25;
+}
+
+.student-neo-panel h2,
+.student-recent-heading h2 {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: white;
+  font-size: 19px;
+  font-weight: 850;
+  margin: 0 0 17px;
+}
+
+.student-neo-panel h2 svg,
+.student-recent-heading h2 svg {
+  width: 25px;
+  height: 25px;
+  color: #df83ff;
+}
+
+.student-donut-layout {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 24px;
+  min-height: 185px;
+  flex-wrap: wrap;
+}
+
+.student-donut {
+  width: 155px;
+  height: 155px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.student-donut::before {
+  content: "";
+  position: absolute;
+  inset: 22px;
+  border-radius: 50%;
+  background: #131e58;
+}
+
+.student-donut-center {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: white;
+}
+
+.student-donut-center strong {
+  font-size: 29px;
+  font-weight: 900;
+}
+
+.student-donut-center span {
+  color: #c7c6e9;
+  font-size: 13px;
+}
+
+.student-donut-legend {
+  display: grid;
+  gap: 16px;
+  min-width: 185px;
+}
+
+.student-donut-legend div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #f0edff;
+  font-size: 13px;
+}
+
+.student-donut-legend strong {
+  margin-left: auto;
+  color: white;
+}
+
+.student-donut-legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-pending { background: #ffc64d; }
+.dot-progress { background: #45b7ff; }
+.dot-resolved { background: #64e58d; }
+.dot-rejected { background: #fb6097; }
+
+.student-chart-subtitle {
+  color: #b9c2e9;
+  font-size: 12px;
+  margin: -9px 0 10px;
+}
+
+.student-trend-chart {
+  width: 100%;
+  height: 155px;
+}
+
+.student-trend-chart svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.student-month-labels {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 2px;
+  text-align: center;
+  color: #bfc7eb;
+  font-size: 10px;
+}
+
+.student-neo-recent {
+  padding: 20px;
+  border: 1.5px solid #bd39ff;
+  border-radius: 20px;
+  background: linear-gradient(140deg, #17245f, #0c1745);
+  box-shadow: 0 0 20px #9b2bff2b;
+}
+
+.student-recent-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 17px;
+}
+
+.student-recent-heading h2 { margin: 0 0 5px; }
+
+.student-recent-heading p {
+  color: #bbc5e9;
+  font-size: 12px;
+  margin: 0;
+}
+
+.student-new-complaint-btn {
+  min-height: 44px;
+  padding: 10px 17px;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid #b34aff;
+  border-radius: 12px;
+  color: white;
+  font-size: 13px;
+  font-weight: 850;
+  background: linear-gradient(100deg, #a51ee9, #5854fa, #08b8dc);
+  box-shadow: 0 5px 18px #8c2bff44;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.student-new-complaint-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.student-recent-table-wrap {
+  overflow-x: auto;
+  border: 1px solid #4c3b98;
+  border-radius: 13px;
+}
+
+.student-recent-table {
+  width: 100%;
+  min-width: 750px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: white;
+  background: #101a4b;
+}
+
+.student-recent-table th {
+  padding: 13px;
+  text-align: left;
+  color: white;
+  font-size: 12px;
+  background: linear-gradient(90deg, #382078, #292069);
+  border-bottom: 1px solid #6541a7;
+}
+
+.student-recent-table td {
+  padding: 13px;
+  font-size: 13px;
+  color: #eeeaff;
+  border-bottom: 1px solid #343b7a;
+}
+
+.student-recent-table tbody tr:last-child td { border-bottom: 0; }
+.student-recent-table tbody tr:hover { background: #1c2863; }
+
+.student-recent-table td strong {
+  display: block;
+  color: white;
+}
+
+.student-recent-table td small {
+  display: block;
+  color: #aebbe8;
+  margin-top: 4px;
+}
+
+.student-status-pill {
+  display: inline-block;
+  padding: 7px 11px;
+  border-radius: 20px;
+  color: #17132b;
+  background: #ffc64d;
+  font-size: 11px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.student-status-pill.in-progress { background: #45b7ff; }
+.student-status-pill.resolved { background: #64e58d; }
+.student-status-pill.rejected { background: #fb6097; }
+
+.student-view-complaint {
+  padding: 7px 13px;
+  color: #60d7ff;
+  border: 1px solid #19b6e8;
+  border-radius: 9px;
+  background: #102759;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.student-empty-state {
+  padding: 35px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 13px;
+  color: #c6c9eb;
+  text-align: center;
+}
+
+.student-empty-state > svg {
+  width: 42px;
+  height: 42px;
+  color: #a98aff;
+}
+
+@media (max-width: 1050px) {
+  .student-neo-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .student-neo-charts { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 650px) {
+  .student-dashboard-neo { padding: 20px 14px 80px; }
+  .student-neo-heading { align-items: flex-start; gap: 12px; }
+  .student-neo-heading-icon { width: 54px; height: 54px; }
+  .student-neo-heading p { font-size: 12px; }
+  .student-campus-art { display: none; }
+  .student-neo-stats { gap: 10px; }
+  .student-neo-stat { min-height: 85px; padding: 11px; gap: 9px; }
+  .student-neo-stat-icon { width: 40px; height: 40px; }
+  .student-neo-stat-icon svg { width: 22px; height: 22px; }
+  .student-neo-stat p { font-size: 11px; }
+  .student-neo-stat strong { font-size: 23px; }
+  .student-neo-panel, .student-neo-recent { padding: 14px; }
+  .student-recent-heading { align-items: flex-start; flex-direction: column; }
+  .student-new-complaint-btn { width: 100%; }
+  .student-month-labels { font-size: 8px; }
+}
+
+@media (max-width: 390px) {
+  .student-neo-stats { grid-template-columns: 1fr; }
+}
+
+/* Remove white gutters around student dashboard */
+.student-dashboard-shell {
+  background: #070e32 !important;
+  overflow-x: hidden;
+}
+
+.student-dashboard-shell main {
+  background: #070e32 !important;
+  padding: 0 !important;
+}
+
+.student-dashboard-neo {
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-sizing: border-box;
+}
+
+.student-dashboard-neo .student-neo-heading h1 {
+  color: #ffffff !important;
+}
+
+/* =========================================
+   STUDENT COMPLAINT FORM - NEON DESIGN
+========================================= */
+
+.student-complaint-form-page {
+  width: 100%;
+  min-height: calc(100vh - 80px);
+  box-sizing: border-box;
+  padding: 28px 30px 90px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 80% 12%, #172b79 0%, transparent 43%),
+    linear-gradient(140deg, #070e32, #0b1748 65%, #111052);
+  position: relative;
+  isolation: isolate;
+}
+
+.student-complaint-form-page::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: -5%;
+  width: 110%;
+  height: 65px;
+  background: linear-gradient(100deg, #7613d6, #5424ce, #1729b8);
+  clip-path: polygon(0 55%, 12% 20%, 24% 70%, 38% 35%, 52% 80%, 68% 30%, 82% 65%, 100% 20%, 100% 100%, 0 100%);
+}
+
+.student-complaint-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 27px;
+}
+
+.student-complaint-heading-icon {
+  width: 70px;
+  height: 70px;
+  flex: 0 0 70px;
+  display: grid;
+  place-items: center;
+  color: #f0d3ff;
+  border: 1.5px solid #c044ff;
+  border-radius: 18px;
+  background: linear-gradient(140deg, #5013a6, #172b87);
+  box-shadow: 0 0 23px #a42aff55;
+}
+
+.student-complaint-heading-icon svg {
+  width: 35px;
+  height: 35px;
+}
+
+.student-complaint-heading h1 {
+  color: #fff;
+  font-size: clamp(25px, 3vw, 36px);
+  font-weight: 850;
+  margin: 0 0 6px;
+}
+
+.student-complaint-heading p {
+  color: #cbd3f6;
+  font-size: 15px;
+  margin: 0;
+}
+
+.student-complaint-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, .95fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+.student-complaint-form-card,
+.student-complaint-tips-card {
+  min-width: 0;
+  padding: 26px;
+  border: 1.5px solid #b83cff;
+  border-radius: 22px;
+  background: linear-gradient(140deg, #1a205e, #101944);
+  box-shadow: 0 0 22px #9b2bff30, inset 0 0 22px #5f2ca51c;
+}
+
+.student-complaint-form-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 23px;
+}
+
+.student-form-field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.student-form-field label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 750;
+}
+
+.student-form-field label svg {
+  width: 20px;
+  height: 20px;
+  color: #e2a0ff;
+  flex-shrink: 0;
+}
+
+.student-form-field label b {
+  color: #ff80b4;
+}
+
+.student-form-field input,
+.student-form-field select,
+.student-form-field textarea {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 1.5px solid #8d69ce;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(110deg, #17245e, #121c4d);
+  outline: none;
+  font-size: 14px;
+  transition: .2s ease;
+}
+
+.student-form-field input,
+.student-form-field select {
+  min-height: 50px;
+}
+
+.student-form-field select {
+  color-scheme: dark;
+}
+
+.student-form-field select option {
+  color: white;
+  background: #172052;
+}
+
+.student-form-field input::placeholder,
+.student-form-field textarea::placeholder {
+  color: #c5c8e8;
+}
+
+.student-form-field textarea {
+  min-height: 115px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.student-form-field input:focus,
+.student-form-field select:focus,
+.student-form-field textarea:focus {
+  border-color: #e06aff;
+  box-shadow: 0 0 0 3px #b43aff26, 0 0 15px #a33bff44;
+}
+
+.student-form-two-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.student-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.student-form-cancel,
+.student-form-submit {
+  min-height: 49px;
+  padding: 12px 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border-radius: 13px;
+  color: white;
+  font-size: 14px;
+  font-weight: 850;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.student-form-cancel {
+  border: 1.5px solid #a36be6;
+  background: transparent;
+}
+
+.student-form-submit {
+  border: 1px solid #c04dff;
+  background: linear-gradient(100deg, #b51dea, #6744f4, #08badd);
+  box-shadow: 0 6px 18px #8e29ff55;
+}
+
+.student-form-cancel svg,
+.student-form-submit svg {
+  width: 19px;
+  height: 19px;
+}
+
+.student-form-cancel:hover,
+.student-form-submit:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.student-form-submit:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.student-complaint-tips-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background:
+    radial-gradient(ellipse at 30% 10%, #6a20b966, transparent 55%),
+    linear-gradient(145deg, #251465, #111b50);
+  border-color: #a83cff;
+  box-shadow: 0 0 24px #a42aff44, inset 0 0 28px #b13aff1c;
+}
+
+.student-complaint-illustration {
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.student-illustration-board {
+  width: 160px;
+  min-height: 195px;
+  padding: 17px;
+  box-sizing: border-box;
+  border: 7px solid #a65cff;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #fff, #dce5ff);
+  color: #302078;
+  box-shadow: 0 15px 35px #05082788, 0 0 25px #d46aff66;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+}
+
+.student-illustration-board > svg {
+  width: 34px;
+  height: 34px;
+  color: #6133c9;
+}
+
+.student-illustration-board strong {
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.student-illustration-board span {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #edf0ff;
+  color: #15b98a;
+}
+
+.student-illustration-board span svg {
+  width: 18px;
+  height: 18px;
+}
+
+.student-illustration-megaphone {
+  position: absolute;
+  right: 8%;
+  bottom: 30px;
+  font-size: 68px;
+  filter: drop-shadow(0 0 14px #c65cff);
+  transform: rotate(-12deg);
+}
+
+.student-complaint-tips-card h2 {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 850;
+  margin: 0 0 20px;
+}
+
+.student-complaint-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 17px;
+  color: #eceaff;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.student-complaint-tip svg {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  color: #d66cff;
+  filter: drop-shadow(0 0 5px #bd4cff);
+}
+
+.student-complaint-error {
+  padding: 22px;
+  margin: 25px;
+  border: 1px solid #ff6682;
+  border-radius: 14px;
+  color: #fff;
+  background: #501b42;
+}
+
+@media (max-width: 1000px) {
+  .student-complaint-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .student-complaint-tips-card {
+    min-height: 300px;
+  }
+
+  .student-complaint-illustration {
+    min-height: 190px;
+  }
+}
+
+@media (max-width: 650px) {
+  .student-complaint-form-page {
+    padding: 20px 14px 80px;
+  }
+
+  .student-complaint-heading {
+    gap: 12px;
+    align-items: flex-start;
+  }
+
+  .student-complaint-heading-icon {
+    width: 54px;
+    height: 54px;
+    flex-basis: 54px;
+  }
+
+  .student-complaint-heading p {
+    font-size: 12px;
+  }
+
+  .student-complaint-form-card,
+  .student-complaint-tips-card {
+    padding: 17px;
+    border-radius: 17px;
+  }
+
+  .student-form-two-columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .student-form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .student-form-cancel,
+  .student-form-submit {
+    width: 100%;
+  }
+}
+
+/* =========================================
+   STUDENT MY COMPLAINTS - NEON REDESIGN
+========================================= */
+
+.student-complaints-neo {
+  min-height: calc(100vh - 80px);
+  padding: 26px 28px 85px;
+  color: #fff;
+  background:
+    radial-gradient(ellipse at 78% 5%, #172b79 0%, transparent 42%),
+    linear-gradient(140deg, #070e32, #0b1748 65%, #111052);
+  position: relative;
+  isolation: isolate;
+}
+
+.student-complaints-neo::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  bottom: 0;
+  left: -5%;
+  width: 110%;
+  height: 65px;
+  background: linear-gradient(100deg, #7613d6, #5424ce, #1729b8);
+  clip-path: polygon(0 55%, 12% 20%, 24% 70%, 38% 35%, 52% 80%, 68% 30%, 82% 65%, 100% 20%, 100% 100%, 0 100%);
+}
+
+.student-complaints-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.student-complaints-heading-icon {
+  width: 68px;
+  height: 68px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid #bf45ff;
+  border-radius: 18px;
+  color: #eacaff;
+  background: linear-gradient(140deg, #5013a6, #172b87);
+  box-shadow: 0 0 22px #a42aff55;
+}
+
+.student-complaints-heading-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.student-complaints-heading h1 {
+  color: white;
+  font-size: clamp(26px, 3vw, 36px);
+  font-weight: 850;
+  margin: 0 0 5px;
+}
+
+.student-complaints-heading p {
+  color: #cbd3f6;
+  font-size: 15px;
+  margin: 0;
+}
+
+.student-complaints-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.student-complaint-stat {
+  min-width: 0;
+  min-height: 96px;
+  padding: 15px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1.5px solid;
+  border-radius: 17px;
+}
+
+.student-complaint-stat > span {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.student-complaint-stat > span svg {
+  width: 29px;
+  height: 29px;
+}
+
+.student-complaint-stat p {
+  color: #eeeaff;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+
+.student-complaint-stat strong {
+  color: white;
+  font-size: 29px;
+  font-weight: 850;
+}
+
+.student-complaint-stat.stat-purple {
+  border-color: #c03fff;
+  background: linear-gradient(120deg, #29105d, #161d56);
+}
+.student-complaint-stat.stat-purple > span {
+  background: #6721a8;
+  color: #f0c5ff;
+}
+
+.student-complaint-stat.stat-orange {
+  border-color: #ffb62e;
+  background: linear-gradient(120deg, #48221d, #252047);
+}
+.student-complaint-stat.stat-orange > span {
+  background: #8a4a17;
+  color: #ffe3a6;
+}
+
+.student-complaint-stat.stat-blue {
+  border-color: #159dff;
+  background: linear-gradient(120deg, #092d71, #10245b);
+}
+.student-complaint-stat.stat-blue > span {
+  background: #0757bd;
+  color: #d7ecff;
+}
+
+.student-complaint-stat.stat-green {
+  border-color: #05d58a;
+  background: linear-gradient(120deg, #063e43, #102e4e);
+}
+.student-complaint-stat.stat-green > span {
+  background: #087e59;
+  color: #c5ffe7;
+}
+
+.student-complaints-tools {
+  border: 1.5px solid #8060d8;
+  border-radius: 18px;
+  overflow: hidden;
+  margin-bottom: 19px;
+  background: linear-gradient(140deg, #17245f, #0c1745);
+  box-shadow: 0 0 18px #7837d52b;
+}
+
+.student-complaints-tool-actions {
+  padding: 12px 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #55458d;
+}
+
+.student-complaints-new-btn,
+.student-complaints-export-btn {
+  min-height: 44px;
+  padding: 10px 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border-radius: 12px;
+  color: white;
+  font-size: 13px;
+  font-weight: 850;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.student-complaints-new-btn {
+  border: 1px solid #b34aff;
+  background: linear-gradient(100deg, #a51ee9, #5854fa);
+  box-shadow: 0 5px 15px #8c2bff44;
+}
+
+.student-complaints-export-btn {
+  border: 1.5px solid #9654ed;
+  background: #111b4a;
+}
+
+.student-complaints-new-btn svg,
+.student-complaints-export-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+.student-complaints-new-btn:hover,
+.student-complaints-export-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.12);
+}
+
+.student-complaints-filters {
+  padding: 13px 15px;
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(180px, .8fr);
+  gap: 18px;
+}
+
+.student-complaints-search {
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1.5px solid #8870d9;
+  border-radius: 13px;
+  background: #131f56;
+}
+
+.student-complaints-search svg {
+  width: 21px;
+  height: 21px;
+  color: #d9caff;
+  flex-shrink: 0;
+}
+
+.student-complaints-search input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  color: white;
+  background: transparent;
+  font-size: 14px;
+}
+
+.student-complaints-search input::placeholder {
+  color: #bfc6e9;
+}
+
+.student-complaints-filters select {
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1.5px solid #8870d9;
+  border-radius: 13px;
+  color: white;
+  background: #131f56;
+  color-scheme: dark;
+  outline: none;
+}
+
+.student-complaints-filters select option {
+  color: white;
+  background: #131f56;
+}
+
+.student-complaints-directory {
+  overflow: hidden;
+  border: 1.5px solid #a943ef;
+  border-radius: 19px;
+  background: linear-gradient(140deg, #17245f, #0c1745);
+  box-shadow: 0 0 20px #9b2bff25;
+}
+
+.student-complaints-table-wrap {
+  overflow-x: auto;
+}
+
+.student-complaints-table {
+  width: 100%;
+  min-width: 850px;
+  border-collapse: separate;
+  border-spacing: 0;
+  color: white;
+  background: #101a4b;
+}
+
+.student-complaints-table th {
+  padding: 15px 13px;
+  text-align: left;
+  color: white;
+  font-size: 13px;
+  font-weight: 850;
+  background: linear-gradient(90deg, #382078, #292069);
+  border-bottom: 1px solid #6541a7;
+  white-space: nowrap;
+}
+
+.student-complaints-table th svg {
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+  margin-right: 6px;
+  color: #df9aff;
+}
+
+.student-complaints-table td {
+  padding: 14px 13px;
+  color: #f0efff;
+  font-size: 13px;
+  border-bottom: 1px solid #343b7a;
+}
+
+.student-complaints-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.student-complaints-table tbody tr:hover {
+  background: #1c2863;
+}
+
+.student-complaints-table td strong {
+  display: block;
+  color: white;
+  font-weight: 800;
+}
+
+.student-complaints-table td small {
+  display: block;
+  color: #adb9e9;
+  margin-top: 5px;
+}
+
+.complaint-id-cell {
+  white-space: nowrap;
+  font-weight: 750;
+}
+
+.complaint-priority-pill,
+.student-status-pill {
+  display: inline-block;
+  padding: 7px 11px;
+  border-radius: 22px;
+  font-size: 11px;
+  font-weight: 850;
+  white-space: nowrap;
+  color: #15142b;
+  background: #ffc64d;
+}
+
+.complaint-priority-pill.low { background: #64e58d; }
+.complaint-priority-pill.medium { background: #ffc64d; }
+.complaint-priority-pill.high { background: #ff9b50; }
+.complaint-priority-pill.urgent { background: #fb6097; }
+
+.student-status-pill.in-progress { background: #45b7ff; }
+.student-status-pill.resolved { background: #64e58d; }
+.student-status-pill.rejected { background: #fb6097; }
+
+.student-complaints-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-complaints-actions button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid;
+  border-radius: 10px;
+  background: #101c4c;
+  cursor: pointer;
+  transition: .2s ease;
+}
+
+.student-complaints-actions button svg {
+  width: 17px;
+  height: 17px;
+}
+
+.complaint-action-view {
+  color: #35d9ff;
+  border-color: #10bce8 !important;
+}
+
+.complaint-action-edit {
+  color: #ffc13b;
+  border-color: #e9a400 !important;
+}
+
+.complaint-action-delete {
+  color: #ff627c;
+  border-color: #e52e55 !important;
+}
+
+.student-complaints-actions button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.3);
+}
+
+.student-complaints-empty {
+  min-height: 280px;
+  padding: 28px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #d6d8f5;
+}
+
+.student-complaints-empty-icon {
+  width: 110px;
+  height: 95px;
+  margin-bottom: 12px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 28px;
+  color: #d6c0ff;
+  background: radial-gradient(circle, #6030ba88, transparent 70%);
+}
+
+.student-complaints-empty-icon svg:first-child {
+  width: 65px;
+  height: 65px;
+  filter: drop-shadow(0 0 12px #a76aff);
+}
+
+.student-complaints-empty-icon svg:last-child {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  right: 8px;
+  bottom: 8px;
+  color: #64caff;
+}
+
+.student-complaints-empty h2 {
+  color: white;
+  font-size: 22px;
+  font-weight: 850;
+  margin: 4px 0 7px;
+}
+
+.student-complaints-empty p {
+  color: #c9c9e9;
+  margin: 0 0 16px;
+  font-size: 14px;
+}
+
+.student-complaints-first-btn {
+  min-height: 46px;
+  padding: 10px 19px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  color: white;
+  border: 1px solid #bd4aff;
+  border-radius: 13px;
+  background: linear-gradient(100deg, #a51ee9, #5854fa, #08b8dc);
+  font-size: 13px;
+  font-weight: 850;
+  cursor: pointer;
+  box-shadow: 0 6px 18px #8c2bff44;
+}
+
+.student-complaints-first-btn svg {
+  width: 19px;
+  height: 19px;
+}
+
+@media (max-width: 1050px) {
+  .student-complaints-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .student-complaints-neo {
+    padding: 20px 14px 80px;
+  }
+
+  .student-complaints-heading {
+    gap: 12px;
+  }
+
+  .student-complaints-heading-icon {
+    width: 54px;
+    height: 54px;
+  }
+
+  .student-complaints-heading p {
+    font-size: 12px;
+  }
+
+  .student-complaints-stats {
+    gap: 10px;
+  }
+
+  .student-complaint-stat {
+    min-height: 82px;
+    padding: 10px;
+    gap: 9px;
+  }
+
+  .student-complaint-stat > span {
+    width: 40px;
+    height: 40px;
+  }
+
+  .student-complaint-stat > span svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .student-complaint-stat p {
+    font-size: 11px;
+  }
+
+  .student-complaint-stat strong {
+    font-size: 23px;
+  }
+
+  .student-complaints-filters {
+    grid-template-columns: 1fr;
+  }
+
+  .student-complaints-tool-actions {
+    flex-wrap: wrap;
+  }
+
+  .student-complaints-new-btn,
+  .student-complaints-export-btn {
+    flex: 1;
+  }
+
+  .student-complaints-empty h2 {
+    font-size: 19px;
+  }
+}
